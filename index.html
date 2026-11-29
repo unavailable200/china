@@ -3,927 +3,714 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#941e27">
-<title>China Viva | Aprende e Explora</title>
-
-<!-- Mapa interativo -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a51c30">
+<title>China Viva — Mandarim e Cultura Chinesa</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <style>
-:root{
- --red:#a51e2b;--red2:#761923;--gold:#e6b957;
- --ink:#242832;--muted:#6d7280;--paper:#f5f3ef;
- --white:#fff;--line:#e7e2dc;--green:#287b62;
-}
+:root{--red:#a51c30;--gold:#e5b85c;--ink:#28242a;--muted:#777;--paper:#fffaf4;--line:#eee3d9;--green:#25865b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
- font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit}
-button{cursor:pointer}
-header{
- background:linear-gradient(120deg,#711923,#b52c35);
- color:white;padding:22px max(18px,calc((100% - 1200px)/2));
-}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{font-size:35px}
-.brand h1{font-size:23px;margin:0}
-.brand p{margin:3px 0 0;color:#f4d9d7;font-size:12px}
-.header-actions{display:flex;gap:8px;flex-wrap:wrap}
-.header-actions button{background:#ffffff20;color:white;border:1px solid #ffffff50;
- padding:9px 13px;border-radius:20px}
-.hero{max-width:1200px;margin:25px auto 0}
-.hero h2{font-size:clamp(25px,5vw,43px);margin:0 0 8px}
-.hero p{max-width:700px;color:#f8e9e5;line-height:1.6;margin:0}
-nav{
- position:sticky;top:0;z-index:1000;background:#fff;
- border-bottom:1px solid var(--line);display:flex;overflow-x:auto;
- padding:8px max(10px,calc((100% - 1200px)/2));gap:5px;
-}
-nav button{white-space:nowrap;border:0;background:transparent;
- padding:11px 13px;border-radius:9px;color:#4b4d55}
-nav button.active,nav button:hover{background:#f8e8e7;color:var(--red);font-weight:700}
-main{max-width:1200px;margin:25px auto;padding:0 16px 55px}
-.page{display:none}.page.active{display:block}
-.section-head{margin:5px 0 20px}
-.section-head h2{font-size:27px;margin:0 0 6px}
-.section-head p{color:var(--muted);margin:0;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;
- padding:18px;box-shadow:0 3px 12px #29201808}
-.card h3{margin:0 0 8px;font-size:18px}
-.card p{line-height:1.55;color:#555d68}
-.big-number{font-size:35px;font-weight:800;color:var(--red)}
-.muted{color:var(--muted)}
-.btn{border:0;background:var(--red);color:white;padding:10px 15px;
- border-radius:9px;font-weight:650}
-.btn:hover{background:var(--red2)}
-.btn.secondary{background:#eee9e4;color:#34343a}
-.btn.gold{background:#e8c36c;color:#392b12}
-.btn.small{padding:7px 10px;font-size:13px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-input,select{padding:11px;border:1px solid #d9d5d0;border-radius:9px;
- background:white;max-width:100%}
-#chinaMap{height:470px;border-radius:15px;border:1px solid var(--line);
- background:#e9eff1;z-index:1}
-.map-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:15px}
-.map-info{min-height:180px}
-.region-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.region-chip{border:1px solid var(--line);background:#fff;border-radius:20px;
- padding:7px 10px;font-size:12px}
-.region-chip:hover{border-color:var(--red);color:var(--red)}
-.lesson{display:flex;justify-content:space-between;gap:12px;align-items:center;
- border-bottom:1px solid var(--line);padding:12px 0}
-.lesson:last-child{border:0}
-.pinyin{font-size:22px;font-weight:750;color:var(--red);letter-spacing:.3px}
-.hanzi{font-size:27px}
-.translation{color:var(--muted);font-size:14px}
-.speak{border:0;background:#f8e8e7;color:var(--red);border-radius:50%;
- width:40px;height:40px;font-size:18px;flex-shrink:0}
-.speak:hover{background:#f0d2d0}
-.photo{width:100%;height:160px;object-fit:cover;border-radius:10px}
-.photo-links a{color:var(--red);font-weight:650}
-.photo-links{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
-.quiz-option{display:block;width:100%;text-align:left;background:#fff;
- border:1px solid var(--line);padding:13px;border-radius:9px;margin:8px 0}
-.quiz-option:hover{border-color:var(--red)}
-.feedback{padding:12px;border-radius:9px;margin-top:10px}
-.good{background:#e4f3eb;color:#176044}
-.bad{background:#f9e5e3;color:#8b2028}
-.timeline{border-left:3px solid #e8c36c;padding-left:18px;margin-left:8px}
-.event{position:relative;padding:0 0 22px}
-.event:before{content:"";position:absolute;left:-26px;top:5px;
- width:12px;height:12px;border-radius:50%;background:var(--red)}
+button{cursor:pointer;touch-action:manipulation}
+header{background:linear-gradient(130deg,#711326,#b52639 70%,#d94a4e);color:white;padding:22px 16px}
+.brand{font-size:11px;letter-spacing:2px;color:#ffe4ad;font-weight:900}
+header h1{font-size:clamp(28px,7vw,42px);margin:8px 0}
+header p{font-size:14px;margin:0;color:#ffe7df}
+#audioStatus{float:right;border:1px solid #ffffff80;background:#ffffff20;color:white;border-radius:20px;padding:8px 11px;font-size:12px;font-weight:800}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:white;position:sticky;top:0;z-index:900;box-shadow:0 3px 12px #0000000c;scrollbar-width:none}
+nav button{white-space:nowrap;border:0;border-radius:22px;background:#f5eee8;padding:11px 14px;color:#4d4140;font-size:13px;font-weight:800}
+nav button.active{background:var(--red);color:white}
+main{max-width:1100px;margin:auto;padding:14px}
+section{display:none}
+section.active{display:block}
+h2{font-size:24px;margin:12px 0 6px}
+h3{margin:0 0 8px}
+.lead{color:var(--muted);font-size:14px;line-height:1.55}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 4px 15px #3a20100a}
+.hero{background:linear-gradient(130deg,#fff0e8,#fff9e9)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--red);color:white;font-weight:850;min-height:44px}
+.btn.light{background:#f5e9e4;color:var(--red)}
+.btn.green{background:var(--green)}
+.btn.gold{background:#f3dfb2;color:#583b0c}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:5px 0 12px;background:white;min-height:45px}
+label{font-size:13px;font-weight:800}
+.chinese{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+.pinyin{font-size:19px;color:#a52a38;font-weight:900}
+.translation{font-size:14px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.listen{border:0;border-radius:50%;width:44px;height:44px;background:#fce9e8;color:var(--red);font-size:19px}
+.word{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.word .chinese{font-size:27px}
+#map{height:360px;border-radius:14px;z-index:1}
+#googleMap{width:100%;height:360px;border:0;border-radius:14px}
+.map-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.map-tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:9px 12px;font-weight:800;font-size:12px}
+.map-tabs button.selected{background:var(--red);color:white}
+.region{border:1px solid var(--line);background:white;border-radius:12px;padding:11px;text-align:left}
+.region b{display:block;color:var(--red)}
+.region span{font-size:12px;color:var(--muted)}
+.quiz-option{display:block;width:100%;padding:13px;margin:7px 0;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-weight:750}
+.quiz-option:active{background:#fbe9e8}
+.quiz-feedback{padding:12px;border-radius:12px;margin-top:10px;background:#f5f0e9;font-weight:750}
+.dialogue-stage{background:linear-gradient(150deg,#f9e9d8,#fff7eb);border-radius:18px;padding:12px}
+.scene{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;min-height:210px}
+.person{text-align:center}
+.bubble{background:white;border:2px solid #e8c8a9;border-radius:15px;padding:9px;margin-bottom:12px;min-height:90px;text-align:left;position:relative}
+.bubble:after{content:"";position:absolute;bottom:-10px;left:45%;border-width:10px 9px 0;border-style:solid;border-color:white transparent transparent}
+.bubble .chinese{font-size:17px;font-weight:800}
+.bubble .pinyin{font-size:13px}
+.bubble .translation{font-size:12px}
+.avatar{width:108px;height:124px;margin:auto;position:relative}
+.head{position:absolute;width:72px;height:77px;left:18px;top:4px;background:#f2bd91;border-radius:46% 46% 43% 43%;border:2px solid #bd805d;z-index:2}
+.hair{position:absolute;left:15px;top:0;width:78px;height:38px;border-radius:50% 50% 20% 20%;background:#34241f;z-index:3}
+.eye{position:absolute;top:37px;width:8px;height:11px;border-radius:50%;background:#34241f}
+.eye.left{left:16px}.eye.right{right:16px}
+.nose{position:absolute;top:47px;left:32px;width:8px;height:8px;border-bottom:2px solid #bd805d}
+.mouth{position:absolute;top:57px;left:28px;width:16px;height:7px;border-bottom:2px solid #9c4141;border-radius:50%}
+.person.talking .mouth{animation:talk .22s infinite alternate}
+@keyframes talk{to{height:13px;width:19px;left:26px;background:#9c4141}}
+.body{position:absolute;bottom:0;left:7px;width:94px;height:50px;border-radius:40px 40px 8px 8px;background:#bd3544}
+.person:nth-child(2) .body{background:#397c91}
+.person:nth-child(2) .hair{background:#171b26}
+.speaker-name{font-weight:900;font-size:13px}
+.timeline{border-left:3px solid var(--gold);margin:15px 0 0 8px;padding-left:17px}
+.event{position:relative;padding-bottom:17px}
+.event:before{content:"";position:absolute;left:-24px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--red);border:3px solid #fff0dd}
 .event strong{color:var(--red)}
-footer{background:#25252b;color:white;padding:30px 18px;text-align:center}
-footer strong{color:#f0c66f}
-footer p{color:#c8c6c6;font-size:13px}
-.notice{background:#fff6e2;border:1px solid #f0dfb6;padding:13px;
- border-radius:10px;color:#6d5221;font-size:13px;line-height:1.5}
-.stat{font-size:27px;font-weight:800;color:var(--red)}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-@media(max-width:700px){
- header{padding:17px}.hero{margin-top:20px}
- main{padding:0 12px 40px}
- .map-layout{grid-template-columns:1fr}
- #chinaMap{height:390px}
- .section-head h2{font-size:23px}
- .card{padding:15px}
-}
+.progress{height:10px;background:#f1e7de;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#bd3445,#e7b45b);width:0}
+.notice{background:#fff5d9;border:1px solid #f0dfae;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.photo{width:100%;height:150px;object-fit:cover;border-radius:12px}
+footer{text-align:center;padding:24px;color:#887b76;font-size:12px;border-top:1px solid var(--line);margin-top:24px}
+footer b{color:var(--red)}
+@media(min-width:700px){main{padding:24px}header{padding:28px max(20px,calc((100vw - 1060px)/2))}.scene{min-height:240px}}
+@media(max-width:390px){main{padding:10px}.card{padding:12px}.bubble .chinese{font-size:15px}.avatar{transform:scale(.9);transform-origin:bottom}}
 </style>
 </head>
-
 <body>
 <header>
- <div class="top">
-  <div class="brand">
-   <div class="brand-icon">🇨🇳</div>
-   <div><h1>CHINA VIVA</h1><p>Aprender mandarim. Descobrir a China.</p></div>
-  </div>
-  <div class="header-actions">
-   <button onclick="enableAudio()">🔊 Ativar áudio</button>
-   <button onclick="showPage('progresso')">⭐ O meu progresso</button>
-  </div>
- </div>
- <div class="hero">
-  <h2>Descobre a China, passo a passo.</h2>
-  <p>Um espaço interativo em português para aprender mandarim, conhecer as províncias, explorar os comboios, compreender a história e descobrir a cultura chinesa.</p>
- </div>
+<button id="audioStatus" onclick="enableAudio()">🔊 Ativar áudio</button>
+<div class="brand">CHINA VIVA · APRENDER E EXPLORAR</div>
+<h1>中国 China Viva</h1>
+<p>Aprende mandarim, explora as províncias e descobre a história e a cultura da China.</p>
 </header>
 
 <nav id="navigation">
- <button class="active" data-page="inicio" onclick="showPage('inicio')">🏠 Início</button>
- <button data-page="mapa" onclick="showPage('mapa')">🗺️ Mapa</button>
- <button data-page="mandarim" onclick="showPage('mandarim')">🀄 Mandarim</button>
- <button data-page="numeros" onclick="showPage('numeros')">🔢 Números</button>
- <button data-page="frases" onclick="showPage('frases')">💬 Frases</button>
- <button data-page="jogos" onclick="showPage('jogos')">🎮 Jogos</button>
- <button data-page="historia" onclick="showPage('historia')">📜 História</button>
- <button data-page="politica" onclick="showPage('politica')">🏛️ Política</button>
- <button data-page="comboios" onclick="showPage('comboios')">🚄 Comboios</button>
- <button data-page="economia" onclick="showPage('economia')">🏙️ Economia</button>
- <button data-page="cultura" onclick="showPage('cultura')">🥢 Cultura</button>
- <button data-page="caderno" onclick="showPage('caderno')">📔 Caderno</button>
- <button data-page="progresso" onclick="showPage('progresso')">⭐ Progresso</button>
+<button class="active" data-page="inicio">🏠 Início</button>
+<button data-page="mapa">🗺️ Mapas</button>
+<button data-page="mandarim">🈶 Mandarim</button>
+<button data-page="numeros">🔢 Números</button>
+<button data-page="dialogos">💬 Diálogos</button>
+<button data-page="jogos">🧩 Quebra-cabeças</button>
+<button data-page="historia">📜 História</button>
+<button data-page="politica">🏛️ Política</button>
+<button data-page="comboios">🚄 Comboios</button>
+<button data-page="economia">💹 Economia</button>
+<button data-page="cultura">🏮 Cultura</button>
+<button data-page="caderno">📒 Caderno</button>
 </nav>
 
 <main>
+<section id="inicio" class="active">
+ <div class="card hero">
+  <h2>你好! Nǐ hǎo!</h2>
+  <p>Bem-vindo à tua viagem pela língua e cultura chinesas. Aprende com áudio, mapas, diálogos e jogos interativos.</p>
+  <div class="btn-row"><button class="btn" onclick="go('mandarim')">Começar a aprender</button><button class="btn light" onclick="go('mapa')">Explorar a China</button></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3><span id="points">0</span> pontos</h3><p class="small">Pontos de aprendizagem</p></div>
+  <div class="card"><h3><span id="wordsCount">0</span> palavras</h3><p class="small">Palavras guardadas no caderno</p></div>
+  <div class="card"><h3>100 números</h3><p class="small">De zero até cem, com pinyin e áudio</p></div>
+ </div>
+ <div class="card"><h3>Progresso</h3><div class="progress"><span id="progressBar"></span></div><p class="small" id="progressText">Começa a aprender para registar o progresso.</p></div>
+ <div class="card"><h3>A tua primeira frase</h3><div class="chinese" style="font-size:30px">你好，很高兴认识你。</div><div class="pinyin">Nǐ hǎo, hěn gāoxìng rènshi nǐ.</div><p class="translation">Olá, muito prazer em conhecer-te.</p><button class="btn" onclick="speak('你好，很高兴认识你。')">🔊 Ouvir</button></div>
+</section>
 
-<!-- INÍCIO -->
-<section id="inicio" class="page active">
- <div class="section-head">
-  <h2>欢迎来到中国 — Bem-vindo à China!</h2>
-  <p>Começa por explorar o mapa, aprender algumas palavras e descobrir a história de uma das civilizações mais antigas do mundo.</p>
+<section id="mapa">
+ <h2>Mapas da China</h2>
+ <p class="lead">Compara o mapa em português com o Google Maps em inglês e aprende as províncias.</p>
+ <div class="card">
+  <div class="map-tabs">
+   <button class="selected" id="tabPt" onclick="showMap('pt')">Mapa interativo em português</button>
+   <button id="tabGoogle" onclick="showMap('google')">Google Maps — English</button>
+  </div>
+  <div id="portugueseMap"><div id="map"></div>
+   <p class="small">Seleciona uma região no mapa para ver o nome e a informação em português.</p>
+  </div>
+  <div id="googleMapWrap" style="display:none">
+   <iframe id="googleMap" title="Google Maps China in English" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?hl=en&q=China%20provinces&z=4&output=embed"></iframe>
+   <p class="small">Mapa Google com parâmetro de idioma inglês. A apresentação final pode depender das definições da tua conta e do dispositivo.</p>
+   <a href="https://www.google.com/maps?hl=en& q=China" target="_blank" rel="noopener">Abrir Google Maps em inglês</a>
+  </div>
  </div>
- <div class="grid">
-  <div class="card"><div class="big-number" id="homePoints">0</div><strong>Pontos de aprendizagem</strong><p>Continua a estudar e acumula pontos.</p></div>
-  <div class="card"><div class="big-number">100</div><strong>Números para aprender</strong><p>Do zero até cem em mandarim.</p></div>
-  <div class="card"><div class="big-number">33</div><strong>Divisões administradas</strong><p>22 províncias, 5 regiões autónomas, 4 municípios e 2 regiões administrativas especiais.</p></div>
-  <div class="card"><div class="big-number">4</div><strong>Tons do mandarim</strong><p>Mais o tom neutro, fundamental para a pronúncia.</p></div>
+ <div class="card">
+  <h3>Províncias e regiões</h3>
+  <p class="small">Seleciona uma região para conhecer a sua localização, capital e características.</p>
+  <div id="regionList" class="grid"></div>
+  <div id="regionInfo" class="notice" style="margin-top:12px">Escolhe uma região na lista ou no mapa.</div>
  </div>
- <h2 style="margin-top:28px">Começa por aqui</h2>
- <div class="grid">
-  <div class="card"><h3>🗺️ Geografia</h3><p>Descobre onde ficam Pequim, Xangai, Sichuan, Guangdong e todas as outras regiões.</p><button class="btn" onclick="showPage('mapa')">Explorar mapa</button></div>
-  <div class="card"><h3>🀄 Primeiras palavras</h3><p>Aprende a dizer olá, obrigado, adeus e outras expressões essenciais.</p><button class="btn" onclick="showPage('frases')">Aprender frases</button></div>
-  <div class="card"><h3>🚄 A China de comboio</h3><p>Conhece os grandes corredores ferroviários e as principais cidades.</p><button class="btn" onclick="showPage('comboios')">Explorar comboios</button></div>
-  <div class="card"><h3>📜 História</h3><p>Das primeiras dinastias à China contemporânea.</p><button class="btn" onclick="showPage('historia')">Estudar história</button></div>
+ <div class="card">
+  <h3>Quebra-cabeça: descobre a província</h3>
+  <p>Responde às perguntas em português e aprende a localizar as regiões.</p>
+  <div id="mapPuzzle"></div>
+  <div class="btn-row"><button class="btn" onclick="startProvincePuzzle()">Começar quebra-cabeça</button></div>
  </div>
- <div class="card" style="margin-top:18px">
-  <h3>📷 A China em imagens</h3>
+</section>
+
+<section id="mandarim">
+ <h2>Mandarim desde o zero</h2>
+ <p class="lead">Aprende os tons, sons, palavras e frases. Toca no botão para ouvir a pronúncia chinesa.</p>
+ <div class="card"><h3>Os quatro tons e o tom neutro</h3>
   <div class="grid">
-   <div><img class="photo" src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700" alt="Grande Muralha"><p>Grande Muralha</p></div>
-   <div><img class="photo" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=700" alt="Cidade chinesa"><p>Arquitetura tradicional</p></div>
-   <div><img class="photo" src="https://images.unsplash.com/photo-1537531383496-f4749b8032cf?w=700" alt="Paisagem chinesa"><p>Paisagens chinesas</p></div>
-  </div>
-  <div class="photo-links">
-   <a href="https://commons.wikimedia.org/wiki/Category:China" target="_blank">Mais fotografias da China ↗</a>
-   <a href="https://www.china.org.cn/" target="_blank">China.org.cn ↗</a>
+   <div><div class="chinese" style="font-size:30px">mā</div><b>1.º tom</b><p class="small">Alto e constante</p></div>
+   <div><div class="chinese" style="font-size:30px">má</div><b>2.º tom</b><p class="small">Sobe a voz</p></div>
+   <div><div class="chinese" style="font-size:30px">mǎ</div><b>3.º tom</b><p class="small">Desce e sobe</p></div>
+   <div><div class="chinese" style="font-size:30px">mà</div><b>4.º tom</b><p class="small">Desce rapidamente</p></div>
   </div>
  </div>
+ <div class="card"><h3>Vocabulário essencial</h3><div id="vocabulary"></div></div>
+ <div class="card"><h3>Dias da semana</h3><div id="weekDays"></div></div>
+ <div class="card"><h3>Frases básicas</h3><div id="basicPhrases"></div></div>
 </section>
 
-<!-- MAPA -->
-<section id="mapa" class="page">
- <div class="section-head">
-  <h2>🗺️ Mapa interativo da China</h2>
-  <p>Seleciona uma região no mapa para conhecer a sua localização, capital e características.</p>
+<section id="numeros">
+ <h2>Números de 0 a 100</h2><p class="lead">Aprende a ler e dizer os números em mandarim.</p>
+ <div class="card"><label for="numberInput">Experimenta um número</label><input id="numberInput" type="number" min="0" max="100" value="25"><div id="numberResult"></div><button class="btn" onclick="showNumber()">Mostrar e ouvir</button></div>
+ <div class="card"><h3>Tabela de números</h3><div id="numberGrid" class="grid"></div></div>
+</section>
+
+<section id="dialogos">
+ <h2>Diálogos com personagens</h2><p class="lead">Pratica apresentações, idade, profissão, país e situações do quotidiano.</p>
+ <div class="card">
+  <label>Nome da personagem que está a aprender</label><input id="learnerName" value="Ana">
+  <label>Idade</label><input id="learnerAge" type="number" value="25" min="1" max="120">
+  <label>Profissão</label><select id="learnerJob"><option value="老师">Professora</option><option value="学生">Estudante</option><option value="医生">Médica</option><option value="工程师">Engenheira</option><option value="厨师">Cozinheira</option><option value="设计师">Designer</option></select>
+  <label>País</label><select id="learnerCountry"><option value="葡萄牙">Portugal</option><option value="巴西">Brasil</option><option value="安哥拉">Angola</option><option value="中国">China</option><option value="西班牙">Espanha</option><option value="法国">França</option></select>
+  <button class="btn" onclick="startDialogue()">Começar apresentação</button>
  </div>
- <div class="notice">O mapa é carregado de um serviço geográfico externo. É necessário estar ligado à Internet. Algumas fronteiras e designações podem variar consoante a fonte cartográfica.</div>
- <div class="map-layout" style="margin-top:15px">
-  <div id="chinaMap"></div>
-  <div class="card map-info" id="regionDetails">
-   <h3>Explora o mapa</h3>
-   <p>Seleciona uma província ou região para ver os seus detalhes.</p>
-   <p class="muted">Também podes escolher uma região na lista abaixo.</p>
+ <div class="dialogue-stage">
+  <div class="scene">
+   <div class="person" id="personA"><div class="bubble" id="bubbleA">Olá! Vamos conversar?</div><div class="avatar"><div class="hair"></div><div class="head"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="mouth"></i></div><div class="body"></div></div><div class="speaker-name">Ana</div></div>
+   <div class="person" id="personB"><div class="bubble" id="bubbleB">你好! Nǐ hǎo!</div><div class="avatar"><div class="hair"></div><div class="head"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="mouth"></i></div><div class="body"></div></div><div class="speaker-name">Li Wei</div></div>
   </div>
+  <div class="btn-row"><button class="btn" onclick="nextDialogue()">Próxima fala ➜</button><button class="btn light" onclick="repeatDialogue()">🔊 Repetir</button><button class="btn gold" onclick="startDialogue()">Recomeçar</button></div>
+  <div id="dialogueChoices"></div><div id="dialogueStatus" class="small"></div>
  </div>
- <h3 style="margin-top:24px">Regiões administrativas</h3>
- <div id="regionList" class="region-list"></div>
- <div class="card" style="margin-top:20px">
-  <h3>🇹🇼 Nota sobre Taiwan</h3>
-  <p>Taiwan é governada pelas suas próprias instituições, oficialmente República da China. A República Popular da China reivindica Taiwan como parte do seu território, mas não a administra. Por isso, o seu estatuto político é objeto de disputa.</p>
-  <button class="btn secondary" onclick="showTaiwan()">Ler informação sobre Taiwan</button>
-  <div id="taiwanDetails"></div>
- </div>
+ <div class="card"><h3>Outras situações</h3><div class="grid">
+  <button class="region" onclick="loadScenario('restaurant')"><b>🍜 Restaurante</b><span>Fazer um pedido</span></button>
+  <button class="region" onclick="loadScenario('directions')"><b>🧭 Pedir direções</b><span>Encontrar um lugar</span></button>
+  <button class="region" onclick="loadScenario('shopping')"><b>🛍️ Compras</b><span>Perguntar o preço</span></button>
+ </div></div>
 </section>
 
-<!-- MANDARIM -->
-<section id="mandarim" class="page">
- <div class="section-head">
-  <h2>🀄 Primeiros passos no mandarim</h2>
-  <p>O mandarim utiliza tons. O pinyin representa os sons com letras latinas e sinais de tom.</p>
- </div>
+<section id="jogos">
+ <h2>Jogos e quebra-cabeças</h2><p class="lead">Treina a memória, os números, as palavras e a geografia chinesa.</p>
+ <div class="card"><h3>🧩 Desafio das províncias</h3><p>Identifica províncias, capitais e regiões em perguntas em português.</p><div id="provinceGame"></div><button class="btn" onclick="startProvincePuzzle()">Jogar</button></div>
+ <div class="card"><h3>🔢 Desafio dos números</h3><div id="numberGame"></div><button class="btn" onclick="startNumberGame()">Novo desafio</button></div>
+ <div class="card"><h3>🈶 Desafio de vocabulário</h3><div id="wordGame"></div><button class="btn" onclick="startWordGame()">Novo desafio</button></div>
+</section>
+
+<section id="historia">
+ <h2>História da China</h2><p class="lead">Uma cronologia introdutória, da China antiga à atualidade.</p>
+ <div class="card"><div class="timeline" id="historyTimeline"></div></div>
+</section>
+
+<section id="politica">
+ <h2>Política e sistema de governo</h2>
+ <div class="card"><h3>República Popular da China</h3><p>A República Popular da China foi fundada em 1949. O Partido Comunista Chinês (PCC) ocupa a posição central no sistema político do país.</p></div>
  <div class="grid">
-  <div class="card"><h3>Primeiro tom</h3><div class="pinyin">mā</div><p>Alto e constante.</p><button class="speak" onclick="speak('妈')">🔊</button></div>
-  <div class="card"><h3>Segundo tom</h3><div class="pinyin">má</div><p>Tom ascendente.</p><button class="speak" onclick="speak('麻')">🔊</button></div>
-  <div class="card"><h3>Terceiro tom</h3><div class="pinyin">mǎ</div><p>Desce e sobe, dependendo do contexto.</p><button class="speak" onclick="speak('马')">🔊</button></div>
-  <div class="card"><h3>Quarto tom</h3><div class="pinyin">mà</div><p>Curto e descendente.</p><button class="speak" onclick="speak('骂')">🔊</button></div>
+  <div class="card"><h3>Partido Comunista Chinês</h3><p>Fundado em 1921. É o partido governante e tem influência central nas instituições do Estado.</p></div>
+  <div class="card"><h3>Presidente</h3><p>Chefe de Estado, com funções definidas pela Constituição chinesa.</p></div>
+  <div class="card"><h3>Conselho de Estado</h3><p>Órgão executivo central, dirigido pelo primeiro-ministro.</p></div>
+  <div class="card"><h3>Assembleia Popular Nacional</h3><p>Órgão máximo do poder estatal, segundo a Constituição.</p></div>
  </div>
- <div class="card" style="margin-top:18px">
-  <h3>As quatro marcas tonais</h3>
-  <p>¯ Primeiro tom · ˊ Segundo tom · ˇ Terceiro tom · ˋ Quarto tom</p>
-  <p>O tom neutro é pronunciado de forma leve e curta. A mesma sílaba pode ter significados diferentes conforme o tom.</p>
- </div>
- <h3 style="margin-top:25px">Vocabulário elementar</h3>
- <div class="card" id="vocabulary"></div>
- <h3 style="margin-top:25px">Dias da semana</h3>
- <div class="card" id="weekdays"></div>
+ <div class="notice">A política, a história e as relações entre a China continental e Taiwan são temas complexos. A aplicação distingue factos institucionais de reivindicações políticas.</div>
 </section>
 
-<!-- NÚMEROS -->
-<section id="numeros" class="page">
- <div class="section-head">
-  <h2>🔢 Números de 0 a 100</h2>
-  <p>Aprende a contar em mandarim. Carrega no botão de áudio para ouvir a pronúncia.</p>
- </div>
- <div class="card">
-  <div class="row">
-   <label for="numberInput">Escolhe um número:</label>
-   <input type="number" id="numberInput" min="0" max="100" value="10">
-   <button class="btn" onclick="showNumber()">Mostrar</button>
-  </div>
-  <div id="numberResult" style="margin-top:18px"></div>
- </div>
- <h3 style="margin-top:25px">Tabela de números</h3>
- <div class="grid" id="numberGrid"></div>
-</section>
-
-<!-- FRASES -->
-<section id="frases" class="page">
- <div class="section-head">
-  <h2>💬 Frases para o dia a dia</h2>
-  <p>Expressões práticas para viajar, conversar, comer, pedir ajuda e fazer compras.</p>
- </div>
- <div class="row" style="margin-bottom:15px">
-  <select id="phraseFilter" onchange="renderPhrases()">
-   <option value="all">Todas as situações</option>
-   <option value="greetings">Cumprimentos</option>
-   <option value="travel">Viagem</option>
-   <option value="food">Restaurante</option>
-   <option value="shopping">Compras</option>
-   <option value="help">Ajuda</option>
-  </select>
- </div>
- <div class="card" id="phraseList"></div>
- <h3 style="margin-top:25px">Pequeno diálogo: conhecer alguém</h3>
- <div class="card" id="dialogue"></div>
-</section>
-
-<!-- JOGOS -->
-<section id="jogos" class="page">
- <div class="section-head">
-  <h2>🎮 Jogos de aprendizagem</h2>
-  <p>Testa o que aprendeste e ganha pontos.</p>
- </div>
+<section id="comboios">
+ <h2>Comboios e transportes</h2><p class="lead">A China tem uma das maiores redes ferroviárias de alta velocidade do mundo.</p>
  <div class="grid">
-  <div class="card"><h3>🔢 Quiz de números</h3><p>Escolhe a tradução correta de um número chinês.</p><button class="btn" onclick="startNumberQuiz()">Começar</button></div>
-  <div class="card"><h3>🀄 Quiz de vocabulário</h3><p>Associa palavras chinesas aos seus significados.</p><button class="btn" onclick="startWordQuiz()">Começar</button></div>
-  <div class="card"><h3>🗺️ Quiz geográfico</h3><p>Descobre capitais e regiões da China.</p><button class="btn" onclick="startGeoQuiz()">Começar</button></div>
+  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=700" alt="Comboio"><h3>Rede ferroviária</h3><p>Os comboios de alta velocidade ligam grandes cidades e regiões.</p></div>
+  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=700" alt="Estação"><h3>Estações</h3><p>As grandes estações funcionam como centros de transporte.</p></div>
  </div>
- <div class="card" id="gameArea" style="margin-top:18px">
-  <h3>Escolhe um jogo</h3><p>O teu resultado será guardado neste navegador.</p>
- </div>
+ <p><a href="https://www.12306.cn/index/" target="_blank" rel="noopener">China Railway 12306 — bilhetes e informação</a></p>
+ <p><a href="https://www.travelchinaguide.com/china-trains/" target="_blank" rel="noopener">Mapa e guia de comboios</a></p>
 </section>
 
-<!-- HISTÓRIA -->
-<section id="historia" class="page">
- <div class="section-head">
-  <h2>📜 História da China</h2>
-  <p>Uma viagem por milhares de anos de história, dinastias, revoluções e transformações.</p>
- </div>
- <div class="card">
-  <img class="photo" style="height:220px" src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1100" alt="Grande Muralha da China">
-  <p class="muted">A Grande Muralha é um dos símbolos históricos mais conhecidos da China.</p>
- </div>
- <div class="timeline" style="margin-top:25px" id="historyTimeline"></div>
- <div class="grid" style="margin-top:20px">
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=700" alt="Arquitetura chinesa"><h3>Património histórico</h3><p>Templos, palácios, muralhas, cidades antigas e património cultural.</p><a href="https://whc.unesco.org/en/statesparties/cn" target="_blank">Património UNESCO ↗</a></div>
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1513415564515-763d91423bdd?w=700" alt="Templo chinês"><h3>Religiões e filosofias</h3><p>Confucionismo, taoismo, budismo e tradições populares tiveram influência profunda na sociedade chinesa.</p></div>
- </div>
-</section>
-
-<!-- POLÍTICA -->
-<section id="politica" class="page">
- <div class="section-head">
-  <h2>🏛️ Estado e Partido Comunista Chinês</h2>
-  <p>Conhece as instituições, a organização política e a evolução do Partido Comunista Chinês.</p>
- </div>
- <div class="notice">Esta secção é educativa e descritiva. Distingue as instituições do Estado, as estruturas do Partido e as diferentes interpretações históricas e políticas.</div>
- <div class="grid" style="margin-top:15px" id="politicsCards"></div>
- <h3 style="margin-top:25px">História do Partido Comunista Chinês</h3>
- <div class="timeline" id="partyTimeline"></div>
- <div class="card" style="margin-top:15px">
-  <h3>Constituição e instituições</h3>
-  <p>A Constituição da República Popular da China define a estrutura do Estado e as suas instituições. Entre elas estão a Assembleia Popular Nacional, o Conselho de Estado, os tribunais e os governos locais.</p>
-  <a href="https://english.www.gov.cn/archive/lawsregulations/" target="_blank">Consultar legislação oficial ↗</a>
- </div>
-</section>
-
-<!-- COMBOIOS -->
-<section id="comboios" class="page">
- <div class="section-head">
-  <h2>🚄 Comboios e alta velocidade</h2>
-  <p>A rede ferroviária chinesa liga grandes cidades, regiões industriais e zonas interiores.</p>
- </div>
- <div class="card">
-  <img class="photo" style="height:230px" src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1100" alt="Comboio">
-  <h3>A rede ferroviária chinesa</h3>
-  <p>A China construiu uma das maiores redes ferroviárias de alta velocidade do mundo. Os comboios de alta velocidade são normalmente identificados por números de serviço iniciados por G ou D.</p>
-  <a href="https://www.travelchinaguide.com/china-trains/railway-map.htm" target="_blank">Ver mapa ferroviário atualizado ↗</a>
- </div>
- <h3 style="margin-top:25px">Grandes ligações ferroviárias</h3>
- <div class="grid" id="trainRoutes"></div>
- <h3 style="margin-top:25px">Principais cidades ferroviárias</h3>
- <div class="grid" id="railCities"></div>
- <div class="notice" style="margin-top:15px">Os mapas e horários de comboios mudam. Consulta sempre a operadora ou os serviços oficiais antes de viajar. O mapa externo indicado é uma referência visual, não um sistema de horários em tempo real.</div>
-</section>
-
-<!-- ECONOMIA -->
-<section id="economia" class="page">
- <div class="section-head">
-  <h2>🏙️ Economia e zonas especiais</h2>
-  <p>Conhece os principais centros económicos, industriais, tecnológicos e comerciais.</p>
- </div>
- <div class="grid" id="economicZones"></div>
- <h3 style="margin-top:25px">Regiões económicas importantes</h3>
+<section id="economia">
+ <h2>Economia e zonas especiais</h2>
  <div class="grid">
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="Xangai"><h3>Delta do Yangtzé</h3><p>Região económica que inclui Xangai, Jiangsu e Zhejiang, com forte indústria, serviços e tecnologia.</p></div>
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700" alt="Cidade chinesa"><h3>Grande Baía</h3><p>Integra Hong Kong, Macau e várias cidades de Guangdong, incluindo Shenzhen e Guangzhou.</p></div>
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=700" alt="Cidade"><h3>Região de Pequim–Tianjin–Hebei</h3><p>Importante centro político, industrial, científico e de transportes.</p></div>
+  <div class="card"><h3>Shenzhen</h3><p>Zona económica especial desde 1980, importante centro tecnológico e industrial.</p></div>
+  <div class="card"><h3>Shanghai</h3><p>Grande centro financeiro, comercial e portuário.</p></div>
+  <div class="card"><h3>Zhuhai</h3><p>Uma das primeiras zonas económicas especiais.</p></div>
+  <div class="card"><h3>Hainan</h3><p>Província insular com políticas de comércio livre em desenvolvimento.</p></div>
  </div>
- <div class="card" style="margin-top:18px">
-  <h3>Fontes para estudar a economia</h3>
-  <p><a href="https://www.stats.gov.cn/english/" target="_blank">Departamento Nacional de Estatísticas ↗</a></p>
-  <p><a href="https://www.worldbank.org/en/country/china" target="_blank">Banco Mundial — China ↗</a></p>
-  <p><a href="https://www.unido.org/" target="_blank">Organização das Nações Unidas para o Desenvolvimento Industrial ↗</a></p>
- </div>
+ <p><a href="https://data.worldbank.org/country/china" target="_blank" rel="noopener">Indicadores económicos — Banco Mundial</a></p>
 </section>
 
-<!-- CULTURA -->
-<section id="cultura" class="page">
- <div class="section-head">
-  <h2>🥢 Cultura e sociedade chinesa</h2>
-  <p>Gastronomia, festivais, etiqueta, família, cidades, tradições e vida quotidiana.</p>
- </div>
- <div class="grid" id="cultureCards"></div>
- <h3 style="margin-top:25px">Festivais tradicionais</h3>
- <div class="grid" id="festivalCards"></div>
- <h3 style="margin-top:25px">Imagens e cultura</h3>
+<section id="cultura">
+ <h2>Cultura e vida quotidiana</h2>
  <div class="grid">
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=700" alt="Comida chinesa"><h3>Gastronomia</h3><p>A cozinha chinesa é extremamente diversa: Sichuan, Cantão, Hunan, Jiangsu e outras tradições regionais.</p></div>
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=700" alt="Lanternas"><h3>Festivais</h3><p>O Ano Novo Lunar, o Festival das Lanternas e o Festival do Meio do Outono são celebrações importantes.</p></div>
-  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=700" alt="Paisagem"><h3>Viagens</h3><p>Montanhas, rios, aldeias históricas, metrópoles e paisagens naturais.</p></div>
+  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=700" alt="Comida chinesa"><h3>Gastronomia</h3><p>Conhece pratos regionais, chá, arroz, noodles e cozinha tradicional.</p></div>
+  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=700" alt="Lanternas"><h3>Festivais</h3><p>Ano Novo Lunar, Festival das Lanternas e Festival do Meio do Outono.</p></div>
+  <div class="card"><img class="photo" src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700" alt="Grande Muralha"><h3>Património</h3><p>Monumentos, cidades históricas e paisagens culturais.</p></div>
  </div>
+ <p><a href="https://whc.unesco.org/en/statesparties/cn" target="_blank" rel="noopener">Património Mundial da UNESCO na China</a></p>
 </section>
 
-<!-- CADERNO -->
-<section id="caderno" class="page">
- <div class="section-head">
-  <h2>📔 O meu caderno de mandarim</h2>
-  <p>Guarda palavras, frases e notas pessoais para rever mais tarde.</p>
- </div>
- <div class="card">
-  <h3>Adicionar uma nota</h3>
-  <input id="noteHanzi" placeholder="Palavra ou frase em chinês" style="width:100%;margin-bottom:8px">
-  <input id="notePinyin" placeholder="Pinyin" style="width:100%;margin-bottom:8px">
-  <input id="noteMeaning" placeholder="Significado em português" style="width:100%;margin-bottom:8px">
-  <button class="btn" onclick="saveNote()">Guardar no caderno</button>
- </div>
- <div class="card" style="margin-top:15px">
-  <h3>As minhas notas</h3>
-  <div id="notesList"></div>
- </div>
+<section id="caderno">
+ <h2>O meu caderno</h2><p class="lead">Guarda palavras para rever mais tarde. Os dados ficam neste navegador.</p>
+ <div class="card"><label>Palavra ou frase</label><input id="noteChinese" placeholder="你好"><label>Pinyin</label><input id="notePinyin" placeholder="Nǐ hǎo"><label>Tradução</label><input id="noteTranslation" placeholder="Olá"><button class="btn" onclick="saveNote()">Guardar no caderno</button></div>
+ <div class="card"><div id="notesList"></div></div>
 </section>
-
-<!-- PROGRESSO -->
-<section id="progresso" class="page">
- <div class="section-head">
-  <h2>⭐ O meu progresso</h2>
-  <p>O teu percurso de aprendizagem fica guardado neste navegador.</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="stat" id="totalPoints">0</div><p>Pontos acumulados</p></div>
-  <div class="card"><div class="stat" id="gamesPlayed">0</div><p>Jogos realizados</p></div>
-  <div class="card"><div class="stat" id="correctAnswers">0</div><p>Respostas corretas</p></div>
- </div>
- <div class="card" style="margin-top:15px">
-  <h3>Conquistas</h3>
-  <div id="achievements"></div>
- </div>
- <div class="card" style="margin-top:15px">
-  <h3>Dados e privacidade</h3>
-  <p>O progresso e as notas são guardados no armazenamento local do navegador. Não existe sincronização automática entre dispositivos.</p>
-  <button class="btn secondary" onclick="exportData()">Exportar os meus dados</button>
- </div>
-</section>
-
 </main>
-
-<footer>
- <div style="font-size:27px">🇨🇳</div>
- <h2>CHINA VIVA</h2>
- <p>Aprender uma língua é descobrir uma cultura.</p>
- <p>Projeto educativo independente.</p>
- <p>Criado por <strong>Diego</strong> · © <span id="year"></span></p>
-</footer>
+<footer>Criado por <b>Diego</b> · China Viva</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-/* =========================================
-   CHINA VIVA — JAVASCRIPT
-   ========================================= */
-
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = "chinaVivaDiego_v1";
-
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
- points:0,games:0,correct:0,notes:[]
-};
-
-function saveState(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
- updateProgress();
-}
-function addPoints(n){
- state.points += n;
- saveState();
-}
-function updateProgress(){
- $("homePoints").textContent=state.points;
- $("totalPoints").textContent=state.points;
- $("gamesPlayed").textContent=state.games;
- $("correctAnswers").textContent=state.correct;
- const a=[];
- if(state.points>=10)a.push("🥉 Primeiro esforço — 10 pontos");
- if(state.points>=50)a.push("🥈 Estudante dedicado — 50 pontos");
- if(state.points>=100)a.push("🥇 Explorador da China — 100 pontos");
- if(state.games>=3)a.push("🎮 Jogador — 3 jogos");
- if(state.correct>=10)a.push("🧠 Boa memória — 10 respostas corretas");
- $("achievements").innerHTML=a.length?a.map(x=>"<p>"+x+"</p>").join(""):"<p class='muted'>Continua a aprender para desbloquear conquistas.</p>";
-}
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- $(id).classList.add("active");
+/* =========================
+   NAVEGAÇÃO
+========================= */
+const pages=[...document.querySelectorAll("nav button")];
+function go(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===id));
+ pages.forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  window.scrollTo({top:0,behavior:"smooth"});
- if(id==="mapa")setTimeout(initMap,150);
+ if(id==="mapa" && map) setTimeout(()=>map.invalidateSize(),200);
 }
+pages.forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 
-/* ÁUDIO MANDARIM */
+/* =========================
+   ÁUDIO iOS E ANDROID
+========================= */
 let chineseVoice=null;
+let audioReady=false;
+let voicesList=[];
+
 function findChineseVoice(){
- if(!("speechSynthesis" in window))return null;
- const voices=speechSynthesis.getVoices();
- chineseVoice=voices.find(v=>/^zh[-_]CN/i.test(v.lang))
-  ||voices.find(v=>/^zh/i.test(v.lang))||null;
- return chineseVoice;
+ if(!("speechSynthesis" in window)) return null;
+ voicesList=window.speechSynthesis.getVoices();
+ return voicesList.find(v=>/^zh[-_]CN/i.test(v.lang))
+ || voicesList.find(v=>/^zh[-_]Hans/i.test(v.lang))
+ || voicesList.find(v=>/^zh/i.test(v.lang))
+ || null;
+}
+function updateAudioStatus(message){
+ const el=document.getElementById("audioStatus");
+ if(el) el.textContent=message;
+}
+function refreshVoice(){
+ chineseVoice=findChineseVoice();
+ if(chineseVoice){
+  updateAudioStatus("🔊 Mandarim disponível");
+ }else{
+  updateAudioStatus("🔊 Ativar áudio");
+ }
 }
 if("speechSynthesis" in window){
- speechSynthesis.onvoiceschanged=findChineseVoice;
- findChineseVoice();
+ refreshVoice();
+ window.speechSynthesis.onvoiceschanged=refreshVoice;
 }
 function enableAudio(){
  if(!("speechSynthesis" in window)){
-  alert("Este navegador não suporta síntese de voz. Experimenta o Chrome no Android.");
+  alert("Este navegador não disponibiliza síntese de voz. Experimenta Safari ou Chrome atualizados.");
   return;
  }
- speechSynthesis.getVoices();
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance("你好");
- u.lang="zh-CN";u.rate=.8;
- const v=findChineseVoice();if(v)u.voice=v;
- u.onend=()=>alert("Áudio de teste concluído. Se não ouviste nada, verifica as vozes instaladas no Android.");
- u.onerror=()=>alert("Não foi possível reproduzir. Verifica as definições de voz do teu telemóvel.");
- speechSynthesis.speak(u);
+ window.speechSynthesis.cancel();
+ refreshVoice();
+ const test=new SpeechSynthesisUtterance("你好");
+ test.lang="zh-CN";
+ test.rate=.8;
+ if(chineseVoice) test.voice=chineseVoice;
+ test.onstart=()=>{
+  audioReady=true;
+  updateAudioStatus("🔊 Áudio ativo");
+ };
+ test.onerror=(e)=>{
+  updateAudioStatus("⚠️ Verificar voz");
+  console.log("Erro de áudio:",e.error);
+ };
+ window.speechSynthesis.speak(test);
 }
-function speak(text){
+function speak(text,rate=.82){
  if(!("speechSynthesis" in window)){
-  alert("O navegador não suporta áudio automático.");
+  alert("O teu navegador não suporta áudio por síntese de voz.");
   return;
  }
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang="zh-CN";u.rate=.82;u.pitch=1;u.volume=1;
- const v=findChineseVoice();if(v)u.voice=v;
- speechSynthesis.resume();
- speechSynthesis.speak(u);
+ if(!text) return;
+ window.speechSynthesis.cancel();
+ refreshVoice();
+ const utterance=new SpeechSynthesisUtterance(String(text));
+ utterance.lang="zh-CN";
+ utterance.rate=rate;
+ utterance.pitch=1;
+ utterance.volume=1;
+ if(chineseVoice) utterance.voice=chineseVoice;
+ utterance.onstart=()=>updateAudioStatus("🔊 A falar mandarim");
+ utterance.onend=()=>updateAudioStatus(chineseVoice?"🔊 Mandarim disponível":"🔊 Ativar áudio");
+ utterance.onerror=(e)=>{
+  updateAudioStatus("⚠️ Áudio indisponível");
+  console.log("TTS:",e.error);
+ };
+ window.speechSynthesis.speak(utterance);
+}
+function stopAudio(){
+ if("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
-/* NÚMEROS */
-const digits=[
- ["零","líng"],["一","yī"],["二","èr"],["三","sān"],
- ["四","sì"],["五","wǔ"],["六","liù"],["七","qī"],
- ["八","bā"],["九","jiǔ"]
-];
-function numberChinese(n){
- if(n===0)return ["零","líng"];
- if(n===100)return ["一百","yì bǎi"];
- if(n<10)return digits[n];
- if(n===10)return ["十","shí"];
- if(n<20)return ["十"+digits[n%10][0],"shí "+digits[n%10][1]];
- let tens=Math.floor(n/10),units=n%10;
- let hanzi=digits[tens][0]+"十"+(units?digits[units][0]:"");
- let py=digits[tens][1]+" shí"+(units?" "+digits[units][1]:"");
- return [hanzi,py];
+/* =========================
+   PROGRESSO LOCAL
+========================= */
+let points=Number(localStorage.getItem("cv_points")||0);
+let notes=JSON.parse(localStorage.getItem("cv_notes")||"[]");
+let learned=Number(localStorage.getItem("cv_learned")||0);
+function addPoints(n){
+ points+=n;
+ localStorage.setItem("cv_points",points);
+ updateProgress();
 }
-function showNumber(){
- let n=Number($("numberInput").value);
- if(!Number.isInteger(n)||n<0||n>100){alert("Escolhe um número entre 0 e 100.");return;}
- let [h,p]=numberChinese(n);
- $("numberResult").innerHTML=`<div class="big-number">${n}</div>
- <div class="hanzi">${h}</div><div class="pinyin">${p}</div>
- <button class="btn" onclick="speak('${h}')">🔊 Ouvir pronúncia</button>`;
-}
-function renderNumbers(){
- let html="";
- for(let n=0;n<=100;n++){
-  let [h,p]=numberChinese(n);
-  html+=`<div class="card" style="padding:12px">
-   <strong>${n}</strong> · <span class="hanzi">${h}</span>
-   <div class="pinyin" style="font-size:16px">${p}</div>
-   <button class="speak" onclick="speak('${h}')">🔊</button>
-  </div>`;
- }
- $("numberGrid").innerHTML=html;
-}
-
-/* VOCABULÁRIO */
-const vocab=[
- ["你好","nǐ hǎo","Olá"],["谢谢","xièxie","Obrigado/a"],
- ["再见","zàijiàn","Adeus"],["请","qǐng","Por favor"],
- ["对不起","duìbuqǐ","Desculpa"],["没关系","méi guānxi","Não faz mal"],
- ["是","shì","Ser / sim"],["不是","bú shì","Não é"],
- ["我","wǒ","Eu"],["你","nǐ","Tu"],
- ["我们","wǒmen","Nós"],["朋友","péngyou","Amigo"],
- ["中国","Zhōngguó","China"],["葡萄牙","Pútáoyá","Portugal"],
- ["水","shuǐ","Água"],["茶","chá","Chá"],
- ["饭","fàn","Arroz / refeição"],["好","hǎo","Bom"],
- ["很好","hěn hǎo","Muito bom"],["多少钱","duōshao qián","Quanto custa?"]
-];
-function renderVocab(){
- $("vocabulary").innerHTML=vocab.map(v=>`
- <div class="lesson"><div><div class="hanzi">${v[0]}</div>
- <div class="pinyin">${v[1]}</div><div class="translation">${v[2]}</div></div>
- <button class="speak" onclick="speak('${v[0]}')">🔊</button></div>`).join("");
-}
-const weekdays=[
- ["星期一","xīngqī yī","Segunda-feira"],
- ["星期二","xīngqī èr","Terça-feira"],
- ["星期三","xīngqī sān","Quarta-feira"],
- ["星期四","xīngqī sì","Quinta-feira"],
- ["星期五","xīngqī wǔ","Sexta-feira"],
- ["星期六","xīngqī liù","Sábado"],
- ["星期日","xīngqī rì","Domingo"]
-];
-function renderWeekdays(){
- $("weekdays").innerHTML=weekdays.map(v=>`
- <div class="lesson"><div><div class="hanzi">${v[0]}</div>
- <div class="pinyin">${v[1]}</div><div class="translation">${v[2]}</div></div>
- <button class="speak" onclick="speak('${v[0]}')">🔊</button></div>`).join("");
-}
-
-/* FRASES */
-const phrases=[
- ["你好！","Nǐ hǎo!","Olá!","greetings"],
- ["早上好！","Zǎoshang hǎo!","Bom dia!","greetings"],
- ["晚上好！","Wǎnshang hǎo!","Boa noite!","greetings"],
- ["再见！","Zàijiàn!","Adeus!","greetings"],
- ["你叫什么名字？","Nǐ jiào shénme míngzi?","Como te chamas?","greetings"],
- ["我叫……","Wǒ jiào...","Chamo-me...","greetings"],
- ["你会说英语吗？","Nǐ huì shuō Yīngyǔ ma?","Falas inglês?","travel"],
- ["洗手间在哪里？","Xǐshǒujiān zài nǎlǐ?","Onde fica a casa de banho?","travel"],
- ["火车站在哪里？","Huǒchēzhàn zài nǎlǐ?","Onde fica a estação de comboios?","travel"],
- ["我要去北京。","Wǒ yào qù Běijīng.","Quero ir para Pequim.","travel"],
- ["请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Um copo de água, por favor.","food"],
- ["我想吃这个。","Wǒ xiǎng chī zhège.","Quero comer isto.","food"],
- ["这个多少钱？","Zhège duōshao qián?","Quanto custa isto?","shopping"],
- ["太贵了。","Tài guì le.","É demasiado caro.","shopping"],
- ["可以便宜一点吗？","Kěyǐ piányi yìdiǎn ma?","Pode fazer mais barato?","shopping"],
- ["请帮帮我。","Qǐng bāngbang wǒ.","Ajude-me, por favor.","help"],
- ["我不明白。","Wǒ bù míngbai.","Não compreendo.","help"],
- ["请说慢一点。","Qǐng shuō màn yìdiǎn.","Fale mais devagar, por favor.","help"],
- ["谢谢你的帮助。","Xièxie nǐ de bāngzhù.","Obrigado pela ajuda.","help"]
-];
-function renderPhrases(){
- let f=$("phraseFilter").value;
- $("phraseList").innerHTML=phrases.filter(p=>f==="all"||p[3]===f).map(p=>`
- <div class="lesson"><div><div class="hanzi">${p[0]}</div>
- <div class="pinyin">${p[1]}</div><div class="translation">${p[2]}</div></div>
- <button class="speak" onclick="speak('${p[0]}')">🔊</button></div>`).join("");
-}
-const dialogue=[
- ["A","你好！","Nǐ hǎo!","Olá!"],
- ["B","你好！你叫什么名字？","Nǐ hǎo! Nǐ jiào shénme míngzi?","Olá! Como te chamas?"],
- ["A","我叫 Diego。","Wǒ jiào Diego.","Chamo-me Diego."],
- ["B","很高兴认识你！","Hěn gāoxìng rènshi nǐ!","Prazer em conhecer-te!"],
- ["A","我也很高兴！","Wǒ yě hěn gāoxìng!","O prazer é meu!"]
-];
-function renderDialogue(){
- $("dialogue").innerHTML=dialogue.map(d=>`
- <div class="lesson"><div><strong>${d[0]}:</strong>
- <div class="hanzi">${d[1]}</div><div class="pinyin">${d[2]}</div>
- <div class="translation">${d[3]}</div></div>
- <button class="speak" onclick="speak('${d[1]}')">🔊</button></div>`).join("");
-}
-
-/* JOGOS */
-let currentQuestion=null;
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function startNumberQuiz(){
- let n=Math.floor(Math.random()*21);
- let [h]=numberChinese(n);
- let opts=shuffle([n,n+1,n+2,Math.max(0,n-1)].map(String));
- currentQuestion={answer:String(n)};
- renderQuestion("Que número representa "+h+"?",opts);
-}
-function startWordQuiz(){
- let w=vocab[Math.floor(Math.random()*vocab.length)];
- let wrong=shuffle(vocab.filter(x=>x!==w)).slice(0,3).map(x=>x[2]);
- currentQuestion={answer:w[2]};
- renderQuestion("Qual é o significado de "+w[0]+" ("+w[1]+")?",shuffle([w[2],...wrong]));
-}
-const geoQuestions=[
- ["Qual é a capital da China?","Pequim",["Xangai","Cantão","Chengdu"]],
- ["Em que província fica Chengdu?","Sichuan",["Yunnan","Jiangsu","Fujian"]],
- ["Qual é a cidade conhecida como centro financeiro internacional?","Xangai",["Lhasa","Ürümqi","Harbin"]],
- ["Qual é a capital de Guangdong?","Guangzhou",["Nanjing","Wuhan","Kunming"]]
-];
-function startGeoQuiz(){
- let q=geoQuestions[Math.floor(Math.random()*geoQuestions.length)];
- currentQuestion={answer:q[1]};
- renderQuestion(q[0],shuffle([q[1],...q[2]]));
-}
-function renderQuestion(q,opts){
- $("gameArea").innerHTML=`<h3>${q}</h3>
- ${opts.map(o=>`<button class="quiz-option" onclick="answerQuestion(this)">${o}</button>`).join("")}
- <div id="gameFeedback"></div>`;
- state.games++;saveState();
-}
-function answerQuestion(btn){
- if(!currentQuestion)return;
- document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);
- if(btn.textContent===currentQuestion.answer){
-  $("gameFeedback").innerHTML="<div class='feedback good'>✓ Correto! Muito bem!</div>";
-  state.correct++;addPoints(10);
- }else{
-  $("gameFeedback").innerHTML="<div class='feedback bad'>A resposta correta era: "+currentQuestion.answer+"</div>";
- }
- currentQuestion=null;saveState();
-}
-
-/* HISTÓRIA */
-const history=[
- ["c. 2070–1600 a.C.","Dinastia Xia","Tradicionalmente considerada a primeira dinastia chinesa. A sua historicidade e cronologia continuam a ser debatidas."],
- ["c. 1600–1046 a.C.","Dinastia Shang","Desenvolvimento da escrita em inscrições oraculares, bronze e centros urbanos."],
- ["1046–256 a.C.","Dinastia Zhou","Período longo, associado ao Mandato do Céu e ao florescimento de escolas filosóficas."],
- ["221–206 a.C.","Dinastia Qin","Qin Shi Huang unificou os reinos em 221 a.C. e promoveu centralização administrativa."],
- ["206 a.C.–220 d.C.","Dinastia Han","Expansão territorial, administração imperial e desenvolvimento das rotas comerciais da Rota da Seda."],
- ["618–907","Dinastia Tang","Período de grande influência cultural, poesia, comércio e contactos internacionais."],
- ["960–1279","Dinastia Song","Crescimento urbano, avanços tecnológicos, impressão, comércio e inovação."],
- ["1271–1368","Dinastia Yuan","Dinastia estabelecida por governantes mongóis, associada a Kublai Khan."],
- ["1368–1644","Dinastia Ming","Reconstrução do poder imperial, grandes projetos arquitetónicos e expansão marítima inicial."],
- ["1644–1912","Dinastia Qing","Última dinastia imperial chinesa, governada pela casa manchu."],
- ["1839–1842 e 1856–1860","Guerras do Ópio","Conflitos com potências estrangeiras que marcaram a abertura forçada de portos e tratados desiguais."],
- ["1911–1912","Revolução Xinhai","Fim da monarquia imperial e estabelecimento da República da China."],
- ["1937–1945","Guerra Sino-Japonesa","Guerra devastadora integrada no conflito asiático da Segunda Guerra Mundial."],
- ["1945–1949","Guerra Civil","Confronto entre o Partido Comunista Chinês e o Kuomintang, terminado com a vitória comunista no continente."],
- ["1949","Fundação da República Popular","Proclamada em 1 de outubro de 1949 por Mao Zedong em Pequim."],
- ["1958–1962","Grande Salto em Frente","Campanha de transformação económica com consequências humanas catastróficas e uma grande fome."],
- ["1966–1976","Revolução Cultural","Campanha política e social que provocou perseguições, violência e perturbações institucionais."],
- ["1978 em diante","Reformas e abertura","Sob a liderança de Deng Xiaoping, iniciaram-se reformas económicas e maior abertura ao investimento."],
- ["Século XXI","China contemporânea","Crescimento tecnológico, urbanização, expansão económica e maior presença internacional."]
-];
-function renderHistory(){
- $("historyTimeline").innerHTML=history.map(x=>`
- <div class="event"><strong>${x[0]}</strong><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("");
-}
-
-/* POLÍTICA E PARTIDO */
-const politics=[
- ["Partido Comunista Chinês","Fundado em 1921. É o partido governante da República Popular da China e ocupa uma posição central no sistema político."],
- ["Congresso Nacional do Partido","Reúne-se normalmente de cinco em cinco anos e define orientações políticas e a liderança partidária."],
- ["Comité Central","Órgão eleito pelo Congresso do Partido, com papel importante na direção política."],
- ["Secretário-geral","Principal cargo de liderança do Partido Comunista Chinês."],
- ["Presidente da República","Chefe de Estado da República Popular da China."],
- ["Conselho de Estado","Órgão executivo central, chefiado pelo primeiro-ministro."],
- ["Assembleia Popular Nacional","Órgão estatal máximo de poder, segundo a Constituição chinesa."],
- ["Governos provinciais","Administram as províncias, regiões autónomas e municípios diretamente subordinados ao governo central."]
-];
-function renderPolitics(){
- $("politicsCards").innerHTML=politics.map(p=>`
- <div class="card"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
-}
-const partyHistory=[
- ["1921","Fundação do Partido Comunista Chinês em Xangai."],
- ["1949","O Partido Comunista assume o poder no continente e é proclamada a República Popular."],
- ["1949–1976","Período de liderança de Mao Zedong, marcado por campanhas políticas e profundas transformações sociais."],
- ["1978","Reformas económicas e abertura iniciadas sob Deng Xiaoping."],
- ["Décadas de 1980–2000","Transformação económica, industrialização, urbanização e integração internacional."],
- ["2001","Entrada da China na Organização Mundial do Comércio."],
- ["2012 em diante","Xi Jinping assume a liderança do Partido e inicia uma nova fase política."]
-];
-function renderParty(){
- $("partyTimeline").innerHTML=partyHistory.map(p=>`
- <div class="event"><strong>${p[0]}</strong><p>${p[1]}</p></div>`).join("");
-}
-
-/* COMBOIOS */
-const routes=[
- ["Pequim – Xangai","Um dos corredores ferroviários de alta velocidade mais importantes do país."],
- ["Pequim – Guangzhou","Liga o norte e o sul, passando por grandes centros urbanos."],
- ["Xangai – Kunming","Liga a costa oriental ao sudoeste chinês."],
- ["Pequim – Harbin","Importante ligação para o nordeste e regiões de clima frio."],
- ["Chengdu – Chongqing","Ligação essencial no desenvolvimento do oeste e sudoeste."],
- ["Guangzhou – Shenzhen – Hong Kong","Corredor importante no sul e na Grande Baía."]
-];
-function renderTrains(){
- $("trainRoutes").innerHTML=routes.map(r=>`
- <div class="card"><h3>🚄 ${r[0]}</h3><p>${r[1]}</p></div>`).join("");
- const cities=[
- ["Pequim","Capital e grande centro ferroviário do norte."],
- ["Xangai","Centro financeiro e importante terminal ferroviário."],
- ["Guangzhou","Grande nó ferroviário do sul."],
- ["Wuhan","Importante ponto de ligação no centro da China."],
- ["Chengdu","Centro de transportes do sudoeste."],
- ["Xi'an","Nó ferroviário histórico no interior."]
- ];
- $("railCities").innerHTML=cities.map(c=>`
- <div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
-}
-
-/* ECONOMIA */
-const zones=[
- ["Shenzhen","Zona Económica Especial criada em 1980. Centro de tecnologia, indústria e inovação."],
- ["Zhuhai","Uma das primeiras Zonas Económicas Especiais, junto a Macau."],
- ["Shantou","Zona Económica Especial na província de Guangdong."],
- ["Xiamen","Zona Económica Especial na província de Fujian."],
- ["Hainan","Província insular com políticas de porto de comércio livre."],
- ["Pudong, Xangai","Área de desenvolvimento financeiro, industrial e tecnológico."],
- ["Tianjin Binhai","Área de desenvolvimento industrial e logístico."],
- ["Grande Baía Guangdong–Hong Kong–Macau","Região de integração económica e infraestruturas."]
-];
-function renderEconomy(){
- $("economicZones").innerHTML=zones.map(z=>`
- <div class="card"><h3>${z[0]}</h3><p>${z[1]}</p></div>`).join("");
-}
-
-/* CULTURA */
-const cultures=[
- ["Família e sociedade","A família tem um papel importante na sociedade. As práticas variam entre gerações, regiões e contextos urbanos e rurais."],
- ["Educação","A educação é altamente valorizada. O sistema inclui exames nacionais e um setor universitário de grande dimensão."],
- ["Gastronomia","A cozinha varia muito entre regiões: Sichuan, Cantão, Hunan, Shandong e outras tradições."],
- ["Transportes","Metrôs, autocarros, bicicletas partilhadas, comboios e voos ligam as cidades."],
- ["Pagamentos digitais","Aplicações móveis como Alipay e WeChat Pay são muito utilizadas, embora os meios disponíveis variem."],
- ["Etiqueta","Cumprimentar com cortesia, respeitar os mais velhos e ter atenção aos costumes locais são boas práticas."]
-];
-function renderCulture(){
- $("cultureCards").innerHTML=cultures.map(c=>`
- <div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
- const festivals=[
- ["Ano Novo Lunar","Celebração familiar mais importante para muitas pessoas. A data varia no calendário lunissolar."],
- ["Festival das Lanternas","Marca tradicionalmente o fim das celebrações do Ano Novo Lunar."],
- ["Festival Qingming","Dia de homenagem aos antepassados e de visita aos túmulos."],
- ["Festival do Barco-Dragão","Associado a corridas de barcos e ao consumo de zongzi."],
- ["Festival do Meio do Outono","Celebração associada à lua, à família e aos bolos da lua."]
- ];
- $("festivalCards").innerHTML=festivals.map(f=>`
- <div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
-}
-
-/* CADERNO */
-function renderNotes(){
- $("notesList").innerHTML=state.notes.length?state.notes.map((n,i)=>`
- <div class="lesson"><div><div class="hanzi">${escapeHTML(n.h)}</div>
- <div class="pinyin">${escapeHTML(n.p)}</div>
- <div class="translation">${escapeHTML(n.m)}</div></div>
- <button class="btn small secondary" onclick="deleteNote(${i})">Apagar</button></div>`).join(""):"<p class='muted'>Ainda não tens notas guardadas.</p>";
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function updateProgress(){
+ document.getElementById("points").textContent=points;
+ document.getElementById("wordsCount").textContent=notes.length;
+ document.getElementById("progressBar").style.width=Math.min(100,points/5)+"%";
+ document.getElementById("progressText").textContent=points+" pontos acumulados. Continua a praticar!";
 }
 function saveNote(){
- let h=$("noteHanzi").value.trim(),p=$("notePinyin").value.trim(),m=$("noteMeaning").value.trim();
- if(!h||!m){alert("Preenche pelo menos a palavra e o significado.");return;}
- state.notes.push({h,p,m});saveState();renderNotes();
- $("noteHanzi").value="";$("notePinyin").value="";$("noteMeaning").value="";
-}
-function deleteNote(i){
- if(confirm("Queres apagar esta nota?")){state.notes.splice(i,1);saveState();renderNotes();}
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="china-viva-dados.json";a.click();
- URL.revokeObjectURL(url);
-}
-
-/* MAPA E PROVÍNCIAS */
-const regions=[
- ["Anhui","Hefei","Província"],["Fujian","Fuzhou","Província"],
- ["Gansu","Lanzhou","Província"],["Guangdong","Guangzhou","Província"],
- ["Guizhou","Guiyang","Província"],["Hainan","Haikou","Província"],
- ["Hebei","Shijiazhuang","Província"],["Heilongjiang","Harbin","Província"],
- ["Henan","Zhengzhou","Província"],["Hubei","Wuhan","Província"],
- ["Hunan","Changsha","Província"],["Jiangsu","Nanjing","Província"],
- ["Jiangxi","Nanchang","Província"],["Jilin","Changchun","Província"],
- ["Liaoning","Shenyang","Província"],["Qinghai","Xining","Província"],
- ["Shaanxi","Xi'an","Província"],["Shandong","Jinan","Província"],
- ["Shanxi","Taiyuan","Província"],["Sichuan","Chengdu","Província"],
- ["Yunnan","Kunming","Província"],["Zhejiang","Hangzhou","Província"],
- ["Guangxi","Nanning","Região autónoma"],
- ["Mongólia Interior","Hohhot","Região autónoma"],
- ["Ningxia","Yinchuan","Região autónoma"],
- ["Xinjiang","Ürümqi","Região autónoma"],
- ["Tibete","Lhasa","Região autónoma"],
- ["Pequim","Pequim","Município"],
- ["Tianjin","Tianjin","Município"],
- ["Xangai","Xangai","Município"],
- ["Chongqing","Chongqing","Município"],
- ["Hong Kong","Hong Kong","Região administrativa especial"],
- ["Macau","Macau","Região administrativa especial"]
-];
-
-const aliases={
- "北京":"Pequim","天津":"Tianjin","上海":"Xangai","重庆":"Chongqing",
- "河北":"Hebei","山西":"Shanxi","辽宁":"Liaoning","吉林":"Jilin",
- "黑龙江":"Heilongjiang","江苏":"Jiangsu","浙江":"Zhejiang",
- "安徽":"Anhui","福建":"Fujian","江西":"Jiangxi","山东":"Shandong",
- "河南":"Henan","湖北":"Hubei","湖南":"Hunan","广东":"Guangdong",
- "海南":"Hainan","四川":"Sichuan","贵州":"Guizhou","云南":"Yunnan",
- "陕西":"Shaanxi","甘肃":"Gansu","青海":"Qinghai","台湾":"Taiwan",
- "内蒙古":"Mongólia Interior","广西":"Guangxi","宁夏":"Ningxia",
- "新疆":"Xinjiang","西藏":"Tibete","香港":"Hong Kong","澳门":"Macau"
-};
-let map=null,geoLayer=null;
-function initMap(){
- if(map||!$("chinaMap")||!window.L)return;
- map=L.map("chinaMap").setView([35.5,103.5],3);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-  maxZoom:8,attribution:"© OpenStreetMap"
- }).addTo(map);
- fetch("https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json")
- .then(r=>{if(!r.ok)throw Error("Mapa indisponível");return r.json();})
- .then(data=>{
-  geoLayer=L.geoJSON(data,{
-   style:()=>({color:"#ffffff",weight:1,fillColor:"#b83b43",fillOpacity:.35}),
-   onEachFeature:(feature,layer)=>{
-    const props=feature.properties||{};
-    const raw=props.name||props.NAME||props.fullname||"";
-    const name=aliases[raw]||raw;
-    layer.bindTooltip(name);
-    layer.on("click",()=>showRegion(name));
-    layer.on("mouseover",()=>layer.setStyle({fillColor:"#e4b85c",fillOpacity:.8}));
-    layer.on("mouseout",()=>geoLayer.resetStyle(layer));
-   }
-  }).addTo(map);
-  map.fitBounds(geoLayer.getBounds());
- })
- .catch(()=>{$("regionDetails").innerHTML="<h3>Mapa indisponível</h3><p>Não foi possível carregar os limites geográficos. Utiliza a lista de regiões abaixo ou tenta novamente mais tarde.</p>";});
-}
-function showRegion(name){
- let r=regions.find(x=>x[0].toLowerCase()===name.toLowerCase());
- if(!r){
-  $("regionDetails").innerHTML=`<h3>${escapeHTML(name)}</h3><p>Esta área foi identificada no mapa. Consulta a lista de regiões para mais informação.</p>`;
-  return;
- }
- $("regionDetails").innerHTML=`
- <h3>${r[0]}</h3><p><strong>Categoria:</strong> ${r[2]}</p>
- <p><strong>Capital:</strong> ${r[1]}</p>
- <p>Explora a região, a sua geografia, cultura, economia e tradições.</p>
- <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r[0]+" China")}" target="_blank">Ver fotografias de ${r[0]} ↗</a>
- <p><button class="btn small" onclick="speak('${r[0]}')">🔊 Ouvir nome</button></p>`;
- addPoints(1);
-}
-function renderRegionList(){
- $("regionList").innerHTML=regions.map(r=>
- `<button class="region-chip" onclick="showRegion('${r[0]}')">${r[0]}</button>`).join("");
-}
-function showTaiwan(){
- $("taiwanDetails").innerHTML="<p><strong>Taiwan:</strong> território insular com governo e instituições próprias. A República Popular da China reivindica a ilha, mas não exerce controlo administrativo sobre ela. O estatuto internacional de Taiwan é complexo e disputado.</p>";
-}
-
-/* ARRANQUE */
-function boot(){
- $("year").textContent=new Date().getFullYear();
- renderNumbers();
- renderVocab();
- renderWeekdays();
- renderPhrases();
- renderDialogue();
- renderHistory();
- renderPolitics();
- renderParty();
- renderTrains();
- renderEconomy();
- renderCulture();
- renderRegionList();
+ const h=document.getElementById("noteChinese").value.trim();
+ const p=document.getElementById("notePinyin").value.trim();
+ const t=document.getElementById("noteTranslation").value.trim();
+ if(!h||!t){alert("Preenche a palavra e a tradução.");return;}
+ notes.push({h,p,t});
+ localStorage.setItem("cv_notes",JSON.stringify(notes));
+ document.getElementById("noteChinese").value="";
+ document.getElementById("notePinyin").value="";
+ document.getElementById("noteTranslation").value="";
  renderNotes();
  updateProgress();
- showNumber();
 }
-boot();
+function renderNotes(){
+ const el=document.getElementById("notesList");
+ if(!notes.length){el.innerHTML="<p class='small'>Ainda não guardaste palavras.</p>";return;}
+ el.innerHTML=notes.map((n,i)=>`<div class="card"><b class="chinese">${safe(n.h)}</b><div class="pinyin">${safe(n.p)}</div><div>${safe(n.t)}</div><button class="btn light" onclick="speak(${JSON.stringify(n.h).replace(/</g,"\\u003c")})">🔊 Ouvir</button> <button class="btn light" onclick="deleteNote(${i})">Apagar</button></div>`).join("");
+}
+function deleteNote(i){
+ notes.splice(i,1);
+ localStorage.setItem("cv_notes",JSON.stringify(notes));
+ renderNotes();updateProgress();
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* =========================
+   PROVÍNCIAS E MAPA
+========================= */
+const provinces=[
+ ["Pequim","Beijing","北京","Běijīng","Pequim",39.9042,116.4074,"Município diretamente subordinado ao governo central."],
+ ["Tianjin","Tianjin","天津","Tiānjīn","Tianjin",39.0842,117.2010,"Grande cidade portuária do norte."],
+ ["Hebei","Hebei","河北","Héběi","Shijiazhuang",38.0428,114.5149,"Província que rodeia Pequim e Tianjin."],
+ ["Shanxi","Shanxi","山西","Shānxī","Taiyuan",37.8706,112.5489,"Conhecida pelo património histórico e carvão."],
+ ["Mongólia Interior","Inner Mongolia","内蒙古","Nèi Měnggǔ","Hohhot",40.8426,111.7492,"Região autónoma no norte da China."],
+ ["Liaoning","Liaoning","辽宁","Liáoníng","Shenyang",41.8057,123.4315,"Província industrial do nordeste."],
+ ["Jilin","Jilin","吉林","Jílín","Changchun",43.8171,125.3235,"Província do nordeste chinês."],
+ ["Heilongjiang","Heilongjiang","黑龙江","Hēilóngjiāng","Harbin",45.8038,126.5350,"Província mais setentrional da China continental."],
+ ["Shanghai","Shanghai","上海","Shànghǎi","Shanghai",31.2304,121.4737,"Município e centro financeiro internacional."],
+ ["Jiangsu","Jiangsu","江苏","Jiāngsū","Nanjing",32.0603,118.7969,"Província costeira com forte indústria."],
+ ["Zhejiang","Zhejiang","浙江","Zhèjiāng","Hangzhou",30.2741,120.1551,"Conhecida pela tecnologia e comércio."],
+ ["Anhui","Anhui","安徽","Ānhuī","Hefei",31.8206,117.2272,"Província do leste da China."],
+ ["Fujian","Fujian","福建","Fújiàn","Fuzhou",26.0745,119.2965,"Província costeira em frente a Taiwan."],
+ ["Jiangxi","Jiangxi","江西","Jiāngxī","Nanchang",28.6829,115.8579,"Região de montanhas, rios e património."],
+ ["Shandong","Shandong","山东","Shāndōng","Jinan",36.6512,117.1201,"Província costeira do mar Amarelo."],
+ ["Henan","Henan","河南","Hénán","Zhengzhou",34.7466,113.6254,"Região central importante na história chinesa."],
+ ["Hubei","Hubei","湖北","Húběi","Wuhan",30.5928,114.3055,"Localizada na China central."],
+ ["Hunan","Hunan","湖南"," Húnán","Changsha",28.2282,112.9388,"Conhecida pela gastronomia picante."],
+ ["Guangdong","Guangdong","广东","Guǎngdōng","Guangzhou",23.1291,113.2644,"Grande centro industrial e comercial do sul."],
+ ["Guangxi","Guangxi","广西","Guǎngxī","Nanning",22.8170,108.3665,"Região autónoma conhecida pelas paisagens cársicas."],
+ ["Hainan","Hainan","海南","Hǎinán","Haikou",20.0440,110.1999,"Província insular tropical."],
+ ["Chongqing","Chongqing","重庆","Chóngqìng","Chongqing",29.5630,106.5516,"Grande município montanhoso no interior."],
+ ["Sichuan","Sichuan","四川","Sìchuān","Chengdu",30.5728,104.0668,"Conhecida pela gastronomia e pelos pandas."],
+ ["Guizhou","Guizhou","贵州","Guìzhōu","Guiyang",26.6470,106.6302,"Província montanhosa do sudoeste."],
+ ["Yunnan","Yunnan","云南","Yúnnán","Kunming",25.0389,102.7183,"Região de grande diversidade étnica e natural."],
+ ["Tibete","Tibet","西藏","Xīzàng","Lhasa",29.6520,91.1721,"Região autónoma do planalto tibetano."],
+ ["Shaanxi","Shaanxi","陕西","Shǎnxī","Xi'an",34.3416,108.9398,"Província histórica de Xi'an e dos guerreiros de terracota."],
+ ["Gansu","Gansu","甘肃","Gānsù","Lanzhou",36.0611,103.8343,"Corredor histórico da Rota da Seda."],
+ ["Qinghai","Qinghai","青海","Qīnghǎi","Xining",36.6171,101.7782,"Província de planaltos e lagos."],
+ ["Ningxia","Ningxia","宁夏","Níngxià","Yinchuan",38.4872,106.2309,"Região autónoma no noroeste."],
+ ["Xinjiang","Xinjiang","新疆","Xīnjiāng","Ürümqi",43.8256,87.6168,"Região autónoma extensa no noroeste."],
+ ["Hong Kong","Hong Kong","香港","Xiānggǎng","Hong Kong",22.3193,114.1694,"Região Administrativa Especial."],
+ ["Macau","Macau","澳门","Àomén","Macau",22.1987,113.5439,"Região Administrativa Especial."],
+ ["Taiwan","Taiwan","台湾","Táiwān","Taipei",25.0330,121.5654,"Taiwan é governada pelas suas próprias instituições; o seu estatuto é objeto de disputa política."]
+];
+
+let map=null;
+function initMap(){
+ if(!window.L || map) return;
+ map=L.map("map").setView([35.5,103.8],4);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:18,attribution:"© OpenStreetMap"
+ }).addTo(map);
+ provinces.forEach(p=>{
+  const marker=L.circleMarker([p[5],p[6]],{
+   radius:6,color:"#a51c30",fillColor:"#d83b48",fillOpacity:.85,weight:2
+  }).addTo(map);
+  marker.bindTooltip(p[0],{direction:"top"});
+  marker.on("click",()=>showRegion(p));
+ });
+}
+function showRegion(p){
+ document.getElementById("regionInfo").innerHTML=
+ `<b>${safe(p[0])} · ${safe(p[1])}</b><br><span class="chinese">${safe(p[2])}</span> · ${safe(p[3])}<br>Capital: ${safe(p[4])}<br>${safe(p[7])}`;
+ if(map) map.setView([p[5],p[6]],6);
+}
+function renderRegions(){
+ document.getElementById("regionList").innerHTML=provinces.map((p,i)=>
+ `<button class="region" onclick="showRegion(provinces[${i}])"><b>${safe(p[0])}</b><span>${safe(p[1])} · ${safe(p[2])}</span></button>`
+ ).join("");
+}
+function showMap(which){
+ const pt=which==="pt";
+ document.getElementById("portugueseMap").style.display=pt?"block":"none";
+ document.getElementById("googleMapWrap").style.display=pt?"none":"block";
+ document.getElementById("tabPt").classList.toggle("selected",pt);
+ document.getElementById("tabGoogle").classList.toggle("selected",!pt);
+ if(pt && map) setTimeout(()=>map.invalidateSize(),100);
+}
+
+/* =========================
+   VOCABULÁRIO E FRASES
+========================= */
+const vocab=[
+ ["你好","Nǐ hǎo","Olá"],["谢谢","Xièxie","Obrigado/a"],["再见","Zàijiàn","Adeus"],["请","Qǐng","Por favor"],["对不起","Duìbuqǐ","Desculpa"],["没关系","Méi guānxi","Não faz mal"],["是","Shì","Sim / ser"],["不是","Bú shì","Não / não ser"],["水","Shuǐ","Água"],["朋友","Péngyou","Amigo/a"],["中国","Zhōngguó","China"],["葡萄牙","Pútáoyá","Portugal"],["学习","Xuéxí","Estudar"],["吃饭","Chīfàn","Comer uma refeição"],["多少钱","Duōshao qián","Quanto custa?"]
+];
+const days=[
+ ["星期一","Xīngqī yī","Segunda-feira"],["星期二","Xīngqī èr","Terça-feira"],["星期三","Xīngqī sān","Quarta-feira"],["星期四","Xīngqī sì","Quinta-feira"],["星期五","Xīngqī wǔ","Sexta-feira"],["星期六","Xīngqī liù","Sábado"],["星期日","Xīngqī rì","Domingo"]
+];
+const phrases=[
+ ["我叫安娜。","Wǒ jiào Ānnà.","Chamo-me Ana."],
+ ["你叫什么名字？","Nǐ jiào shénme míngzi?","Como te chamas?"],
+ ["我来自葡萄牙。","Wǒ láizì Pútáoyá.","Sou de Portugal."],
+ ["我听不懂。","Wǒ tīng bù dǒng.","Não compreendo."],
+ ["请说慢一点。","Qǐng shuō màn yìdiǎn.","Fale mais devagar, por favor."],
+ ["洗手间在哪里？","Xǐshǒujiān zài nǎlǐ?","Onde fica a casa de banho?"],
+ ["这个多少钱？","Zhège duōshao qián?","Quanto custa isto?"]
+];
+function renderWordRows(data){
+ return data.map(w=>`<div class="card word"><div><div class="chinese">${safe(w[0])}</div><div class="pinyin">${safe(w[1])}</div><div class="translation">${safe(w[2])}</div></div><button class="listen" onclick="speak(${JSON.stringify(w[0])})">🔊</button></div>`).join("");
+}
+document.getElementById("vocabulary").innerHTML=renderWordRows(vocab);
+document.getElementById("weekDays").innerHTML=renderWordRows(days);
+document.getElementById("basicPhrases").innerHTML=renderWordRows(phrases);
+
+/* =========================
+   NÚMEROS CHINESES 0–100
+========================= */
+const digits=["零","一","二","三","四","五","六","七","八","九"];
+const digitPy=["líng","yī","èr","sān","sì","wǔ","liù","qī","bā","jiǔ"];
+function numberChinese(n){
+ n=Math.max(0,Math.min(100,Math.floor(Number(n)||0)));
+ if(n<10)return [digits[n],digitPy[n]];
+ if(n===10)return ["十","shí"];
+ if(n===100)return ["一百","yì bǎi"];
+ const tens=Math.floor(n/10),units=n%10;
+ if(units===0)return [digits[tens]+"十",digitPy[tens]+" shí"];
+ if(tens===1)return ["十"+digits[units],"shí "+digitPy[units]];
+ return [digits[tens]+"十"+digits[units],digitPy[tens]+" shí "+digitPy[units]];
+}
+function showNumber(){
+ const n=Number(document.getElementById("numberInput").value);
+ if(!Number.isInteger(n)||n<0||n>100){alert("Escolhe um número entre 0 e 100.");return;}
+ const r=numberChinese(n);
+ document.getElementById("numberResult").innerHTML=`<div class="chinese" style="font-size:42px">${r[0]}</div><div class="pinyin">${r[1]}</div><p>${n}</p><button class="btn" onclick="speak(${JSON.stringify(r[0])})">🔊 Ouvir</button>`;
+ addPoints(1);
+}
+document.getElementById("numberGrid").innerHTML=Array.from({length:101},(_,i)=>{
+ const r=numberChinese(i);
+ return `<button class="region" onclick="speak(${JSON.stringify(r[0])})"><b>${i} · ${r[0]}</b><span>${r[1]}</span></button>`;
+}).join("");
+showNumber();
+
+/* =========================
+   DIÁLOGOS PERSONALIZADOS
+========================= */
+let dialogueLines=[],dialogueIndex=0,dialogueDone=false;
+function startDialogue(){
+ const name=document.getElementById("learnerName").value.trim()||"Ana";
+ const age=Math.max(1,Math.min(120,Number(document.getElementById("learnerAge").value)||25));
+ const job=document.getElementById("learnerJob").value;
+ const country=document.getElementById("learnerCountry").value;
+ const jobPy={"老师":"lǎoshī","学生":"xuésheng","医生":"yīshēng","工程师":"gōngchéngshī","厨师":"chúshī","设计师":"shèjìshī"};
+ const countryPy={"葡萄牙":"Pútáoyá","巴西":"Bāxī","安哥拉":"Āngēlā","中国":"Zhōngguó","西班牙":"Xībānyá","法国":"Fǎguó"};
+ const ageCh=numberChinese(age);
+ dialogueLines=[
+  ["B","你好！很高兴认识你。","Nǐ hǎo! Hěn gāoxìng rènshi nǐ.","Olá! Muito prazer em conhecer-te."],
+  ["A",`你好！我叫${name}。`,"Nǐ hǎo! Wǒ jiào "+name+".","Olá! Chamo-me "+name+"."],
+  ["B","你今年多大？","Nǐ jīnnián duō dà?","Que idade tens?"],
+  ["A",`我今年${ageCh[0]}岁。`,`Wǒ jīnnián ${ageCh[1]} suì.`,"Tenho "+age+" anos."],
+  ["B","你做什么工作？","Nǐ zuò shénme gōngzuò?","Qual é a tua profissão?"],
+  ["A",`我是${job}。`,"Wǒ shì "+jobPy[job]+".","Sou "+document.getElementById("learnerJob").selectedOptions[0].text.toLowerCase()+"."],
+  ["B","你来自哪个国家？","Nǐ láizì nǎge guójiā?","De que país és?"],
+  ["A",`我来自${country}。`,"Wǒ láizì "+countryPy[country]+".","Sou de "+document.getElementById("learnerCountry").selectedOptions[0].text+"."],
+  ["B","太好了！欢迎你！","Tài hǎo le! Huānyíng nǐ!","Que bom! Bem-vindo/a!"]
+ ];
+ dialogueIndex=0;dialogueDone=false;showDialogueLine();
+}
+function showDialogueLine(){
+ const line=dialogueLines[dialogueIndex];
+ if(!line)return;
+ const side=line[0],bubble=document.getElementById(side==="A"?"bubbleA":"bubbleB");
+ bubble.innerHTML=`<div class="chinese">${safe(line[1])}</div><div class="pinyin">${safe(line[2])}</div><div class="translation">${safe(line[3])}</div>`;
+ document.getElementById("personA").classList.toggle("talking",side==="A");
+ document.getElementById("personB").classList.toggle("talking",side==="B");
+ speak(line[1]);
+ document.getElementById("dialogueStatus").textContent="Fala "+(dialogueIndex+1)+" de "+dialogueLines.length;
+ document.getElementById("dialogueChoices").innerHTML="";
+}
+function nextDialogue(){
+ if(!dialogueLines.length){startDialogue();return;}
+ if(dialogueIndex<dialogueLines.length-1){
+  dialogueIndex++;showDialogueLine();
+ }else if(!dialogueDone){
+  dialogueDone=true;
+  document.getElementById("dialogueStatus").textContent="Diálogo concluído! Excelente trabalho.";
+  document.getElementById("dialogueChoices").innerHTML="<div class='notice'>恭喜你！Gōngxǐ nǐ! Parabéns! Terminaste o diálogo.</div>";
+  addPoints(5);
+ }
+}
+function repeatDialogue(){
+ if(dialogueLines[dialogueIndex]) speak(dialogueLines[dialogueIndex][1]);
+}
+function loadScenario(type){
+ const scenarios={
+ restaurant:[["B","欢迎光临！","Huānyíng guānglín!","Bem-vindo ao restaurante!"],["A","我要一碗米饭。","Wǒ yào yì wǎn mǐfàn.","Quero uma tigela de arroz."],["B","你要喝什么？","Nǐ yào hē shénme?","O que queres beber?"],["A","请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Uma água, por favor."]],
+ directions:[["A","请问，地铁站在哪里？","Qǐngwèn, dìtiězhàn zài nǎlǐ?","Onde fica o metro, por favor?"],["B","一直走，然后左转。","Yìzhí zǒu, ránhòu zuǒ zhuǎn.","Segue em frente e depois vira à esquerda."],["A","谢谢你！","Xièxie nǐ!","Obrigado/a!"]],
+ shopping:[["A","这个多少钱？","Zhège duōshao qián?","Quanto custa isto?"],["B","五十元。","Wǔshí yuán.","Cinquenta yuans."],["A","可以便宜一点吗？","Kěyǐ piányi yìdiǎn ma?","Pode fazer mais barato?" ]]
+ };
+ dialogueLines=scenarios[type];dialogueIndex=0;dialogueDone=false;showDialogueLine();
+ go("dialogos");
+}
+
+/* =========================
+   QUEBRA-CABEÇA DAS PROVÍNCIAS
+========================= */
+let provinceQuestion=null,provinceScore=0;
+function startProvincePuzzle(){
+ const p=provinces[Math.floor(Math.random()*provinces.length)];
+ provinceQuestion=p;
+ const wrong=provinces.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3);
+ const options=[p,...wrong].sort(()=>Math.random()-.5);
+ const html=`<div class="notice">📍 Pergunta: qual é a capital de <b>${safe(p[0])}</b> (${safe(p[2])})?</div>`+
+ options.map(x=>`<button class="quiz-option" onclick="answerProvince(${provinces.indexOf(x)})">${safe(x[4])}</button>`).join("")+
+ `<div id="provinceFeedback" class="quiz-feedback">Escolhe uma resposta.</div>`;
+ document.getElementById("mapPuzzle").innerHTML=html;
+ document.getElementById("provinceGame").innerHTML=html;
+}
+function answerProvince(index){
+ if(!provinceQuestion)return;
+ const correct=provinces[index]===provinceQuestion;
+ const el=document.getElementById("provinceFeedback");
+ if(correct){
+  el.innerHTML="✅ Correto! "+safe(provinceQuestion[4])+" é a capital de "+safe(provinceQuestion[0])+".";
+  addPoints(3);
+ }else{
+  el.innerHTML="❌ Ainda não. A resposta correta é "+safe(provinceQuestion[4])+".";
+ }
+ provinceQuestion=null;
+}
+
+/* =========================
+   JOGOS DE NÚMEROS E PALAVRAS
+========================= */
+let currentNumber=null;
+function startNumberGame(){
+ currentNumber=Math.floor(Math.random()*101);
+ const r=numberChinese(currentNumber);
+ const choices=[currentNumber];
+ while(choices.length<4){
+  const n=Math.floor(Math.random()*101);
+  if(!choices.includes(n))choices.push(n);
+ }
+ choices.sort(()=>Math.random()-.5);
+ document.getElementById("numberGame").innerHTML=
+ `<p>Que número corresponde a este som?</p><button class="btn light" onclick="speak(${JSON.stringify(r[0])})">🔊 ${r[0]} · ${r[1]}</button>`+
+ choices.map(n=>`<button class="quiz-option" onclick="answerNumber(${n})">${n}</button>`).join("")+
+ `<div id="numberFeedback" class="quiz-feedback">Escolhe uma resposta.</div>`;
+}
+function answerNumber(n){
+ const el=document.getElementById("numberFeedback");
+ if(n===currentNumber){el.textContent="✅ Correto! Muito bem!";addPoints(2);}
+ else el.textContent="❌ A resposta era "+currentNumber+".";
+ currentNumber=null;
+}
+let currentWord=null;
+function startWordGame(){
+ currentWord=vocab[Math.floor(Math.random()*vocab.length)];
+ const wrong=vocab.filter(x=>x!==currentWord).sort(()=>Math.random()-.5).slice(0,3);
+ const options=[currentWord,...wrong].sort(()=>Math.random()-.5);
+ document.getElementById("wordGame").innerHTML=
+ `<div class="chinese" style="font-size:32px">${currentWord[0]}</div><div class="pinyin">${currentWord[1]}</div><button class="listen" onclick="speak(${JSON.stringify(currentWord[0])})">🔊</button><p>Qual é a tradução?</p>`+
+ options.map(x=>`<button class="quiz-option" onclick="answerWord(${vocab.indexOf(x)})">${x[2]}</button>`).join("")+
+ `<div id="wordFeedback" class="quiz-feedback">Escolhe uma resposta.</div>`;
+}
+function answerWord(index){
+ const el=document.getElementById("wordFeedback");
+ if(vocab[index]===currentWord){el.textContent="✅ Correto!";addPoints(2);}
+ else el.textContent="❌ A tradução correta é "+currentWord[2]+".";
+ currentWord=null;
+}
+
+/* =========================
+   HISTÓRIA
+========================= */
+const history=[
+ ["c. 2070–1600 a.C.","Dinastia Xia","Tradicionalmente considerada a primeira dinastia chinesa; a sua historicidade é debatida."],
+ ["c. 1600–1046 a.C.","Dinastia Shang","Inscrições em ossos oraculares e desenvolvimento da escrita chinesa antiga."],
+ ["1046–256 a.C.","Dinastia Zhou","Conceito do Mandato do Céu e período dos Reinos Combatentes."],
+ ["221–206 a.C.","Dinastia Qin","Qin Shi Huang unificou grande parte dos territórios chineses e padronizou sistemas."],
+ ["206 a.C.–220 d.C.","Dinastia Han","Expansão territorial, administração imperial e desenvolvimento da Rota da Seda."],
+ ["618–907","Dinastia Tang","Período de grande florescimento cultural, comercial e literário."],
+ ["960–1279","Dinastia Song","Avanços tecnológicos, comércio e crescimento urbano."],
+ ["1271–1368","Dinastia Yuan","Dinastia fundada por Kublai Khan, de origem mongol."],
+ ["1368–1644","Dinastia Ming","Reconstrução de instituições imperiais e grandes projetos arquitetónicos."],
+ ["1644–1912","Dinastia Qing","Última dinastia imperial chinesa."],
+ ["1839–1842","Primeira Guerra do Ópio","Conflito que marcou o início de uma fase de tratados desiguais e pressão estrangeira."],
+ ["1911–1912","Revolução Xinhai","Fim da monarquia imperial e fundação da República da China."],
+ ["1937–1945","Guerra Sino-Japonesa","Conflito devastador integrado na Segunda Guerra Mundial."],
+ ["1945–1949","Guerra Civil","Vitória comunista no continente; o governo da República da China estabeleceu-se em Taiwan."],
+ ["1949","Fundação da República Popular","Proclamação da República Popular da China em 1 de outubro."],
+ ["1978 em diante","Reformas económicas","Reformas associadas a Deng Xiaoping e abertura gradual da economia."],
+ ["Século XXI","China contemporânea","Crescimento económico, urbanização, tecnologia e maior influência internacional."]
+];
+document.getElementById("historyTimeline").innerHTML=history.map(e=>`<div class="event"><strong>${e[0]}</strong><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join("");
+
+/* =========================
+   GOOGLE MAPS: LINK EM INGLÊS
+========================= */
+document.querySelector("#googleMapWrap a").href="https://www.google.com/maps?hl=en&q=China";
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+renderRegions();
+renderNotes();
+updateProgress();
+initMap();
+startProvincePuzzle();
+startNumberGame();
+startWordGame();
+
+/* Atualiza mapa ao abrir o separador */
+document.querySelector('[data-page="mapa"]').addEventListener("click",()=>{
+ setTimeout(()=>{if(map)map.invalidateSize();},250);
+});
+
+/* Evita que o navegador mantenha áudio antigo ao sair */
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden) stopAudio();
+});
 </script>
 </body>
 </html>
