@@ -1,0 +1,7 @@
+
+node_modules/
+.env
+serra-raiz.db
+serra-raiz.db-shm
+serra-raiz.db-wal
+.DS_Store
