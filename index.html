@@ -4,1387 +4,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHINA 360° — Guia Completo</title>
+<meta name="theme-color" content="#183c2d">
+<meta name="description" content="Serra & Raiz — Descubra produtos locais, sabores autênticos e tesouros da Serra da Estrela.">
+<title>Serra & Raiz | Local Goods, Mountain Soul</title>
 
-<!-- Mapas -->
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root {
-  --red:#b51220;
-  --dark:#15191f;
-  --gold:#e5b64b;
-  --light:#f5f3ed;
-  --white:#fff;
+:root{
+ --green:#183c2d;
+ --green2:#285640;
+ --cream:#f8f6ef;
+ --gold:#c49b58;
+ --ink:#242820;
+ --muted:#77796f;
+ --white:#fff;
+ --line:#e9e6dc;
+ --shadow:0 12px 40px rgba(27,48,35,.09);
 }
-
-* {
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+.topbar{background:var(--green);color:white;text-align:center;padding:9px;font-size:11px;letter-spacing:1.5px}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;color:var(--green);letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font:9px 'DM Sans';letter-spacing:3px;color:var(--muted);margin-top:-3px}
+nav{display:flex;gap:29px;font-size:13px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.header-actions{display:flex;gap:19px;align-items:center}
+.icon-btn{background:none;border:0;color:var(--green);font-size:19px;position:relative}
+.count{position:absolute;top:-9px;right:-10px;background:var(--gold);color:#fff;border-radius:50%;font-size:10px;width:18px;height:18px;display:grid;place-items:center}
+.lang{border:1px solid var(--line);background:white;padding:8px 10px;border-radius:4px;font-size:11px;font-weight:700;color:var(--green)}
+.mobile-menu{display:none}
+.hero{min-height:590px;background:linear-gradient(90deg,rgba(13,36,26,.84),rgba(13,36,26,.12)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
+.hero-content{max-width:590px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:20px}
+.hero h1{font:clamp(43px,6vw,76px)/1.08 'Playfair Display',serif;margin-bottom:22px}
+.hero p{font-size:16px;line-height:1.8;max-width:460px;color:#eee;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 25px;border:1px solid var(--gold);background:var(--gold);color:white;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px)}
+.btn-outline{background:transparent;border-color:white}
+.btn-outline:hover{background:white;color:var(--green)}
+.section{padding:85px 7%}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading .eyebrow{margin-bottom:12px}
+.section-heading h2{font:clamp(30px,4vw,43px) 'Playfair Display',serif;color:var(--green)}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);background:var(--cream);padding:27px 7%;gap:20px}
+.feature{display:flex;justify-content:center;align-items:center;gap:14px}
+.feature i{font-size:23px;color:var(--gold)}
+.feature strong{display:block;font-size:12px;color:var(--green)}
+.feature span{font-size:11px;color:var(--muted)}
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);padding:9px 16px;background:white;border-radius:30px;font-size:11px;color:var(--muted)}
+.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}
+.search{padding:11px 15px;border:1px solid var(--line);border-radius:4px;min-width:220px;outline:none}
+.search:focus{border-color:var(--gold)}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.product-card{min-width:0;background:#fff;transition:.3s}
+.product-card:hover{transform:translateY(-5px)}
+.product-image{height:260px;position:relative;overflow:hidden;background:var(--cream)}
+.product-image img{height:100%;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.tag{position:absolute;top:13px;left:13px;background:var(--green);color:white;padding:6px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.heart{position:absolute;right:13px;top:13px;background:white;border:0;width:34px;height:34px;border-radius:50%;color:#777;box-shadow:0 2px 9px #0001}
+.heart.liked{color:#d84b4b}
+.product-info{padding:16px 2px}
+.product-category{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.product-info h3{font:19px 'Playfair Display',serif;margin:7px 0}
+.product-description{font-size:11px;color:var(--muted);line-height:1.6;min-height:36px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price{font-weight:800;color:var(--green);font-size:16px}
+.add-btn{border:0;background:var(--green);color:white;width:36px;height:36px;border-radius:50%;transition:.2s}
+.add-btn:hover{background:var(--gold);transform:scale(1.08)}
+.product-social{display:flex;gap:14px;margin-top:13px;font-size:11px;color:var(--muted)}
+.social-action{border:0;background:none;color:inherit}
+.social-action:hover{color:var(--gold)}
+.reviews-section{background:var(--cream)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{background:white;padding:27px;border:1px solid var(--line)}
+.stars{color:var(--gold);font-size:12px;letter-spacing:3px}
+.review-card p{font:16px/1.7 'Playfair Display',serif;margin:15px 0}
+.review-card small{color:var(--muted);font-size:11px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story-image{height:460px}
+.story-image img{height:100%}
+.story-copy h2{font:42px 'Playfair Display',serif;color:var(--green);margin-bottom:20px}
+.story-copy p{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+.newsletter{background:var(--green);padding:65px 7%;text-align:center;color:white}
+.newsletter h2{font:34px 'Playfair Display',serif}
+.newsletter p{font-size:13px;color:#d4dfd6;margin:12px 0 25px}
+.newsletter-form{display:flex;max-width:470px;margin:auto}
+.newsletter-form input{flex:1;min-width:0;padding:15px;border:0;outline:none}
+.newsletter-form button{border:0;padding:0 20px;background:var(--gold);color:white;font-weight:700}
+footer{background:#10291e;color:#fff;padding:55px 7% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:35px}
+footer .logo{color:white;margin-bottom:20px}
+footer p,footer a{font-size:12px;color:#bdc9bf;line-height:2}
+footer h4{font-size:12px;margin-bottom:15px;color:var(--gold);letter-spacing:1px}
+footer a{display:block}
+footer a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff20;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;font-size:10px;color:#aab8ad}
+.socials{display:flex;gap:16px;margin-top:17px}
+.socials a{font-size:18px}
+.overlay{position:fixed;inset:0;background:#0007;z-index:90;opacity:0;visibility:hidden;transition:.3s}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;right:-500px;top:0;width:min(440px,100%);height:100%;background:white;z-index:100;padding:25px;transition:.35s;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font:25px 'Playfair Display',serif;color:var(--green)}
+.close{border:0;background:none;font-size:24px}
+.cart-items{overflow:auto;flex:1;padding:20px 0}
+.cart-item{display:grid;grid-template-columns:75px 1fr auto;gap:13px;margin-bottom:20px;align-items:center}
+.cart-item img{height:80px}
+.cart-item h4{font:16px 'Playfair Display',serif}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qty button{width:24px;height:24px;border:1px solid var(--line);background:white}
+.remove{border:0;background:none;color:#b45b50}
+.cart-footer{border-top:1px solid var(--line);padding-top:20px}
+.total-row{display:flex;justify-content:space-between;margin-bottom:15px;font-weight:700}
+.cart-footer .btn{width:100%}
+.empty{text-align:center;color:var(--muted);padding:55px 10px}
+.empty i{font-size:40px;color:var(--gold);margin-bottom:15px}
+.modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:20px;background:#0009}
+.modal.open{display:grid}
+.modal-box{background:white;width:min(520px,100%);max-height:90vh;overflow:auto;padding:30px}
+.modal-head{display:flex;justify-content:space-between;margin-bottom:20px}
+.modal-head h2{font:26px 'Playfair Display',serif;color:var(--green)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;border:1px solid var(--line);outline:none;border-radius:3px}
+.form-group textarea{min-height:90px;resize:vertical}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkout-summary{background:var(--cream);padding:15px;margin:18px 0;font-size:13px}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:var(--green);color:white;padding:13px 22px;z-index:200;font-size:12px;transition:.3s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+.comment-list{max-height:190px;overflow:auto;margin:15px 0}
+.comment{border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}
+.comment strong{color:var(--green)}
+.comment p{color:var(--muted);margin-top:5px}
+@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,1fr)}nav{gap:15px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ header{height:70px;padding:0 5%}
+ nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:25px;flex-direction:column;box-shadow:var(--shadow)}
+ nav.open{display:flex}
+ .mobile-menu{display:block}
+ .hero{min-height:540px;padding:55px 7%;background-position:60%}
+ .hero h1{font-size:47px}
+ .features{grid-template-columns:1fr;padding:25px 8%;gap:22px}
+ .feature{justify-content:flex-start}
+ .section{padding:65px 5%}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .product-image{height:190px}
+ .product-info h3{font-size:16px}
+ .review-grid{grid-template-columns:1fr}
+ .story{grid-template-columns:1fr;gap:25px}
+ .story-image{height:300px}
+ .story-copy h2{font-size:34px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-bottom{flex-direction:column;gap:10px}
+ .search{width:100%}
+ .shop-toolbar{align-items:stretch}
+ .form-grid{grid-template-columns:1fr}
 }
-
-body {
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:var(--light);
-  color:#222;
-}
-
-header {
-  background:linear-gradient(120deg,#700811,#c51b2a);
-  color:white;
-  padding:35px 20px;
-  text-align:center;
-}
-
-header h1 {
-  font-size:clamp(30px,5vw,55px);
-  margin:10px;
-  letter-spacing:3px;
-}
-
-header p {
-  font-size:17px;
-  color:#ffe5c0;
-}
-
-nav {
-  background:#171717;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  position:sticky;
-  top:0;
-  z-index:1000;
-}
-
-nav a {
-  color:white;
-  text-decoration:none;
-  padding:13px 15px;
-  font-size:13px;
-}
-
-nav a:hover {
-  background:var(--red);
-}
-
-.container {
-  max-width:1250px;
-  margin:auto;
-  padding:20px;
-}
-
-section {
-  background:white;
-  margin:25px 0;
-  padding:25px;
-  border-radius:12px;
-  box-shadow:0 3px 15px #00000012;
-}
-
-h2 {
-  color:var(--red);
-  border-bottom:2px solid var(--gold);
-  padding-bottom:12px;
-}
-
-h3 {
-  color:#8d1720;
-}
-
-.hero {
-  background:
-  linear-gradient(#0008,#0009),
-  url("https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1600");
-  background-size:cover;
-  background-position:center;
-  color:white;
-  padding:100px 20px;
-  text-align:center;
-}
-
-.hero h2 {
-  color:white;
-  font-size:35px;
-  border:0;
-}
-
-.hero p {
-  max-width:750px;
-  margin:auto;
-  line-height:1.8;
-  font-size:18px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-
-.card {
-  background:#fffaf0;
-  padding:18px;
-  border-left:4px solid var(--red);
-  border-radius:8px;
-}
-
-.card strong {
-  color:#a20d19;
-}
-
-.stat {
-  background:#8d101b;
-  color:white;
-  text-align:center;
-  padding:20px;
-  border-radius:10px;
-}
-
-.stat h3 {
-  color:#ffdf91;
-  font-size:27px;
-}
-
-#chinaMap {
-  width:100%;
-  height:480px;
-  border-radius:10px;
-  z-index:1;
-}
-
-#provinceMap {
-  width:100%;
-  height:400px;
-  border-radius:10px;
-}
-
-input, select, button {
-  padding:12px;
-  border:1px solid #ccc;
-  border-radius:6px;
-  font-size:15px;
-  margin:5px 0;
-}
-
-button {
-  background:var(--red);
-  color:white;
-  border:0;
-  cursor:pointer;
-}
-
-button:hover {
-  background:#750b14;
-}
-
-table {
-  border-collapse:collapse;
-  width:100%;
-  margin:15px 0;
-}
-
-th,td {
-  border:1px solid #ddd;
-  padding:11px;
-  text-align:left;
-}
-
-th {
-  background:#8d101b;
-  color:white;
-}
-
-tr:nth-child(even) {
-  background:#fff7e9;
-}
-
-.chinese {
-  font-size:25px;
-  color:#a30e1b;
-  font-weight:bold;
-}
-
-.pinyin {
-  color:#b17a15;
-  font-style:italic;
-  font-size:15px;
-}
-
-.translation {
-  color:#555;
-  font-size:14px;
-}
-
-.province-card {
-  cursor:pointer;
-  transition:.2s;
-}
-
-.province-card:hover {
-  transform:translateY(-4px);
-  box-shadow:0 5px 15px #0002;
-}
-
-.photo {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  border-radius:8px;
-}
-
-.search {
-  width:100%;
-  max-width:500px;
-}
-
-.lesson {
-  background:#fff5e5;
-  padding:15px;
-  margin:10px 0;
-  border-radius:8px;
-}
-
-footer {
-  background:#171717;
-  color:white;
-  text-align:center;
-  padding:35px;
-  margin-top:40px;
-}
-
-@media(max-width:600px) {
-  nav a {
-    padding:10px;
-    font-size:11px;
-  }
-  section {
-    padding:15px;
-  }
-  #chinaMap {
-    height:350px;
-  }
-  table {
-    font-size:12px;
-  }
-}
+@media(max-width:380px){.product-grid{grid-template-columns:1fr}.product-image{height:260px}}
 </style>
 </head>
 
 <body>
+<div class="topbar" data-i18n="topbar">✦ ENTREGA LOCAL NA REGIÃO · ENVIO PARA PORTUGAL ✦</div>
 
 <header>
-  <h1>中国 CHINA 360°</h1>
-  <p>GUIA COMPLETO DA CHINA | HISTÓRIA · ECONOMIA · POLÍTICA · CULTURA · MANDARIM</p>
-  <p>中国 — Zhōngguó — O País do Meio</p>
+ <a href="#" class="logo">Serra<span>&</span>Raiz<small>LOCAL GOODS · MOUNTAIN SOUL</small></a>
+ <nav id="navigation">
+  <a href="#home" data-i18n="navHome">Início</a>
+  <a href="#shop" data-i18n="navShop">Loja</a>
+  <a href="#story" data-i18n="navStory">A nossa história</a>
+  <a href="#reviews" data-i18n="navReviews">Comunidade</a>
+  <a href="#contact" data-i18n="navContact">Contacto</a>
+ </nav>
+ <div class="header-actions">
+  <button class="lang" id="langBtn" onclick="toggleLanguage()">EN</button>
+  <button class="icon-btn" onclick="openCart()" aria-label="Basket"><i class="fa-solid fa-bag-shopping"></i><span class="count" id="cartCount">0</span></button>
+  <button class="icon-btn mobile-menu" onclick="document.getElementById('navigation').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+ </div>
 </header>
 
-<nav>
-  <a href="#inicio">Início</a>
-  <a href="#geografia">Geografia</a>
-  <a href="#provincias">Províncias</a>
-  <a href="#historia">História</a>
-  <a href="#politica">Política</a>
-  <a href="#economia">Economia</a>
-  <a href="#empresas">Empresas</a>
-  <a href="#mandarim">Mandarim</a>
-  <a href="#numeros">Números</a>
-  <a href="#frases">Frases</a>
-  <a href="#cotidiano">Dia a dia</a>
-  <a href="#negocios">Negócios</a>
-</nav>
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow" data-i18n="heroEyebrow">FEITO COM ALMA · INSPIRADO PELA SERRA</div>
+  <h1 data-i18n="heroTitle">O melhor da nossa terra, à tua porta.</h1>
+  <p data-i18n="heroText">Descobre sabores autênticos, produtos locais e pequenos tesouros da região de Oliveira do Hospital e da Serra da Estrela.</p>
+  <a href="#shop" class="btn" data-i18n="heroButton">Explorar a loja <i class="fa-solid fa-arrow-right"></i></a>
+ </div>
+</section>
 
-<div class="hero">
-  <h2>Descobre a China em profundidade</h2>
-  <p>
-    Um país de milhares de anos de história, uma das maiores
-    economias do mundo, 34 divisões administrativas de nível
-    provincial e uma cultura com características únicas.
-    Aprende a compreender a China, a sua língua, política,
-    economia e sociedade.
-  </p>
-</div>
+<section class="features">
+ <div class="feature"><i class="fa-solid fa-mountain-sun"></i><div><strong data-i18n="feature1">Raízes locais</strong><span data-i18n="feature1s">Produtos da nossa região</span></div></div>
+ <div class="feature"><i class="fa-solid fa-truck-fast"></i><div><strong data-i18n="feature2">Entrega conveniente</strong><span data-i18n="feature2s">Na região e além</span></div></div>
+ <div class="feature"><i class="fa-solid fa-heart"></i><div><strong data-i18n="feature3">Escolhas com alma</strong><span data-i18n="feature3s">Qualidade e autenticidade</span></div></div>
+</section>
 
-<main class="container">
+<section class="section" id="shop">
+ <div class="section-heading">
+  <div class="eyebrow" data-i18n="shopEyebrow">A NOSSA SELEÇÃO</div>
+  <h2 data-i18n="shopTitle">Descobre a loja</h2>
+  <p data-i18n="shopSubtitle">Produtos especiais, escolhidos com carinho na nossa região.</p>
+ </div>
+ <div class="shop-toolbar">
+  <div class="filters" id="filters"></div>
+  <input class="search" id="searchInput" type="search" placeholder="Pesquisar produtos..." data-i18n-placeholder="search">
+ </div>
+ <div class="product-grid" id="productGrid"></div>
+</section>
 
-<!-- INÍCIO -->
+<section class="section reviews-section" id="reviews">
+ <div class="section-heading">
+  <div class="eyebrow" data-i18n="communityEyebrow">QUEM COMPRA, PARTILHA</div>
+  <h2 data-i18n="communityTitle">A nossa comunidade</h2>
+  <p data-i18n="communitySubtitle">As histórias e opiniões de quem escolhe a Serra & Raiz.</p>
+ </div>
+ <div class="review-grid">
+  <article class="review-card"><div class="stars">★★★★★</div><p data-i18n="review1">“Uma forma fantástica de descobrir produtos da nossa região. Adoro apoiar o comércio local!”</p><small>— Cliente da região</small></article>
+  <article class="review-card"><div class="stars">★★★★★</div><p data-i18n="review2">“Produtos especiais e uma experiência de compra simples e agradável.”</p><small>— Cliente satisfeito</small></article>
+  <article class="review-card"><div class="stars">★★★★★</div><p data-i18n="review3">“O verdadeiro sabor da nossa terra, entregue com carinho.”</p><small>— Amante de produtos locais</small></article>
+ </div>
+</section>
 
-<section id="inicio">
-<h2>1. A China em resumo</h2>
-
-<div class="grid">
-  <div class="stat">
-    <h3>中国</h3>
-    <p>Nome em chinês</p>
+<section class="section" id="story">
+ <div class="story">
+  <div class="story-image"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85" alt="Natureza da Serra"></div>
+  <div class="story-copy">
+   <div class="eyebrow" data-i18n="storyEyebrow">A NOSSA ESSÊNCIA</div>
+   <h2 data-i18n="storyTitle">Da nossa terra para a tua casa.</h2>
+   <p data-i18n="storyText">A Serra & Raiz nasceu da vontade de aproximar pessoas e produtos. Inspirados por Oliveira do Hospital, pela Serra da Estrela e pelas tradições da nossa região, queremos tornar mais fácil descobrir e comprar o que de melhor aqui se faz.</p>
+   <p data-i18n="storyText2">Mais do que uma loja, queremos ser uma ponte entre produtores, pequenos negócios e pessoas que valorizam a autenticidade.</p>
+   <a href="#contact" class="btn" data-i18n="storyButton">Fala connosco</a>
   </div>
-  <div class="stat">
-    <h3>北京</h3>
-    <p>Beijing — Capital</p>
-  </div>
-  <div class="stat">
-    <h3>人民币</h3>
-    <p>Renminbi — Moeda</p>
-  </div>
-  <div class="stat">
-    <h3>普通话</h3>
-    <p>Pǔtōnghuà — Mandarim padrão</p>
-  </div>
-</div>
-
-<h3>Informações fundamentais</h3>
-<table>
-<tr><th>Elemento</th><th>Informação</th></tr>
-<tr><td>Nome oficial</td><td>República Popular da China</td></tr>
-<tr><td>Nome chinês</td><td>中华人民共和国</td></tr>
-<tr><td>Pinyin</td><td>Zhōnghuá Rénmín Gònghéguó</td></tr>
-<tr><td>Capital</td><td>Beijing (Pequim)</td></tr>
-<tr><td>Língua oficial nacional</td><td>Chinês padrão (mandarim)</td></tr>
-<tr><td>Moeda</td><td>Renminbi (RMB), unidade: Yuan (CNY)</td></tr>
-<tr><td>Continente</td><td>Ásia</td></tr>
-<tr><td>Fuso horário oficial</td><td>UTC+8</td></tr>
-<tr><td>Sistema político</td><td>República popular sob liderança do Partido Comunista Chinês</td></tr>
-<tr><td>Dia nacional</td><td>1 de outubro</td></tr>
-</table>
-
-<h3>Conhecer visualmente a China</h3>
-<img class="photo"
-src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1200"
-alt="Grande Muralha da China">
-
-<p>
-A China está situada no leste da Ásia. Faz fronteira com
-14 países e possui uma enorme diversidade geográfica,
-climática, cultural e económica.
-</p>
+ </div>
 </section>
 
-<!-- GEOGRAFIA -->
-
-<section id="geografia">
-<h2>2. Geografia e mapa da China</h2>
-
-<p>
-Explora o território chinês no mapa. Podes aproximar,
-afastar e deslocar o mapa. A localização apresentada
-é geográfica e não representa fronteiras administrativas.
-</p>
-
-<div id="chinaMap"></div>
-
-<h3>Principais características geográficas</h3>
-
-<div class="grid">
-<div class="card">
-<strong>Norte</strong>
-<p>Beijing, Tianjin, Mongólia Interior e grandes planícies.</p>
-</div>
-<div class="card">
-<strong>Sul</strong>
-<p>Guangdong, Guangxi, Yunnan e zonas subtropicais.</p>
-</div>
-<div class="card">
-<strong>Este</strong>
-<p>Grandes centros industriais, financeiros e portuários.</p>
-</div>
-<div class="card">
-<strong>Oeste</strong>
-<p>Tibete, Xinjiang, montanhas, desertos e planaltos.</p>
-</div>
-</div>
-
-<h3>Grandes rios</h3>
-<ul>
-<li>Yangtzé — 长江 — Cháng Jiāng</li>
-<li>Rio Amarelo — 黄河 — Huáng Hé</li>
-<li>Rio das Pérolas — 珠江 — Zhū Jiāng</li>
-<li>Rio Heilongjiang — 黑龙江 — Hēilóng Jiāng</li>
-</ul>
+<section class="newsletter">
+ <h2 data-i18n="newsTitle">Fica mais perto da nossa terra.</h2>
+ <p data-i18n="newsText">Novidades, produtos especiais e histórias da região diretamente no teu email.</p>
+ <form class="newsletter-form" onsubmit="subscribe(event)">
+  <input type="email" required placeholder="O teu email" data-i18n-placeholder="emailPlaceholder">
+  <button type="submit" data-i18n="subscribe">SUBSCREVER</button>
+ </form>
 </section>
-
-<!-- PROVÍNCIAS -->
-
-<section id="provincias">
-<h2>3. Províncias e divisões administrativas</h2>
-
-<p>
-A China tem 34 divisões administrativas de nível provincial,
-segundo a organização reivindicada pela República Popular
-da China: 23 províncias (incluindo Taiwan na sua reivindicação),
-5 regiões autónomas, 4 municípios diretamente administrados
-e 2 regiões administrativas especiais.
-</p>
-
-<input id="provinceSearch" class="search"
-placeholder="Pesquisar província, região ou cidade...">
-
-<div class="grid" id="provinceList"></div>
-
-<h3>Mapa e informação da divisão selecionada</h3>
-<div id="provinceMap"></div>
-
-<div id="provinceDetails" class="lesson">
-  Seleciona uma província para ver os seus detalhes.
-</div>
-</section>
-
-<!-- HISTÓRIA -->
-
-<section id="historia">
-<h2>4. História da China</h2>
-
-<div class="grid">
-<div class="card">
-<strong>Dinastia Xia</strong>
-<p>Tradicionalmente associada às origens da civilização dinástica chinesa.</p>
-</div>
-<div class="card">
-<strong>Dinastia Shang</strong>
-<p>Escrita antiga, bronze e organização política.</p>
-</div>
-<div class="card">
-<strong>Dinastia Zhou</strong>
-<p>Desenvolvimento do pensamento confucionista e taoista.</p>
-</div>
-<div class="card">
-<strong>Dinastia Qin</strong>
-<p>Unificação imperial em 221 a.C.</p>
-</div>
-<div class="card">
-<strong>Dinastia Han</strong>
-<p>Expansão territorial, comércio e Rota da Seda.</p>
-</div>
-<div class="card">
-<strong>Dinastia Tang</strong>
-<p>Grande florescimento cultural e comercial.</p>
-</div>
-<div class="card">
-<strong>Dinastia Song</strong>
-<p>Avanços tecnológicos, comércio e urbanização.</p>
-</div>
-<div class="card">
-<strong>Dinastia Ming</strong>
-<p>Construção e expansão de grandes projetos imperiais.</p>
-</div>
-<div class="card">
-<strong>Dinastia Qing</strong>
-<p>Última dinastia imperial chinesa.</p>
-</div>
-</div>
-
-<h3>China moderna</h3>
-<ul>
-<li>1911 — Revolução Xinhai e fim da monarquia imperial.</li>
-<li>1912 — Fundação da República da China.</li>
-<li>1949 — Fundação da República Popular da China.</li>
-<li>1978 — Início das reformas económicas e abertura.</li>
-<li>2001 — Entrada na Organização Mundial do Comércio.</li>
-<li>2013 — Lançamento da iniciativa Nova Rota da Seda.</li>
-</ul>
-</section>
-
-<!-- POLÍTICA -->
-
-<section id="politica">
-<h2>5. Política e organização do Estado chinês</h2>
-
-<p>
-A República Popular da China foi fundada em 1949.
-O sistema político é liderado pelo Partido Comunista Chinês
-(PCC), que ocupa uma posição central na direção política
-do país.
-</p>
-
-<h3>Instituições políticas</h3>
-
-<div class="grid">
-<div class="card">
-<strong>Partido Comunista Chinês</strong>
-<p>Organização política dirigente. Define orientações estratégicas e exerce liderança política.</p>
-</div>
-<div class="card">
-<strong>Congresso Nacional do Povo</strong>
-<p>Órgão legislativo nacional e formalmente a mais alta instituição do poder estatal.</p>
-</div>
-<div class="card">
-<strong>Conselho de Estado</strong>
-<p>Principal órgão administrativo e executivo do Governo central.</p>
-</div>
-<div class="card">
-<strong>Presidente da República</strong>
-<p>Chefe de Estado, com funções constitucionais.</p>
-</div>
-<div class="card">
-<strong>Comissão Militar Central</strong>
-<p>Dirige as forças armadas sob a estrutura política do sistema.</p>
-</div>
-<div class="card">
-<strong>Conferência Consultiva Política</strong>
-<p>Órgão de consulta e participação política multiparticipativa dentro da estrutura institucional chinesa.</p>
-</div>
-</div>
-
-<h3>Organização do Partido</h3>
-<ul>
-<li>Congresso Nacional do Partido.</li>
-<li>Comité Central.</li>
-<li>Politburo.</li>
-<li>Comité Permanente do Politburo.</li>
-<li>Secretariado.</li>
-<li>Comissões centrais e estruturas territoriais.</li>
-<li>Comités locais, provinciais e municipais.</li>
-</ul>
-
-<div class="lesson">
-<strong>Nota importante:</strong>
-A China tem outros partidos políticos legalmente reconhecidos,
-mas estes participam no sistema de cooperação política sob
-a liderança do Partido Comunista Chinês. Não existe uma
-competição eleitoral multipartidária pelo poder nacional
-equivalente à dos sistemas parlamentares liberais.
-</div>
-</section>
-
-<!-- ECONOMIA -->
-
-<section id="economia">
-<h2>6. Economia chinesa</h2>
-
-<p>
-A economia chinesa combina empresas estatais, empresas
-privadas, investimento estrangeiro, planeamento económico
-e mecanismos de mercado.
-</p>
-
-<h3>Setores principais</h3>
-<div class="grid">
-<div class="card">
-<strong>Indústria</strong>
-<p>Automóveis, maquinaria, aço, produtos químicos e equipamentos.</p>
-</div>
-<div class="card">
-<strong>Tecnologia</strong>
-<p>Telecomunicações, semicondutores, inteligência artificial e eletrónica.</p>
-</div>
-<div class="card">
-<strong>Comércio</strong>
-<p>Exportações, importações, logística e comércio digital.</p>
-</div>
-<div class="card">
-<strong>Energia</strong>
-<p>Carvão, petróleo, energia solar, eólica e nuclear.</p>
-</div>
-<div class="card">
-<strong>Agricultura</strong>
-<p>Arroz, trigo, milho, chá, frutas, carne e pesca.</p>
-</div>
-<div class="card">
-<strong>Serviços</strong>
-<p>Finanças, turismo, educação, transportes e saúde.</p>
-</div>
-</div>
-
-<h3>Principais parceiros comerciais</h3>
-<p>
-Entre os mercados e parceiros relevantes encontram-se a União
-Europeia, Estados Unidos, países da ASEAN, Japão, Coreia do Sul,
-Brasil e outros países asiáticos.
-</p>
-</section>
-
-<!-- EMPRESAS -->
-
-<section id="empresas">
-<h2>7. Grandes empresas chinesas</h2>
-<div id="companyList" class="grid"></div>
-</section>
-
-<!-- MANDARIM -->
-
-<section id="mandarim">
-<h2>8. Introdução à língua chinesa — Mandarim</h2>
-
-<p>
-O mandarim padrão chama-se 普通话 (Pǔtōnghuà).
-O sistema Pinyin utiliza o alfabeto latino para representar
-a pronúncia dos caracteres chineses.
-</p>
-
-<h3>Os quatro tons</h3>
-<div class="grid">
-<div class="card">
-<strong>1.º tom — mā</strong>
-<p>Tom alto e constante.</p>
-</div>
-<div class="card">
-<strong>2.º tom — má</strong>
-<p>Tom ascendente.</p>
-</div>
-<div class="card">
-<strong>3.º tom — mǎ</strong>
-<p>Tom baixo, geralmente com descida e subida.</p>
-</div>
-<div class="card">
-<strong>4.º tom — mà</strong>
-<p>Tom descendente e forte.</p>
-</div>
-</div>
-
-<h3>Exemplo com a sílaba ma</h3>
-<table>
-<tr><th>Chinês</th><th>Pinyin</th><th>Significado</th></tr>
-<tr><td>妈</td><td>mā</td><td>Mãe</td></tr>
-<tr><td>麻</td><td>má</td><td>Cânhamo</td></tr>
-<tr><td>马</td><td>mǎ</td><td>Cavalo</td></tr>
-<tr><td>骂</td><td>mà</td><td>Repreender</td></tr>
-</table>
-</section>
-
-<!-- NÚMEROS -->
-
-<section id="numeros">
-<h2>9. Números em chinês — 0 a 100</h2>
-<div id="numberTable"></div>
-</section>
-
-<!-- FRASES -->
-
-<section id="frases">
-<h2>10. Cumprimentos e frases comuns</h2>
-<div id="phraseList" class="grid"></div>
-</section>
-
-<!-- VIDA QUOTIDIANA -->
-
-<section id="cotidiano">
-<h2>11. A vida quotidiana na China</h2>
-<div id="dailyLife" class="grid"></div>
-</section>
-
-<!-- NEGÓCIOS -->
-
-<section id="negocios">
-<h2>12. Encontros, reuniões e negócios</h2>
-<div id="businessList" class="grid"></div>
-</section>
-
 </main>
 
-<footer>
-<h2>中国 CHINA 360°</h2>
-<p>Guia de aprendizagem sobre a China</p>
-<p>História · Cultura · Economia · Política · Língua · Sociedade</p>
-<p>Material educativo — consultar fontes oficiais para dados atualizados.</p>
+<footer id="contact">
+ <div class="footer-grid">
+  <div><div class="logo">Serra<span>&</span>Raiz</div><p data-i18n="footerText">A nossa região, os nossos produtos, entregues com carinho. Descobre o melhor de Oliveira do Hospital e da Serra da Estrela.</p><div class="socials"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="mailto:ola@serraeraiz.pt"><i class="fa-solid fa-envelope"></i></a></div></div>
+  <div><h4 data-i18n="footerExplore">EXPLORAR</h4><a href="#shop" data-i18n="navShop">Loja</a><a href="#story" data-i18n="navStory">A nossa história</a><a href="#reviews" data-i18n="navReviews">Comunidade</a></div>
+  <div><h4 data-i18n="footerHelp">AJUDA</h4><a href="mailto:ola@serraeraiz.pt" data-i18n="footerContact">Contactos</a><a href="#" onclick="showPolicy('delivery');return false" data-i18n="delivery">Entregas</a><a href="#" onclick="showPolicy('returns');return false" data-i18n="returns">Devoluções</a></div>
+  <div><h4 data-i18n="footerContactTitle">CONTACTO</h4><p>Oliveira do Hospital<br>Portugal · Serra da Estrela</p><a href="mailto:ola@serraeraiz.pt">ola@serraeraiz.pt</a><p data-i18n="footerHours">Atendimento por email</p></div>
+ </div>
+ <div class="footer-bottom"><span>© 2026 Serra & Raiz. <span data-i18n="rights">Todos os direitos reservados.</span></span><span>Made with <i class="fa-solid fa-heart" style="color:#c49b58"></i> in Portugal</span></div>
 </footer>
 
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="cartDrawer">
+ <div class="drawer-head"><h2 data-i18n="basketTitle">O teu cesto</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div class="cart-items" id="cartItems"></div>
+ <div class="cart-footer">
+  <div class="total-row"><span data-i18n="subtotal">Subtotal</span><span id="cartTotal">€0.00</span></div>
+  <p class="notice" data-i18n="shippingNotice">Os custos de entrega serão confirmados antes do pagamento.</p>
+  <button class="btn" onclick="openCheckout()" data-i18n="checkoutButton">Finalizar encomenda →</button>
+ </div>
+</aside>
 
-<!-- ==========================================
-CHINA 360 - PARTE 2 CORRIGIDA
-Colocar antes de </body></html>
-========================================== -->
+<div class="modal" id="checkoutModal">
+ <div class="modal-box">
+  <div class="modal-head"><h2 data-i18n="checkoutTitle">Finalizar encomenda</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div>
+  <form id="checkoutForm" onsubmit="submitCheckout(event)">
+   <div class="form-grid">
+    <div class="form-group"><label data-i18n="firstName">Nome</label><input name="name" required autocomplete="given-name"></div>
+    <div class="form-group"><label data-i18n="lastName">Apelido</label><input name="surname" required autocomplete="family-name"></div>
+   </div>
+   <div class="form-group"><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
+   <div class="form-group"><label data-i18n="phone">Telefone</label><input name="phone" type="tel" required autocomplete="tel"></div>
+   <div class="form-group"><label data-i18n="address">Morada de entrega</label><input name="address" required autocomplete="street-address"></div>
+   <div class="form-grid">
+    <div class="form-group"><label data-i18n="postal">Código postal</label><input name="postal" required autocomplete="postal-code"></div>
+    <div class="form-group"><label data-i18n="city">Localidade</label><input name="city" required autocomplete="address-level2"></div>
+   </div>
+   <div class="form-group"><label data-i18n="deliveryMethod">Método de entrega</label>
+    <select name="delivery" required><option value="local" data-i18n="localDelivery">Entrega local (a confirmar)</option><option value="shipping" data-i18n="nationalDelivery">Envio nacional (a confirmar)</option><option value="pickup" data-i18n="pickup">Levantamento combinado</option></select>
+   </div>
+   <div class="form-group"><label data-i18n="notes">Notas da encomenda (opcional)</label><textarea name="notes"></textarea></div>
+   <div class="checkout-summary"><div class="total-row"><span data-i18n="orderTotal">Total dos produtos</span><strong id="checkoutTotal">€0.00</strong></div><small data-i18n="shippingNotice">Os custos de entrega serão confirmados antes do pagamento.</small></div>
+   <p class="notice" data-i18n="stripeNotice">O pagamento seguro será processado através do Stripe. Os dados do cartão não são guardados nesta loja.</p>
+   <button class="btn" type="submit" style="width:100%" data-i18n="payButton">Continuar para pagamento seguro →</button>
+  </form>
+ </div>
+</div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="modal" id="commentsModal">
+ <div class="modal-box">
+  <div class="modal-head"><h2 id="commentsTitle">Comentários</h2><button class="close" onclick="closeModal('commentsModal')">×</button></div>
+  <div class="comment-list" id="commentList"></div>
+  <form onsubmit="addComment(event)">
+   <div class="form-group"><label data-i18n="yourName">O teu nome</label><input id="commentName" required maxlength="50"></div>
+   <div class="form-group"><label data-i18n="yourComment">O teu comentário</label><textarea id="commentText" required maxlength="500"></textarea></div>
+   <button class="btn" type="submit" data-i18n="sendComment">Publicar comentário</button>
+  </form>
+  <p class="notice" data-i18n="commentNotice">Os comentários ficam guardados neste navegador. Para uma loja real, liga-os a uma base de dados e moderação.</p>
+ </div>
+</div>
+
+<div class="modal" id="policyModal">
+ <div class="modal-box"><div class="modal-head"><h2 id="policyTitle">Informação</h2><button class="close" onclick="closeModal('policyModal')">×</button></div><p id="policyText" style="line-height:1.8;color:#777;font-size:14px"></p></div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// ==========================================
-// 1. MAPA GERAL DA CHINA
-// ==========================================
-
-const chinaMap = L.map('chinaMap').setView([35.5,103.5],4);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
- attribution:'© OpenStreetMap contributors',
- maxZoom:18
-}).addTo(chinaMap);
-
-const mainCities=[
-["Beijing 北京",39.9042,116.4074,"Capital da China"],
-["Shanghai 上海",31.2304,121.4737,"Centro financeiro"],
-["Guangzhou 广州",23.1291,113.2644,"Centro comercial"],
-["Shenzhen 深圳",22.5431,114.0579,"Centro tecnológico"],
-["Chengdu 成都",30.5728,104.0668,"Capital de Sichuan"],
-["Wuhan 武汉",30.5928,114.3055,"Centro industrial"],
-["Xi'an 西安",34.3416,108.9398,"Cidade histórica"],
-["Lhasa 拉萨",29.6520,91.1721,"Capital do Tibete"],
-["Ürümqi 乌鲁木齐",43.8256,87.6168,"Capital de Xinjiang"],
-["Hangzhou 杭州",30.2741,120.1551,"Centro tecnológico"]
+const products=[
+ {id:1,name:'Mel da Serra',en:'Mountain Honey',category:'food',price:8.50,description:'Mel natural de origem regional, cheio de sabor.',descEn:'Natural regional honey, full of flavour.',image:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=85',tag:'Local'},
+ {id:2,name:'Queijo Artesanal',en:'Artisan Cheese',category:'food',price:12.90,description:'Um sabor tradicional inspirado na Serra.',descEn:'Traditional cheese inspired by the mountains.',image:'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=85',tag:'Popular'},
+ {id:3,name:'Azeite da Região',en:'Regional Olive Oil',category:'food',price:11.50,description:'Azeite selecionado, com personalidade e aroma.',descEn:'Selected olive oil with character and aroma.',image:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=85',tag:'Local'},
+ {id:4,name:'Cesto da Serra',en:'Mountain Gift Box',category:'gifts',price:29.90,description:'Uma seleção especial para oferecer ou partilhar.',descEn:'A special selection to gift or share.',image:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85',tag:'Gift'},
+ {id:5,name:'Sabonete Natural',en:'Natural Soap',category:'wellness',price:6.90,description:'Cuidado artesanal com inspiração na natureza.',descEn:'Handcrafted care inspired by nature.',image:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=700&q=85',tag:'Natural'},
+ {id:6,name:'Chá de Montanha',en:'Mountain Herbal Tea',category:'food',price:7.20,description:'Uma pausa tranquila com aromas naturais.',descEn:'A peaceful break with natural aromas.',image:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=85',tag:'Local'},
+ {id:7,name:'Vela Aromática',en:'Scented Candle',category:'wellness',price:14.00,description:'Aconchego e inspiração para a tua casa.',descEn:'Warmth and inspiration for your home.',image:'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=85',tag:'Handmade'},
+ {id:8,name:'Cabaz Regional',en:'Regional Hamper',category:'gifts',price:39.90,description:'O melhor da região reunido num só cabaz.',descEn:'The best of the region in one hamper.',image:'https://images.unsplash.com/photo-1604917877934-07d8d248d396?auto=format&fit=crop&w=700&q=85',tag:'Special'}
 ];
 
-mainCities.forEach(c=>{
- L.marker([c[1],c[2]]).addTo(chinaMap)
- .bindPopup(`<b>${c[0]}</b><br>${c[3]}`);
-});
+const translations={
+ pt:{
+ topbar:'✦ ENTREGA LOCAL NA REGIÃO · ENVIO PARA PORTUGAL ✦',navHome:'Início',navShop:'Loja',navStory:'A nossa história',navReviews:'Comunidade',navContact:'Contacto',
+ heroEyebrow:'FEITO COM ALMA · INSPIRADO PELA SERRA',heroTitle:'O melhor da nossa terra, à tua porta.',heroText:'Descobre sabores autênticos, produtos locais e pequenos tesouros da região de Oliveira do Hospital e da Serra da Estrela.',heroButton:'Explorar a loja',
+ feature1:'Raízes locais',feature1s:'Produtos da nossa região',feature2:'Entrega conveniente',feature2s:'Na região e além',feature3:'Escolhas com alma',feature3s:'Qualidade e autenticidade',
+ shopEyebrow:'A NOSSA SELEÇÃO',shopTitle:'Descobre a loja',shopSubtitle:'Produtos especiais, escolhidos com carinho na nossa região.',search:'Pesquisar produtos...',
+ communityEyebrow:'QUEM COMPRA, PARTILHA',communityTitle:'A nossa comunidade',communitySubtitle:'As histórias e opiniões de quem escolhe a Serra & Raiz.',
+ review1:'“Uma forma fantástica de descobrir produtos da nossa região. Adoro apoiar o comércio local!”',review2:'“Produtos especiais e uma experiência de compra simples e agradável.”',review3:'“O verdadeiro sabor da nossa terra, entregue com carinho.”',
+ storyEyebrow:'A NOSSA ESSÊNCIA',storyTitle:'Da nossa terra para a tua casa.',storyText:'A Serra & Raiz nasceu da vontade de aproximar pessoas e produtos. Inspirados por Oliveira do Hospital, pela Serra da Estrela e pelas tradições da nossa região, queremos tornar mais fácil descobrir e comprar o que de melhor aqui se faz.',storyText2:'Mais do que uma loja, queremos ser uma ponte entre produtores, pequenos negócios e pessoas que valorizam a autenticidade.',storyButton:'Fala connosco',
+ newsTitle:'Fica mais perto da nossa terra.',newsText:'Novidades, produtos especiais e histórias da região diretamente no teu email.',emailPlaceholder:'O teu email',subscribe:'SUBSCREVER',
+ footerText:'A nossa região, os nossos produtos, entregues com carinho. Descobre o melhor de Oliveira do Hospital e da Serra da Estrela.',footerExplore:'EXPLORAR',footerHelp:'AJUDA',footerContactTitle:'CONTACTO',footerContact:'Contactos',footerHours:'Atendimento por email',rights:'Todos os direitos reservados.',
+ basketTitle:'O teu cesto',subtotal:'Subtotal',shippingNotice:'Os custos de entrega serão confirmados antes do pagamento.',checkoutButton:'Finalizar encomenda →',checkoutTitle:'Finalizar encomenda',firstName:'Nome',lastName:'Apelido',phone:'Telefone',address:'Morada de entrega',postal:'Código postal',city:'Localidade',deliveryMethod:'Método de entrega',localDelivery:'Entrega local (a confirmar)',nationalDelivery:'Envio nacional (a confirmar)',pickup:'Levantamento combinado',notes:'Notas da encomenda (opcional)',orderTotal:'Total dos produtos',stripeNotice:'O pagamento seguro será processado através do Stripe. Os dados do cartão não são guardados nesta loja.',payButton:'Continuar para pagamento seguro →',
+ yourName:'O teu nome',yourComment:'O teu comentário',sendComment:'Publicar comentário',commentNotice:'Os comentários ficam guardados neste navegador. Para uma loja real, liga-os a uma base de dados e moderação.',delivery:'Entregas',returns:'Devoluções',
+ added:'Produto adicionado ao cesto!',empty:'O teu cesto está vazio.',emptyShop:'Não foram encontrados produtos.',liked:'Adicionado aos favoritos',unliked:'Removido dos favoritos',commentEmpty:'Ainda não existem comentários. Sê o primeiro!',commentTitle:'Comentários',subscribeSuccess:'Obrigado! Funcionalidade de newsletter a ligar a um serviço de email.',checkoutEmpty:'O teu cesto está vazio.',checkoutError:'Não foi possível iniciar o pagamento. Tenta novamente.',policyDelivery:'As entregas locais e os envios nacionais são combinados de acordo com a morada, peso e disponibilidade. O valor final de entrega deve ser confirmado antes do pagamento.',policyReturns:'Define e publica uma política de devoluções e trocas adequada aos produtos vendidos, em conformidade com a legislação portuguesa e europeia. Contacta-nos para iniciar um pedido.'
+ },
+ en:{
+ topbar:'✦ LOCAL DELIVERY IN OUR REGION · SHIPPING ACROSS PORTUGAL ✦',navHome:'Home',navShop:'Shop',navStory:'Our story',navReviews:'Community',navContact:'Contact',
+ heroEyebrow:'MADE WITH SOUL · INSPIRED BY THE MOUNTAINS',heroTitle:'The best of our land, delivered to your door.',heroText:'Discover authentic flavours, local products and little treasures from Oliveira do Hospital and the Serra da Estrela region.',heroButton:'Explore the shop',
+ feature1:'Local roots',feature1s:'Products from our region',feature2:'Convenient delivery',feature2s:'Locally and beyond',feature3:'Made with heart',feature3s:'Quality and authenticity',
+ shopEyebrow:'OUR SELECTION',shopTitle:'Explore the shop',shopSubtitle:'Special products, carefully selected from our region.',search:'Search products...',
+ communityEyebrow:'CUSTOMERS SHARE',communityTitle:'Our community',communitySubtitle:'Stories and opinions from people who choose Serra & Raiz.',
+ review1:'“A wonderful way to discover products from our region. I love supporting local businesses!”',review2:'“Special products and a simple, enjoyable shopping experience.”',review3:'“The true taste of our land, delivered with care.”',
+ storyEyebrow:'OUR ESSENCE',storyTitle:'From our land to your home.',storyText:'Serra & Raiz was born from a desire to bring people and products closer together. Inspired by Oliveira do Hospital, Serra da Estrela and our regional traditions, we want to make it easier to discover and buy the best our region has to offer.',storyText2:'More than a shop, we want to be a bridge between producers, small businesses and people who value authenticity.',storyButton:'Get in touch',
+ newsTitle:'Stay close to our land.',newsText:'News, special products and stories from our region, straight to your inbox.',emailPlaceholder:'Your email',subscribe:'SUBSCRIBE',
+ footerText:'Our region, our products, delivered with care. Discover the best of Oliveira do Hospital and Serra da Estrela.',footerExplore:'EXPLORE',footerHelp:'HELP',footerContactTitle:'CONTACT',footerContact:'Contact us',footerHours:'Email support',rights:'All rights reserved.',
+ basketTitle:'Your basket',subtotal:'Subtotal',shippingNotice:'Delivery costs will be confirmed before payment.',checkoutButton:'Proceed to checkout →',checkoutTitle:'Checkout',firstName:'First name',lastName:'Last name',phone:'Phone',address:'Delivery address',postal:'Postal code',city:'Town / City',deliveryMethod:'Delivery method',localDelivery:'Local delivery (to be confirmed)',nationalDelivery:'National shipping (to be confirmed)',pickup:'Agreed collection',notes:'Order notes (optional)',orderTotal:'Product total',stripeNotice:'Secure payment is processed through Stripe. Card details are never stored by this shop.',payButton:'Continue to secure payment →',
+ yourName:'Your name',yourComment:'Your comment',sendComment:'Post comment',commentNotice:'Comments are saved in this browser. For a live store, connect a database and moderation.',delivery:'Delivery',returns:'Returns',
+ added:'Product added to basket!',empty:'Your basket is empty.',emptyShop:'No products found.',liked:'Added to favourites',unliked:'Removed from favourites',commentEmpty:'No comments yet. Be the first!',commentTitle:'Comments',subscribeSuccess:'Thank you! Connect this feature to an email service.',checkoutEmpty:'Your basket is empty.',checkoutError:'Could not start payment. Please try again.',policyDelivery:'Local deliveries and national shipping are arranged according to address, weight and availability. The final delivery cost must be confirmed before payment.',policyReturns:'Publish a returns and exchanges policy suitable for the products sold and compliant with Portuguese and EU law. Contact us to start a request.'
+ }
+};
 
+let language='pt';
+let cart=JSON.parse(localStorage.getItem('sr_cart')||'[]');
+let favorites=JSON.parse(localStorage.getItem('sr_favorites')||'[]');
+let comments=JSON.parse(localStorage.getItem('sr_comments')||'{}');
+let activeCategory='all';
+let activeCommentProduct=null;
 
-// ==========================================
-// 2. DIVISÕES ADMINISTRATIVAS
-// ==========================================
+function t(key){return translations[language][key]||key}
+function money(n){return new Intl.NumberFormat(language==='pt'?'pt-PT':'en-IE',{style:'currency',currency:'EUR'}).format(n)}
+function save(){localStorage.setItem('sr_cart',JSON.stringify(cart));localStorage.setItem('sr_favorites',JSON.stringify(favorites))}
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
 
-const provinces=[
-["Anhui","安徽","Ānhuī","Hefei 合肥","61 milhões",31.86,117.28,"Automóveis, maquinaria, eletrónica, aço e agricultura.","Importante região industrial e científica do leste chinês."],
-["Fujian","福建","Fújiàn","Fuzhou 福州","41 milhões",26.08,119.30,"Eletrónica, calçado, têxteis, chá e comércio marítimo.","Província costeira com fortes ligações comerciais internacionais."],
-["Gansu","甘肃","Gānsù","Lanzhou 兰州","25 milhões",36.06,103.83,"Petroquímica, mineração, agricultura e energia.","Importante corredor histórico da Rota da Seda."],
-["Guangdong","广东","Guǎngdōng","Guangzhou 广州","127 milhões",23.13,113.26,"Eletrónica, automóveis, tecnologia, exportação e comércio.","Uma das maiores economias provinciais da China. Inclui Shenzhen e Guangzhou."],
-["Guizhou","贵州","Guìzhōu","Guiyang 贵阳","39 milhões",26.58,106.71,"Turismo, energia, mineração e centros de dados.","Região montanhosa conhecida também pela produção de baijiu."],
-["Hainan","海南","Hǎinán","Haikou 海口","10 milhões",20.02,110.35,"Turismo, agricultura tropical e comércio.","Ilha tropical no sul da China."],
-["Hebei","河北","Héběi","Shijiazhuang 石家庄","74 milhões",38.04,114.51,"Aço, maquinaria, indústria pesada e agricultura.","Rodeia grande parte de Beijing e Tianjin."],
-["Heilongjiang","黑龙江","Hēilóngjiāng","Harbin 哈尔滨","31 milhões",45.75,126.63,"Agricultura, petróleo e equipamento industrial.","Província do nordeste, com invernos muito frios."],
-["Henan","河南","Hénán","Zhengzhou 郑州","99 milhões",34.75,113.62,"Agricultura, alimentos, maquinaria e transportes.","Uma das regiões historicamente mais importantes da China."],
-["Hubei","湖北","Húběi","Wuhan 武汉","58 milhões",30.59,114.30,"Automóveis, aço, biotecnologia e logística.","Wuhan é um importante centro universitário e industrial."],
-["Hunan","湖南","Húnán","Changsha 长沙","66 milhões",28.23,112.94,"Maquinaria, construção, mineração e alimentos.","Conhecida pela gastronomia picante."],
-["Jiangsu","江苏","Jiāngsū","Nanjing 南京","85 milhões",32.06,118.80,"Eletrónica, maquinaria, indústria química e comércio.","Uma das regiões mais industrializadas da China."],
-["Jiangxi","江西","Jiāngxī","Nanchang 南昌","45 milhões",28.68,115.86,"Metais, eletrónica, cerâmica e agricultura.","Conhecida pela tradição de porcelana de Jingdezhen."],
-["Jilin","吉林","Jílín","Changchun 长春","24 milhões",43.82,125.32,"Automóveis, produtos químicos e agricultura.","Changchun é um importante centro automóvel."],
-["Liaoning","辽宁","Liáoníng","Shenyang 沈阳","42 milhões",41.80,123.43,"Aço, maquinaria, construção naval e petroquímica.","Região industrial histórica do nordeste."],
-["Qinghai","青海","Qīnghǎi","Xining 西宁","6 milhões",36.62,101.78,"Energia solar, hidroeletricidade e mineração.","Região de grande altitude no planalto tibetano."],
-["Shaanxi","陕西","Shǎnxī","Xi'an 西安","40 milhões",34.34,108.94,"Aeroespacial, defesa, eletrónica e energia.","Xi'an foi uma das antigas capitais imperiais."],
-["Shandong","山东","Shāndōng","Jinan 济南","101 milhões",36.65,117.12,"Petroquímica, maquinaria, alimentos e portos.","Uma das maiores províncias em população."],
-["Shanxi","山西","Shānxī","Taiyuan 太原","35 milhões",37.87,112.55,"Carvão, energia e metalurgia.","Região tradicional de produção de carvão."],
-["Sichuan","四川","Sìchuān","Chengdu 成都","84 milhões",30.57,104.07,"Eletrónica, alimentos, automóveis e tecnologia.","Conhecida pelos pandas-gigantes e gastronomia."],
-["Yunnan","云南","Yúnnán","Kunming 昆明","47 milhões",25.04,102.71,"Turismo, flores, mineração, chá e agricultura.","Região multicultural junto ao Sudeste Asiático."],
-["Zhejiang","浙江","Zhèjiāng","Hangzhou 杭州","66 milhões",30.27,120.15,"Comércio digital, têxteis, maquinaria e eletrónica.","Hangzhou é um importante centro de tecnologia e comércio digital."],
-["Taiwan","台湾","Táiwān","Taipei 台北","23 milhões",25.03,121.56,"Semicondutores, eletrónica e tecnologia.","Taiwan é autogovernada; a República Popular da China reivindica a ilha."],
-["Guangxi","广西","Guǎngxī","Nanning 南宁","50 milhões",22.82,108.32,"Metais, automóveis, açúcar e turismo.","Região autónoma Zhuang no sul."],
-["Mongólia Interior","内蒙古","Nèi Měnggǔ","Hohhot 呼和浩特","24 milhões",40.82,111.65,"Energia, carvão, pecuária e minerais.","Região de estepes, pastagens e desertos."],
-["Ningxia","宁夏","Níngxià","Yinchuan 银川","7 milhões",38.49,106.23,"Carvão, agricultura, vinho e energia.","Pequena região autónoma no noroeste."],
-["Xinjiang","新疆","Xīnjiāng","Ürümqi 乌鲁木齐","26 milhões",43.83,87.62,"Petróleo, gás, algodão e logística.","Região autónoma no extremo oeste."],
-["Tibete","西藏","Xīzàng","Lhasa 拉萨","3,6 milhões",29.65,91.17,"Turismo, pecuária e energia hidroelétrica.","Região de grande altitude e património cultural tibetano."],
-["Beijing","北京","Běijīng","Beijing 北京","22 milhões",39.90,116.40,"Governo, tecnologia, finanças e educação.","Capital nacional da China."],
-["Chongqing","重庆","Chóngqìng","Chongqing 重庆","32 milhões",29.56,106.55,"Automóveis, eletrónica e logística.","Grande município do sudoeste."],
-["Shanghai","上海","Shànghǎi","Shanghai 上海","25 milhões",31.23,121.47,"Finanças, comércio, automóveis e portos.","Grande centro financeiro e portuário."],
-["Tianjin","天津","Tiānjīn","Tianjin 天津","14 milhões",39.08,117.20,"Portos, indústria química e automóveis.","Importante porto do norte da China."],
-["Hong Kong","香港","Xiānggǎng","Hong Kong","7,5 milhões",22.32,114.17,"Finanças, comércio e logística.","Região Administrativa Especial com sistema próprio."],
-["Macau","澳门","Àomén","Macau 澳门","0,7 milhões",22.20,113.54,"Turismo, hotelaria e serviços.","Região Administrativa Especial com ligação histórica a Portugal."]
-];
-
-
-// ==========================================
-// 3. PESQUISA DE PROVÍNCIAS
-// ==========================================
-
-const provinceList=document.getElementById('provinceList');
-
-function renderProvinces(filter=""){
- provinceList.innerHTML="";
-
- provinces.forEach(p=>{
-  const searchable=p.join(" ").toLowerCase();
-  if(!searchable.includes(filter.toLowerCase())) return;
-
-  const card=document.createElement('div');
-  card.className="card province-card";
-
-  card.innerHTML=`
-  <strong>${p[1]} — ${p[0]}</strong>
-  <p><b>Pinyin:</b> ${p[2]}</p>
-  <p><b>Capital:</b> ${p[3]}</p>
-  <p><b>População:</b> ${p[4]}</p>
-  <button type="button">Explorar</button>`;
-
-  card.querySelector('button').onclick=()=>showProvince(p);
-  card.onclick=e=>{
-   if(e.target.tagName!=="BUTTON") showProvince(p);
-  };
-
-  provinceList.appendChild(card);
- });
+function toggleLanguage(){
+ language=language==='pt'?'en':'pt';
+ document.documentElement.lang=language;
+ document.getElementById('langBtn').textContent=language==='pt'?'EN':'PT';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key)});
+ document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+ renderFilters();renderProducts();renderCart();
 }
 
-document.getElementById('provinceSearch')
-.addEventListener('input',e=>renderProvinces(e.target.value));
-
-renderProvinces();
-
-
-// ==========================================
-// 4. MAPA DAS PROVÍNCIAS
-// ==========================================
-
-const provinceMap=L.map('provinceMap').setView([35.5,103.5],4);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
- attribution:'© OpenStreetMap contributors'
-}).addTo(provinceMap);
-
-let provinceMarker=null;
-
-function showProvince(p){
- document.getElementById('provinceDetails').innerHTML=`
- <h3>${p[1]} — ${p[0]}</h3>
- <p><b>Pinyin:</b> ${p[2]}</p>
- <p><b>Capital:</b> ${p[3]}</p>
- <p><b>População indicativa:</b> ${p[4]}</p>
- <p><b>Economia:</b> ${p[7]}</p>
- <p><b>Descrição:</b> ${p[8]}</p>
- <p><a target="_blank" rel="noopener"
- href="https://www.google.com/maps?q=${p[5]},${p[6]}">
- Abrir no Google Maps
- </a></p>`;
-
- provinceMap.setView([p[5],p[6]],6);
-
- if(provinceMarker) provinceMap.removeLayer(provinceMarker);
-
- provinceMarker=L.marker([p[5],p[6]]).addTo(provinceMap)
- .bindPopup(`<b>${p[1]} ${p[0]}</b><br>${p[3]}`)
- .openPopup();
-}
-
-
-// ==========================================
-// 5. EMPRESAS CHINESAS
-// ==========================================
-
-const companies=[
-["Alibaba","阿里巴巴","Comércio eletrónico, cloud e serviços digitais.","Hangzhou"],
-["Tencent","腾讯","Jogos, redes sociais, pagamentos e tecnologia.","Shenzhen"],
-["Huawei","华为","Telecomunicações, redes e equipamentos.","Shenzhen"],
-["BYD","比亚迪","Automóveis elétricos e baterias.","Shenzhen"],
-["Xiaomi","小米","Telemóveis e eletrónica.","Beijing"],
-["Baidu","百度","Pesquisa online e inteligência artificial.","Beijing"],
-["JD.com","京东","Comércio eletrónico e logística.","Beijing"],
-["Lenovo","联想","Computadores e servidores.","Beijing"],
-["CATL","宁德时代","Baterias e armazenamento de energia.","Ningde"],
-["Geely","吉利","Automóveis e mobilidade.","Hangzhou"],
-["SAIC Motor","上汽集团","Indústria automóvel.","Shanghai"],
-["Midea","美的","Eletrodomésticos e robótica.","Foshan"],
-["Haier","海尔","Eletrodomésticos e soluções industriais.","Qingdao"],
-["SMIC","中芯国际","Fabrico de semicondutores.","Shanghai"],
-["PDD Holdings","拼多多","Comércio eletrónico.","Shanghai"],
-["NetEase","网易","Jogos e serviços digitais.","Hangzhou"],
-["Ant Group","蚂蚁集团","Tecnologia financeira.","Hangzhou"],
-["China Mobile","中国移动","Telecomunicações.","Beijing"],
-["COSCO Shipping","中远海运","Transporte marítimo e logística.","Shanghai"],
-["China National Petroleum","中国石油","Petróleo e gás.","Beijing"]
-];
-
-document.getElementById('companyList').innerHTML=
-companies.map(c=>`
-<div class="card">
-<strong>${c[0]} — ${c[1]}</strong>
-<p>${c[2]}</p>
-<p><b>Centro principal:</b> ${c[3]}</p>
-</div>`).join('');
-
-
-// ==========================================
-// 6. NÚMEROS DE 0 A 100
-// ==========================================
-
-const digits=["零","一","二","三","四","五","六","七","八","九"];
-
-const digitPin=[
-"líng","yī","èr","sān","sì",
-"wǔ","liù","qī","bā","jiǔ"
-];
-
-function chineseNumber(n){
- if(n===0) return ["零","líng"];
- if(n<10) return [digits[n],digitPin[n]];
- if(n===10) return ["十","shí"];
- if(n<20) return ["十"+(n%10?digits[n%10]:""),"shí"+(n%10?" "+digitPin[n%10]:"")];
- if(n===100) return ["一百","yì bǎi"];
-
- const tens=Math.floor(n/10);
- const units=n%10;
-
- return [
-  digits[tens]+"十"+(units?digits[units]:""),
-  digitPin[tens]+" shí"+(units?" "+digitPin[units]:"")
+function renderFilters(){
+ const cats=[
+ ['all',language==='pt'?'Todos':'All'],
+ ['food',language==='pt'?'Sabores':'Food'],
+ ['gifts',language==='pt'?'Cabazes e presentes':'Gifts'],
+ ['wellness',language==='pt'?'Bem-estar':'Wellness']
  ];
+ document.getElementById('filters').innerHTML=cats.map(c=>`<button class="filter ${activeCategory===c[0]?'active':''}" onclick="setCategory('${c[0]}')">${c[1]}</button>`).join('');
 }
+function setCategory(cat){activeCategory=cat;renderFilters();renderProducts()}
 
-let numberHTML=`
-<table>
-<tr><th>Número</th><th>Chinês</th><th>Pinyin</th></tr>`;
-
-for(let n=0;n<=100;n++){
- const c=chineseNumber(n);
- numberHTML+=`
- <tr>
- <td>${n}</td>
- <td class="chinese">${c[0]}</td>
- <td class="pinyin">${c[1]}</td>
- </tr>`;
+function renderProducts(){
+ const query=document.getElementById('searchInput').value.toLowerCase();
+ const filtered=products.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&(`${p.name} ${p.en} ${p.description} ${p.descEn}`).toLowerCase().includes(query));
+ document.getElementById('productGrid').innerHTML=filtered.length?filtered.map(p=>{
+ const liked=favorites.includes(p.id);
+ const count=(comments[p.id]||[]).length;
+ return `<article class="product-card">
+ <div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="tag">${p.tag}</span>
+ <button class="heart ${liked?'liked':''}" onclick="toggleFavorite(${p.id})" aria-label="Favourite"><i class="fa-solid fa-heart"></i></button></div>
+ <div class="product-info"><div class="product-category">${p.category}</div>
+ <h3>${language==='pt'?p.name:p.en}</h3>
+ <p class="product-description">${language==='pt'?p.description:p.descEn}</p>
+ <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="addToCart(${p.id})" aria-label="Add to basket"><i class="fa-solid fa-plus"></i></button></div>
+ <div class="product-social"><button class="social-action" onclick="toggleFavorite(${p.id})"><i class="fa-solid fa-heart"></i> ${liked?1:0}</button><button class="social-action" onclick="openComments(${p.id})"><i class="fa-regular fa-comment"></i> ${count} ${language==='pt'?'comentários':'comments'}</button></div>
+ </div></article>`;
+ }).join(''):`<p style="grid-column:1/-1;text-align:center;padding:40px;color:#777">${t('emptyShop')}</p>`;
 }
+document.getElementById('searchInput').addEventListener('input',renderProducts);
 
-numberHTML+="</table>";
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ save();renderProducts();toast(t(favorites.includes(id)?'liked':'unliked'));
+}
+function addToCart(id){
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;else cart.push({id,qty:1});
+ save();renderCart();toast(t('added'));
+}
+function changeQty(id,delta){
+ const item=cart.find(x=>x.id===id);if(!item)return;
+ item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ save();renderCart();
+}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart()}
+function cartTotal(){return cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price*item.qty,0)}
+function renderCart(){
+ document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById('cartTotal').textContent=money(cartTotal());
+ document.getElementById('checkoutTotal').textContent=money(cartTotal());
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(item=>{
+ const p=products.find(x=>x.id===item.id);
+ return `<div class="cart-item"><img src="${p.image}" alt=""><div><h4>${language==='pt'?p.name:p.en}</h4><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${item.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${p.id})" aria-label="Remove"><i class="fa-solid fa-trash"></i></button></div>`;
+ }).join(''):`<div class="empty"><i class="fa-solid fa-basket-shopping"></i><p>${t('empty')}</p></div>`;
+}
+function openCart(){document.getElementById('overlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open')}
+function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open')}
+function openCheckout(){
+ if(!cart.length){toast(t('checkoutEmpty'));return}
+ closeCart();document.getElementById('checkoutModal').classList.add('open');
+ document.getElementById('checkoutTotal').textContent=money(cartTotal());
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
 
-document.getElementById('numberTable').innerHTML=numberHTML;
+function openComments(id){
+ activeCommentProduct=id;
+ const p=products.find(x=>x.id===id);
+ document.getElementById('commentsTitle').textContent=(language==='pt'?p.name:p.en)+' — '+t('commentTitle');
+ renderComments();document.getElementById('commentsModal').classList.add('open');
+}
+function renderComments(){
+ const list=comments[activeCommentProduct]||[];
+ document.getElementById('commentList').innerHTML=list.length?list.map(c=>`<div class="comment"><strong>${escapeHTML(c.name)}</strong><p>${escapeHTML(c.text)}</p></div>`).join(''):`<p class="notice">${t('commentEmpty')}</p>`;
+}
+function addComment(e){
+ e.preventDefault();
+ const name=document.getElementById('commentName').value.trim();
+ const textValue=document.getElementById('commentText').value.trim();
+ if(!name||!textValue)return;
+ comments[activeCommentProduct]=comments[activeCommentProduct]||[];
+ comments[activeCommentProduct].push({name,text:textValue});
+ localStorage.setItem('sr_comments',JSON.stringify(comments));
+ document.getElementById('commentText').value='';
+ renderComments();renderProducts();toast(language==='pt'?'Comentário publicado':'Comment posted');
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-
-// ==========================================
-// 7. ÁUDIO EM MANDARIM
-// ==========================================
-
-function speakChinese(text){
- if(!window.speechSynthesis){
-  alert("O navegador não suporta áudio.");
-  return;
+async function submitCheckout(e){
+ e.preventDefault();
+ if(!cart.length){toast(t('checkoutEmpty'));return}
+ const form=new FormData(e.target);
+ const customer=Object.fromEntries(form.entries());
+ const payload={customer,items:cart.map(x=>({id:x.id,quantity:x.qty})),language};
+ const button=e.target.querySelector('button[type="submit"]');
+ button.disabled=true;button.textContent=language==='pt'?'A preparar pagamento...':'Preparing payment...';
+ try{
+  const response=await fetch('/api/create-checkout-session',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+  });
+  const data=await response.json();
+  if(!response.ok||!data.url)throw new Error(data.error||'Checkout unavailable');
+  window.location.href=data.url;
+ }catch(error){
+  console.error(error);
+  toast(t('checkoutError'));
+  button.disabled=false;button.textContent=t('payButton');
  }
-
- window.speechSynthesis.cancel();
-
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="zh-CN";
- utterance.rate=0.8;
-
- window.speechSynthesis.speak(utterance);
 }
 
-
-// ==========================================
-// 8. FRASES E CUMPRIMENTOS
-// ==========================================
-
-const phrases=[
-["你好","Nǐ hǎo","Olá"],
-["您好","Nín hǎo","Olá, forma respeitosa"],
-["早上好","Zǎoshang hǎo","Bom dia"],
-["下午好","Xiàwǔ hǎo","Boa tarde"],
-["晚上好","Wǎnshang hǎo","Boa noite"],
-["晚安","Wǎn'ān","Boa noite, despedida"],
-["再见","Zàijiàn","Adeus"],
-["谢谢","Xièxie","Obrigado/a"],
-["不客气","Bú kèqi","De nada"],
-["对不起","Duìbuqǐ","Desculpa"],
-["没关系","Méi guānxi","Não faz mal"],
-["请","Qǐng","Por favor"],
-["是","Shì","Sim / ser"],
-["不是","Bú shì","Não / não ser"],
-["我不知道","Wǒ bù zhīdào","Não sei"],
-["我明白了","Wǒ míngbai le","Compreendi"],
-["你叫什么名字？","Nǐ jiào shénme míngzi?","Como te chamas?"],
-["我叫...","Wǒ jiào...","Chamo-me..."],
-["你好吗？","Nǐ hǎo ma?","Como estás?"],
-["我很好","Wǒ hěn hǎo","Estou bem"],
-["你来自哪里？","Nǐ láizì nǎlǐ?","De onde és?"],
-["我来自葡萄牙","Wǒ láizì Pútáoyá","Sou de Portugal"],
-["你会说英语吗？","Nǐ huì shuō Yīngyǔ ma?","Falas inglês?"],
-["我不会说中文","Wǒ bú huì shuō Zhōngwén","Não falo chinês"],
-["请慢一点说","Qǐng màn yìdiǎn shuō","Fala mais devagar"],
-["多少钱？","Duōshao qián?","Quanto custa?"],
-["太贵了","Tài guì le","É demasiado caro"],
-["可以便宜一点吗？","Kěyǐ piányi yìdiǎn ma?","Pode fazer mais barato?"],
-["厕所在哪里？","Cèsuǒ zài nǎlǐ?","Onde fica a casa de banho?"],
-["我需要帮助","Wǒ xūyào bāngzhù","Preciso de ajuda"],
-["我饿了","Wǒ è le","Tenho fome"],
-["我想喝水","Wǒ xiǎng hē shuǐ","Quero beber água"],
-["很好吃","Hěn hǎochī","Muito saboroso"],
-["买单","Mǎidān","A conta, por favor"],
-["可以刷卡吗？","Kěyǐ shuākǎ ma?","Posso pagar com cartão?"],
-["我喜欢中国","Wǒ xǐhuan Zhōngguó","Gosto da China"],
-["很高兴认识你","Hěn gāoxìng rènshi nǐ","Muito prazer"],
-["祝你好运","Zhù nǐ hǎoyùn","Boa sorte"]
-];
-
-document.getElementById('phraseList').innerHTML=
-phrases.map((p,i)=>`
-<div class="card">
-<div class="chinese">${p[0]}</div>
-<div class="pinyin">${p[1]}</div>
-<div>${p[2]}</div>
-<button type="button" data-phrase="${i}">🔊 Ouvir</button>
-</div>`).join('');
-
-document.querySelectorAll('[data-phrase]').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  speakChinese(phrases[Number(btn.dataset.phrase)][0]);
- });
-});
-
-
-// ==========================================
-// 9. DIAS DA SEMANA E MESES
-// ==========================================
-
-const weekdays=[
-["星期一","Xīngqī yī","Segunda-feira"],
-["星期二","Xīngqī èr","Terça-feira"],
-["星期三","Xīngqī sān","Quarta-feira"],
-["星期四","Xīngqī sì","Quinta-feira"],
-["星期五","Xīngqī wǔ","Sexta-feira"],
-["星期六","Xīngqī liù","Sábado"],
-["星期日","Xīngqī rì","Domingo"]
-];
-
-const months=[
-"yī yuè","èr yuè","sān yuè","sì yuè",
-"wǔ yuè","liù yuè","qī yuè","bā yuè",
-"jiǔ yuè","shí yuè","shí yī yuè","shí èr yuè"
-];
-
-document.getElementById('mandarim').innerHTML+=`
-<h3>Dias da semana</h3>
-<table>
-<tr><th>Chinês</th><th>Pinyin</th><th>Português</th></tr>
-${weekdays.map(d=>`
-<tr><td class="chinese">${d[0]}</td>
-<td class="pinyin">${d[1]}</td><td>${d[2]}</td></tr>
-`).join('')}
-</table>
-
-<h3>Meses do ano</h3>
-<table>
-<tr><th>Mês</th><th>Chinês</th><th>Pinyin</th></tr>
-${months.map((m,i)=>`
-<tr><td>${i+1}</td>
-<td class="chinese">${i+1}月</td>
-<td class="pinyin">${m}</td></tr>
-`).join('')}
-</table>
-
-<h3>Como dizer a data</h3>
-<div class="lesson">
-Ano = 年 (nián)<br>
-Mês = 月 (yuè)<br>
-Dia = 日 (rì) ou 号 (hào)<br>
-Hoje = 今天 (jīntiān)<br>
-Amanhã = 明天 (míngtiān)<br>
-Ontem = 昨天 (zuótiān)
-</div>
-
-<h3>Exemplo</h3>
-<p>2026年11月29日 — 29 de novembro de 2026.</p>
-<p class="pinyin">Èr líng èr liù nián shíyī yuè èrshíjiǔ rì.</p>
-`;
-
-
-// ==========================================
-// 10. VIDA QUOTIDIANA
-// ==========================================
-
-const daily=[
-["Acordar","起床 — Qǐchuáng","Levantar de manhã."],
-["Pequeno-almoço","早餐 — Zǎocān","Congee, ovos, pão e leite de soja."],
-["Trabalho","工作 — Gōngzuò","O horário depende da profissão e cidade."],
-["Almoço","午餐 — Wǔcān","Refeição frequentemente partilhada."],
-["Transportes","交通 — Jiāotōng","Metro, comboio, autocarro e bicicleta."],
-["Compras","购物 — Gòuwù","Lojas, mercados e plataformas digitais."],
-["Pagamento","付款 — Fùkuǎn","Alipay e WeChat Pay são muito utilizados."],
-["Jantar","晚餐 — Wǎncān","Arroz, noodles, legumes, carne e peixe."],
-["Família","家庭 — Jiātíng","A família tem grande importância social."],
-["Educação","教育 — Jiàoyù","Sistema escolar competitivo."],
-["Saúde","健康 — Jiànkāng","Hospitais públicos e privados."],
-["Comboio rápido","高铁 — Gāotiě","Rede ferroviária de alta velocidade."]
-];
-
-document.getElementById('dailyLife').innerHTML=
-daily.map(d=>`
-<div class="card">
-<strong>${d[0]}</strong>
-<p class="chinese">${d[1]}</p>
-<p>${d[2]}</p>
-</div>`).join('')+`
-<div class="card">
-<strong>Aplicações populares</strong>
-<p>WeChat, Alipay, Baidu Maps, Amap, Meituan, Taobao, JD.com e Douyin.</p>
-</div>
-<div class="card">
-<strong>Gastronomia</strong>
-<p>Sichuan, Cantão, Hunan, Shandong e Jiangsu têm tradições culinárias diferentes.</p>
-</div>
-<div class="card">
-<strong>Costumes sociais</strong>
-<p>Respeito, pontualidade e relações de confiança são importantes em muitos contextos profissionais.</p>
-</div>
-`;
-
-
-// ==========================================
-// 11. NEGÓCIOS E REUNIÕES
-// ==========================================
-
-const business=[
-["您好，很高兴认识您","Nín hǎo, hěn gāoxìng rènshi nín","Muito prazer em conhecê-lo."],
-["我是葡萄牙人","Wǒ shì Pútáoyá rén","Sou português."],
-["我们公司来自葡萄牙","Wǒmen gōngsī láizì Pútáoyá","A nossa empresa vem de Portugal."],
-["我们想合作","Wǒmen xiǎng hézuò","Gostaríamos de cooperar."],
-["我们可以开会吗？","Wǒmen kěyǐ kāihuì ma?","Podemos ter uma reunião?"],
-["请介绍一下您的公司","Qǐng jièshào yíxià nín de gōngsī","Apresente-nos a sua empresa."],
-["这是我们的产品","Zhè shì wǒmen de chǎnpǐn","Este é o nosso produto."],
-["价格是多少？","Jiàgé shì duōshao?","Qual é o preço?"],
-["可以讨论价格吗？","Kěyǐ tǎolùn jiàgé ma?","Podemos discutir o preço?"],
-["最低订购量是多少？","Zuìdī dìnggòu liàng shì duōshao?","Qual é a quantidade mínima de encomenda?"],
-["交货时间是多久？","Jiāohuò shíjiān shì duōjiǔ?","Qual é o prazo de entrega?"],
-["我们需要合同","Wǒmen xūyào hétong","Precisamos de um contrato."],
-["请发报价单","Qǐng fā bàojiàdān","Envie-nos uma proposta de preço."],
-["我们会联系您","Wǒmen huì liánxì nín","Entraremos em contacto consigo."],
-["谢谢您的时间","Xièxie nín de shíjiān","Obrigado pelo seu tempo."]
-];
-
-document.getElementById('businessList').innerHTML=
-business.map((b,i)=>`
-<div class="card">
-<div class="chinese">${b[0]}</div>
-<div class="pinyin">${b[1]}</div>
-<p>${b[2]}</p>
-<button type="button" data-business="${i}">🔊 Ouvir</button>
-</div>`).join('');
-
-document.querySelectorAll('[data-business]').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  speakChinese(business[Number(btn.dataset.business)][0]);
- });
-});
-
-
-// ==========================================
-// 12. POLÍTICA: EXPLICAÇÃO ADICIONAL
-// ==========================================
-
-document.getElementById('politica').innerHTML+=`
-<h3>Funcionamento detalhado do sistema político</h3>
-
-<h4>Partido Comunista Chinês — 中国共产党</h4>
-<p>
-O PCC foi fundado em 1921. Desde a fundação da República
-Popular da China, em 1949, exerce a liderança política
-do país. A organização possui estruturas nacionais,
-provinciais, municipais e locais.
-</p>
-
-<h4>Congresso Nacional do Partido</h4>
-<p>
-Realiza-se normalmente de cinco em cinco anos. Reúne
-delegados e define orientações políticas, elegendo
-o Comité Central.
-</p>
-
-<h4>Comité Central</h4>
-<p>
-É um órgão central do Partido. Os seus membros participam
-na escolha dos principais órgãos de direção.
-</p>
-
-<h4>Politburo</h4>
-<p>
-É um dos principais órgãos de decisão política.
-O Comité Permanente do Politburo constitui o núcleo
-superior da liderança partidária.
-</p>
-
-<h4>Secretário-Geral</h4>
-<p>
-É o principal cargo de liderança do Partido Comunista Chinês.
-</p>
-
-<h4>Congresso Nacional do Povo</h4>
-<p>
-É o órgão legislativo nacional. Aprova leis, alterações
-constitucionais, planos nacionais e outras decisões
-estatais previstas na Constituição.
-</p>
-
-<h4>Conselho de Estado</h4>
-<p>
-É o principal órgão administrativo e executivo do Governo
-central, dirigido pelo primeiro-ministro.
-</p>
-
-<h4>Comissão Militar Central</h4>
-<p>
-Dirige as forças armadas da China.
-</p>
-
-<h4>Sistema territorial</h4>
-<p>
-A administração organiza-se em níveis provinciais,
-prefeituras, condados e municípios, com diferentes
-competências administrativas.
-</p>
-
-<h4>Participação política</h4>
-<p>
-Existem outros partidos políticos reconhecidos no sistema
-de cooperação política, mas não existe competição eleitoral
-multipartidária pelo poder nacional nos moldes das
-democracias parlamentares liberais.
-</p>
-
-<h4>Política económica</h4>
-<p>
-O Estado estabelece planos, objetivos estratégicos
-e orientações para setores prioritários. Empresas
-estatais e privadas participam na economia.
-</p>
-`;
-
-
-// ==========================================
-// 13. ECONOMIA E COMÉRCIO
-// ==========================================
-
-document.getElementById('economia').innerHTML+=`
-<h3>Como funciona o comércio chinês?</h3>
-
-<div class="grid">
-<div class="card">
-<strong>Exportações</strong>
-<p>Eletrónica, máquinas, automóveis, baterias, têxteis e produtos químicos.</p>
-</div>
-<div class="card">
-<strong>Importações</strong>
-<p>Petróleo, gás, minério de ferro, cobre, alimentos e semicondutores.</p>
-</div>
-<div class="card">
-<strong>Mercado interno</strong>
-<p>Consumo, indústria, comércio digital e serviços.</p>
-</div>
-<div class="card">
-<strong>Comércio internacional</strong>
-<p>Portos, aeroportos, ferrovias e zonas económicas especiais.</p>
-</div>
-</div>
-
-<h3>Principais centros comerciais e industriais</h3>
-<ul>
-<li>Shanghai — finanças, comércio e portos.</li>
-<li>Shenzhen — tecnologia e eletrónica.</li>
-<li>Guangzhou — indústria e feiras comerciais.</li>
-<li>Beijing — governo, serviços e tecnologia.</li>
-<li>Hangzhou — comércio digital.</li>
-<li>Suzhou — indústria avançada.</li>
-<li>Ningbo — portos e logística.</li>
-<li>Qingdao — indústria e comércio marítimo.</li>
-<li>Chengdu — tecnologia e indústria.</li>
-<li>Wuhan — automóveis e investigação.</li>
-</ul>
-`;
-
-
-// ==========================================
-// 14. PESQUISA GERAL
-// ==========================================
-
-const extraSearch=document.createElement('section');
-
-extraSearch.innerHTML=`
-<h2>13. Pesquisa geral</h2>
-<p>Pesquisa cidades, províncias, empresas e palavras chinesas.</p>
-<input id="globalSearch" class="search"
-placeholder="Ex.: Shenzhen, Alibaba, 你好...">
-<div id="searchResults"></div>
-`;
-
-document.querySelector('main').appendChild(extraSearch);
-
-document.getElementById('globalSearch')
-.addEventListener('input',function(){
-
- const term=this.value.trim().toLowerCase();
- const results=document.getElementById('searchResults');
-
- if(!term){
-  results.innerHTML="";
-  return;
- }
-
- let found=[];
-
- provinces.forEach(p=>{
-  if(p.join(" ").toLowerCase().includes(term)){
-   found.push("Província: "+p[0]+" — "+p[3]);
-  }
- });
-
- companies.forEach(c=>{
-  if(c.join(" ").toLowerCase().includes(term)){
-   found.push("Empresa: "+c[0]+" — "+c[2]);
-  }
- });
-
- phrases.forEach(p=>{
-  if(p.join(" ").toLowerCase().includes(term)){
-   found.push("Mandarim: "+p[0]+" — "+p[1]+" — "+p[2]);
-  }
- });
-
- results.innerHTML=found.length
- ?found.map(x=>`<div class="lesson">${x}</div>`).join('')
- :"<p>Não foram encontrados resultados.</p>";
-});
-
-
-// ==========================================
-// 15. FONTES E REFERÊNCIAS
-// ==========================================
-
-const sources=document.createElement('section');
-
-sources.innerHTML=`
-<h2>14. Fontes para aprofundar conhecimentos</h2>
-
-<div class="grid">
-<div class="card">
-<strong>Estatísticas nacionais</strong>
-<p><a href="https://www.stats.gov.cn/english/" target="_blank" rel="noopener">National Bureau of Statistics</a></p>
-</div>
-
-<div class="card">
-<strong>Governo chinês</strong>
-<p><a href="https://english.www.gov.cn/" target="_blank" rel="noopener">China Government</a></p>
-</div>
-
-<div class="card">
-<strong>Comércio internacional</strong>
-<p><a href="https://www.wto.org/" target="_blank" rel="noopener">World Trade Organization</a></p>
-</div>
-
-<div class="card">
-<strong>Banco Mundial</strong>
-<p><a href="https://www.worldbank.org/en/country/china" target="_blank" rel="noopener">World Bank — China</a></p>
-</div>
-
-<div class="card">
-<strong>Aprender mandarim</strong>
-<p><a href="https://www.chineseclass101.com/" target="_blank" rel="noopener">ChineseClass101</a></p>
-</div>
-
-<div class="card">
-<strong>Mapas</strong>
-<p><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a></p>
-</div>
-
-<div class="card">
-<strong>Comércio e investimento</strong>
-<p><a href="https://www.trade.gov/country-commercial-guides/china" target="_blank" rel="noopener">International Trade Administration</a></p>
-</div>
-
-<div class="card">
-<strong>Dados económicos</strong>
-<p><a href="https://data.worldbank.org/country/china" target="_blank" rel="noopener">World Bank Data</a></p>
-</div>
-</div>
-
-<div class="lesson">
-<strong>Notas sobre os dados:</strong>
-As populações são aproximações arredondadas e não representam
-uma série estatística uniforme de 2026. Taiwan é autogovernada
-e o seu estatuto político é disputado. Os marcadores dos mapas
-indicam cidades ou localizações aproximadas, não fronteiras
-provinciais oficiais. Para decisões de investimento ou comércio,
-consulta estatísticas e fontes atualizadas.
-</div>
-`;
-
-document.querySelector('main').appendChild(sources);
-
-
-// ==========================================
-// 16. FINALIZAÇÃO
-// ==========================================
-
-console.log("CHINA 360 carregado com sucesso.");
-console.log("Divisões administrativas:",provinces.length);
-console.log("Empresas:",companies.length);
-console.log("Frases:",phrases.length);
-console.log("Números de 0 a 100 disponíveis.");
-
+function subscribe(e){e.preventDefault();toast(t('subscribeSuccess'));e.target.reset()}
+function showPolicy(type){
+ document.getElementById('policyTitle').textContent=t(type);
+ document.getElementById('policyText').textContent=t(type==='delivery'?'policyDelivery':'policyReturns');
+ document.getElementById('policyModal').classList.add('open');
+}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}});
+renderFilters();renderProducts();renderCart();
 </script>
-
 </body>
 </html>
-
-
