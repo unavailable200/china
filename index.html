@@ -3,517 +3,443 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#183c2d">
-<meta name="description" content="Serra & Raiz — Descubra produtos locais, sabores autênticos e tesouros da Serra da Estrela.">
-<title>Serra & Raiz | Local Goods, Mountain Soul</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193a2d">
+<title>Serra & Raiz — Portuguese Craft Boutique</title>
+<meta name="description" content="Discover authentic Portuguese crafts, ceramics, cork accessories and handmade treasures. Shipped worldwide.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root{
- --green:#183c2d;
- --green2:#285640;
- --cream:#f8f6ef;
- --gold:#c49b58;
- --ink:#242820;
- --muted:#77796f;
- --white:#fff;
- --line:#e9e6dc;
- --shadow:0 12px 40px rgba(27,48,35,.09);
+ --forest:#193a2d;--forest2:#294d3c;--gold:#bd995f;
+ --cream:#f7f5ef;--ink:#252a24;--muted:#777a70;
+ --line:#e9e5db;--white:#fff;
+ --serif:'Playfair Display',serif;--sans:'DM Sans',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}
-button,input,textarea,select{font:inherit}
+body{font-family:var(--sans);color:var(--ink);background:white}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-img{display:block;width:100%;object-fit:cover}
-.topbar{background:var(--green);color:white;text-align:center;padding:9px;font-size:11px;letter-spacing:1.5px}
-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
-.logo{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;color:var(--green);letter-spacing:-1px}
-.logo span{color:var(--gold)}
-.logo small{display:block;font:9px 'DM Sans';letter-spacing:3px;color:var(--muted);margin-top:-3px}
-nav{display:flex;gap:29px;font-size:13px;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{width:100%;display:block;object-fit:cover}
+.announcement{background:var(--forest);color:#fff;text-align:center;padding:10px;font-size:10px;letter-spacing:1.8px}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line)}
+.brand{font:700 27px var(--serif);color:var(--forest);letter-spacing:-1px}
+.brand span{color:var(--gold)}
+.brand small{display:block;font:9px var(--sans);letter-spacing:3px;color:var(--muted)}
+nav{display:flex;gap:25px;font-size:12px;font-weight:600}
 nav a:hover{color:var(--gold)}
-.header-actions{display:flex;gap:19px;align-items:center}
-.icon-btn{background:none;border:0;color:var(--green);font-size:19px;position:relative}
-.count{position:absolute;top:-9px;right:-10px;background:var(--gold);color:#fff;border-radius:50%;font-size:10px;width:18px;height:18px;display:grid;place-items:center}
-.lang{border:1px solid var(--line);background:white;padding:8px 10px;border-radius:4px;font-size:11px;font-weight:700;color:var(--green)}
-.mobile-menu{display:none}
-.hero{min-height:590px;background:linear-gradient(90deg,rgba(13,36,26,.84),rgba(13,36,26,.12)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
-.hero-content{max-width:590px}
-.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:20px}
-.hero h1{font:clamp(43px,6vw,76px)/1.08 'Playfair Display',serif;margin-bottom:22px}
-.hero p{font-size:16px;line-height:1.8;max-width:460px;color:#eee;margin-bottom:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 25px;border:1px solid var(--gold);background:var(--gold);color:white;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:.25s}
-.btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px)}
-.btn-outline{background:transparent;border-color:white}
-.btn-outline:hover{background:white;color:var(--green)}
+.actions{display:flex;align-items:center;gap:17px}
+.actions button{border:0;background:none;color:var(--forest);font-size:18px}
+.currency{font-size:11px!important;border:1px solid var(--line)!important;padding:9px!important;border-radius:4px}
+.count{font-size:10px;background:var(--gold);color:white;padding:3px 6px;border-radius:20px;vertical-align:top}
+.hero{min-height:610px;display:flex;align-items:center;padding:70px 9%;color:white;background:linear-gradient(90deg,#10291cdd 0%,#10291c55 75%),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:620px}
+.eyebrow{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:3px;margin-bottom:19px;text-transform:uppercase}
+.hero h1{font:clamp(45px,6vw,78px)/1.08 var(--serif);margin-bottom:22px}
+.hero p{font-size:15px;line-height:1.9;color:#eee;max-width:460px;margin-bottom:30px}
+.btn{border:1px solid var(--gold);background:var(--gold);color:white;padding:15px 24px;font-size:11px;font-weight:700;letter-spacing:1px;display:inline-flex;justify-content:center;align-items:center;gap:10px;transition:.2s}
+.btn:hover{background:var(--forest);border-color:var(--forest)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.intro-strip{background:var(--cream);padding:26px 7%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.strip-item{display:flex;align-items:center;justify-content:center;gap:13px}
+.strip-item i{color:var(--gold);font-size:22px}
+.strip-item strong{display:block;font-size:12px;color:var(--forest)}
+.strip-item span{font-size:10px;color:var(--muted)}
 .section{padding:85px 7%}
-.section-heading{text-align:center;margin-bottom:42px}
-.section-heading .eyebrow{margin-bottom:12px}
-.section-heading h2{font:clamp(30px,4vw,43px) 'Playfair Display',serif;color:var(--green)}
-.section-heading p{color:var(--muted);font-size:14px;margin-top:12px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);background:var(--cream);padding:27px 7%;gap:20px}
-.feature{display:flex;justify-content:center;align-items:center;gap:14px}
-.feature i{font-size:23px;color:var(--gold)}
-.feature strong{display:block;font-size:12px;color:var(--green)}
-.feature span{font-size:11px;color:var(--muted)}
-.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
-.filters{display:flex;gap:9px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);padding:9px 16px;background:white;border-radius:30px;font-size:11px;color:var(--muted)}
-.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}
-.search{padding:11px 15px;border:1px solid var(--line);border-radius:4px;min-width:220px;outline:none}
+.heading{text-align:center;margin-bottom:42px}
+.heading h2{font:40px var(--serif);color:var(--forest)}
+.heading p{font-size:13px;color:var(--muted);margin-top:12px}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filter{border:1px solid var(--line);border-radius:30px;background:white;padding:9px 16px;font-size:11px}
+.filter.active,.filter:hover{background:var(--forest);color:white}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.search{border:1px solid var(--line);padding:12px 15px;min-width:240px;outline:none}
 .search:focus{border-color:var(--gold)}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
-.product-card{min-width:0;background:#fff;transition:.3s}
-.product-card:hover{transform:translateY(-5px)}
-.product-image{height:260px;position:relative;overflow:hidden;background:var(--cream)}
-.product-image img{height:100%;transition:.5s}
-.product-card:hover .product-image img{transform:scale(1.06)}
-.tag{position:absolute;top:13px;left:13px;background:var(--green);color:white;padding:6px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
-.heart{position:absolute;right:13px;top:13px;background:white;border:0;width:34px;height:34px;border-radius:50%;color:#777;box-shadow:0 2px 9px #0001}
-.heart.liked{color:#d84b4b}
-.product-info{padding:16px 2px}
-.product-category{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
-.product-info h3{font:19px 'Playfair Display',serif;margin:7px 0}
-.product-description{font-size:11px;color:var(--muted);line-height:1.6;min-height:36px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
-.price{font-weight:800;color:var(--green);font-size:16px}
-.add-btn{border:0;background:var(--green);color:white;width:36px;height:36px;border-radius:50%;transition:.2s}
-.add-btn:hover{background:var(--gold);transform:scale(1.08)}
-.product-social{display:flex;gap:14px;margin-top:13px;font-size:11px;color:var(--muted)}
-.social-action{border:0;background:none;color:inherit}
-.social-action:hover{color:var(--gold)}
-.reviews-section{background:var(--cream)}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.review-card{background:white;padding:27px;border:1px solid var(--line)}
-.stars{color:var(--gold);font-size:12px;letter-spacing:3px}
-.review-card p{font:16px/1.7 'Playfair Display',serif;margin:15px 0}
-.review-card small{color:var(--muted);font-size:11px}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.story-image{height:460px}
-.story-image img{height:100%}
-.story-copy h2{font:42px 'Playfair Display',serif;color:var(--green);margin-bottom:20px}
-.story-copy p{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:18px}
-.newsletter{background:var(--green);padding:65px 7%;text-align:center;color:white}
-.newsletter h2{font:34px 'Playfair Display',serif}
-.newsletter p{font-size:13px;color:#d4dfd6;margin:12px 0 25px}
-.newsletter-form{display:flex;max-width:470px;margin:auto}
-.newsletter-form input{flex:1;min-width:0;padding:15px;border:0;outline:none}
-.newsletter-form button{border:0;padding:0 20px;background:var(--gold);color:white;font-weight:700}
-footer{background:#10291e;color:#fff;padding:55px 7% 25px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:35px}
-footer .logo{color:white;margin-bottom:20px}
-footer p,footer a{font-size:12px;color:#bdc9bf;line-height:2}
-footer h4{font-size:12px;margin-bottom:15px;color:var(--gold);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.product{min-width:0;transition:.25s}
+.product:hover{transform:translateY(-5px)}
+.product-image{height:270px;position:relative;background:var(--cream);overflow:hidden}
+.product-image img{height:100%;transition:.4s}
+.product:hover img{transform:scale(1.05)}
+.product-tag{position:absolute;top:12px;left:12px;background:var(--forest);color:white;font-size:9px;padding:7px 10px;letter-spacing:1px}
+.favourite{position:absolute;right:12px;top:12px;background:white;border:0;border-radius:50%;height:35px;width:35px;color:#777}
+.favourite.liked{color:#c84e4e}
+.product-info{padding:15px 1px}
+.category-label{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.product h3{font:20px var(--serif);margin:7px 0}
+.product-description{font-size:11px;line-height:1.6;color:var(--muted);min-height:37px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.price{font-weight:700;color:var(--forest);font-size:15px}
+.add{height:37px;width:37px;border:0;border-radius:50%;background:var(--forest);color:white}
+.add:hover{background:var(--gold)}
+.product-meta{display:flex;gap:15px;margin-top:13px;font-size:10px;color:var(--muted)}
+.product-meta button{border:0;background:none;color:inherit}
+.editorial{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.editorial img{height:460px}
+.editorial h2{font:42px var(--serif);color:var(--forest);margin-bottom:20px}
+.editorial p{font-size:13px;line-height:2;color:var(--muted);margin-bottom:17px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.promise article{text-align:center;padding:25px}
+.promise i{font-size:25px;color:var(--gold);margin-bottom:17px}
+.promise h3{font:19px var(--serif);color:var(--forest);margin-bottom:10px}
+.promise p{font-size:11px;line-height:1.8;color:var(--muted)}
+.newsletter{background:var(--forest);color:white;padding:65px 7%;text-align:center}
+.newsletter h2{font:34px var(--serif)}
+.newsletter p{font-size:12px;color:#d4dfd6;margin:13px 0 25px}
+.newsletter form{display:flex;max-width:450px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:14px;border:0}
+.newsletter button{background:var(--gold);color:white;border:0;padding:0 20px}
+footer{background:#10291e;color:white;padding:55px 7% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:35px}
+footer h4{font-size:11px;letter-spacing:1px;color:var(--gold);margin-bottom:15px}
+footer p,footer a{font-size:11px;line-height:2;color:#bdc9bf}
 footer a{display:block}
 footer a:hover{color:white}
-.footer-bottom{border-top:1px solid #ffffff20;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;font-size:10px;color:#aab8ad}
-.socials{display:flex;gap:16px;margin-top:17px}
-.socials a{font-size:18px}
-.overlay{position:fixed;inset:0;background:#0007;z-index:90;opacity:0;visibility:hidden;transition:.3s}
-.overlay.open{opacity:1;visibility:visible}
-.drawer{position:fixed;right:-500px;top:0;width:min(440px,100%);height:100%;background:white;z-index:100;padding:25px;transition:.35s;display:flex;flex-direction:column}
-.drawer.open{right:0}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.drawer-head h2{font:25px 'Playfair Display',serif;color:var(--green)}
-.close{border:0;background:none;font-size:24px}
-.cart-items{overflow:auto;flex:1;padding:20px 0}
+footer .brand{color:white;margin-bottom:15px}
+.bottom{border-top:1px solid #ffffff22;padding-top:20px;margin-top:35px;display:flex;justify-content:space-between;color:#bdc9bf;font-size:10px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:80;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;right:-500px;top:0;height:100%;width:min(450px,100%);background:white;z-index:90;padding:25px;display:flex;flex-direction:column;transition:.3s}
+.drawer.show{right:0}
+.drawer-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+.drawer-head h2{font:25px var(--serif);color:var(--forest)}
+.close{background:none;border:0;font-size:25px}
+.cart-items{flex:1;overflow:auto;padding:20px 0}
 .cart-item{display:grid;grid-template-columns:75px 1fr auto;gap:13px;margin-bottom:20px;align-items:center}
 .cart-item img{height:80px}
-.cart-item h4{font:16px 'Playfair Display',serif}
-.cart-item small{color:var(--muted)}
+.cart-item h4{font:16px var(--serif)}
+.cart-item small{font-size:11px;color:var(--muted)}
 .qty{display:flex;align-items:center;gap:12px;margin-top:8px}
-.qty button{width:24px;height:24px;border:1px solid var(--line);background:white}
+.qty button{background:white;border:1px solid var(--line);width:25px;height:25px}
 .remove{border:0;background:none;color:#b45b50}
-.cart-footer{border-top:1px solid var(--line);padding-top:20px}
-.total-row{display:flex;justify-content:space-between;margin-bottom:15px;font-weight:700}
-.cart-footer .btn{width:100%}
-.empty{text-align:center;color:var(--muted);padding:55px 10px}
-.empty i{font-size:40px;color:var(--gold);margin-bottom:15px}
-.modal{position:fixed;inset:0;z-index:110;display:none;place-items:center;padding:20px;background:#0009}
-.modal.open{display:grid}
-.modal-box{background:white;width:min(520px,100%);max-height:90vh;overflow:auto;padding:30px}
-.modal-head{display:flex;justify-content:space-between;margin-bottom:20px}
-.modal-head h2{font:26px 'Playfair Display',serif;color:var(--green)}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}
-.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;border:1px solid var(--line);outline:none;border-radius:3px}
-.form-group textarea{min-height:90px;resize:vertical}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.checkout-summary{background:var(--cream);padding:15px;margin:18px 0;font-size:13px}
-.notice{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:var(--green);color:white;padding:13px 22px;z-index:200;font-size:12px;transition:.3s;box-shadow:var(--shadow)}
+.cart-total{border-top:1px solid var(--line);padding-top:18px}
+.total-row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.cart-total .btn{width:100%}
+.muted{font-size:10px;color:var(--muted);line-height:1.6}
+.empty{text-align:center;padding:55px 15px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:110;background:#0009;display:none;place-items:center;padding:15px}
+.modal.show{display:grid}
+.modal-box{background:white;width:min(560px,100%);max-height:92vh;overflow:auto;padding:28px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.modal-head h2{font:25px var(--serif);color:var(--forest)}
+.field{margin-bottom:13px}
+.field label{font-size:10px;font-weight:700;display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);padding:12px;outline:none;background:white;border-radius:2px}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shipping-box{background:var(--cream);padding:16px;margin:17px 0;font-size:12px;line-height:1.8}
+.shipping-box strong{color:var(--forest)}
+.modal-box .btn{width:100%}
+.review{border-bottom:1px solid var(--line);padding:12px 0;font-size:12px}
+.review p{margin-top:6px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);z-index:200;background:var(--forest);color:white;padding:13px 22px;font-size:12px;transition:.3s;max-width:90%;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-.comment-list{max-height:190px;overflow:auto;margin:15px 0}
-.comment{border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}
-.comment strong{color:var(--green)}
-.comment p{color:var(--muted);margin-top:5px}
-@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,1fr)}nav{gap:15px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
  header{height:70px;padding:0 5%}
- nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:25px;flex-direction:column;box-shadow:var(--shadow)}
- nav.open{display:flex}
- .mobile-menu{display:block}
- .hero{min-height:540px;padding:55px 7%;background-position:60%}
+ nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:25px;flex-direction:column;box-shadow:0 10px 20px #0001}
+ nav.show{display:flex}
+ .hero{min-height:530px;padding:50px 7%}
  .hero h1{font-size:47px}
- .features{grid-template-columns:1fr;padding:25px 8%;gap:22px}
- .feature{justify-content:flex-start}
+ .intro-strip{grid-template-columns:1fr;padding:25px 8%}
+ .strip-item{justify-content:flex-start}
  .section{padding:65px 5%}
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
  .product-image{height:190px}
- .product-info h3{font-size:16px}
- .review-grid{grid-template-columns:1fr}
- .story{grid-template-columns:1fr;gap:25px}
- .story-image{height:300px}
- .story-copy h2{font-size:34px}
- .footer-grid{grid-template-columns:1fr 1fr}
- .footer-bottom{flex-direction:column;gap:10px}
+ .product h3{font-size:16px}
+ .editorial{grid-template-columns:1fr;gap:25px}
+ .editorial img{height:300px}
+ .editorial h2{font-size:34px}
+ .promise{grid-template-columns:1fr}
+ .toolbar{flex-direction:column;align-items:stretch}
  .search{width:100%}
- .shop-toolbar{align-items:stretch}
- .form-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .bottom{flex-direction:column;gap:10px}
 }
-@media(max-width:380px){.product-grid{grid-template-columns:1fr}.product-image{height:260px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.product-image{height:260px}}
 </style>
 </head>
-
 <body>
-<div class="topbar" data-i18n="topbar">✦ ENTREGA LOCAL NA REGIÃO · ENVIO PARA PORTUGAL ✦</div>
+
+<div class="announcement" data-t="announcement">WORLDWIDE SHIPPING · AUTHENTIC PORTUGUESE CRAFT</div>
 
 <header>
- <a href="#" class="logo">Serra<span>&</span>Raiz<small>LOCAL GOODS · MOUNTAIN SOUL</small></a>
- <nav id="navigation">
-  <a href="#home" data-i18n="navHome">Início</a>
-  <a href="#shop" data-i18n="navShop">Loja</a>
-  <a href="#story" data-i18n="navStory">A nossa história</a>
-  <a href="#reviews" data-i18n="navReviews">Comunidade</a>
-  <a href="#contact" data-i18n="navContact">Contacto</a>
- </nav>
- <div class="header-actions">
-  <button class="lang" id="langBtn" onclick="toggleLanguage()">EN</button>
-  <button class="icon-btn" onclick="openCart()" aria-label="Basket"><i class="fa-solid fa-bag-shopping"></i><span class="count" id="cartCount">0</span></button>
-  <button class="icon-btn mobile-menu" onclick="document.getElementById('navigation').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
- </div>
+<a href="#" class="brand">Serra<span>&</span>Raiz<small>PORTUGUESE CRAFT BOUTIQUE</small></a>
+<nav id="nav">
+<a href="#home" data-t="home">Início</a>
+<a href="#shop" data-t="shop">Coleção</a>
+<a href="#story" data-t="story">A nossa história</a>
+<a href="#contact" data-t="contact">Contacto</a>
+</nav>
+<div class="actions">
+<button class="currency" onclick="cycleCurrency()" id="currencyBtn">EUR €</button>
+<button onclick="toggleLanguage()" id="languageBtn" style="font-size:11px;font-weight:bold">EN</button>
+<button onclick="openCart()" aria-label="Basket"><i class="fa-solid fa-bag-shopping"></i> <span class="count" id="cartCount">0</span></button>
+<button onclick="document.getElementById('nav').classList.toggle('show')" aria-label="Menu" class="mobile"><i class="fa-solid fa-bars"></i></button>
+</div>
 </header>
 
 <main>
 <section class="hero" id="home">
- <div class="hero-content">
-  <div class="eyebrow" data-i18n="heroEyebrow">FEITO COM ALMA · INSPIRADO PELA SERRA</div>
-  <h1 data-i18n="heroTitle">O melhor da nossa terra, à tua porta.</h1>
-  <p data-i18n="heroText">Descobre sabores autênticos, produtos locais e pequenos tesouros da região de Oliveira do Hospital e da Serra da Estrela.</p>
-  <a href="#shop" class="btn" data-i18n="heroButton">Explorar a loja <i class="fa-solid fa-arrow-right"></i></a>
- </div>
+<div class="hero-content">
+<div class="eyebrow" data-t="eyebrow">ROOTED IN PORTUGAL · SHARED WITH THE WORLD</div>
+<h1 data-t="heroTitle">A piece of Portugal, wherever you are.</h1>
+<p data-t="heroText">Discover Portuguese craftsmanship, timeless objects and beautiful creations inspired by our land.</p>
+<a href="#shop" class="btn" data-t="explore">DISCOVER THE COLLECTION <i class="fa-solid fa-arrow-right"></i></a>
+</div>
 </section>
 
-<section class="features">
- <div class="feature"><i class="fa-solid fa-mountain-sun"></i><div><strong data-i18n="feature1">Raízes locais</strong><span data-i18n="feature1s">Produtos da nossa região</span></div></div>
- <div class="feature"><i class="fa-solid fa-truck-fast"></i><div><strong data-i18n="feature2">Entrega conveniente</strong><span data-i18n="feature2s">Na região e além</span></div></div>
- <div class="feature"><i class="fa-solid fa-heart"></i><div><strong data-i18n="feature3">Escolhas com alma</strong><span data-i18n="feature3s">Qualidade e autenticidade</span></div></div>
-</section>
+<div class="intro-strip">
+<div class="strip-item"><i class="fa-solid fa-hands"></i><div><strong data-t="feature1">Made with care</strong><span data-t="feature1s">Authentic craftsmanship</span></div></div>
+<div class="strip-item"><i class="fa-solid fa-earth-europe"></i><div><strong data-t="feature2">Worldwide delivery</strong><span data-t="feature2s">From Portugal to your home</span></div></div>
+<div class="strip-item"><i class="fa-solid fa-gift"></i><div><strong data-t="feature3">Meaningful gifts</strong><span data-t="feature3s">Objects with a story</span></div></div>
+</div>
 
 <section class="section" id="shop">
- <div class="section-heading">
-  <div class="eyebrow" data-i18n="shopEyebrow">A NOSSA SELEÇÃO</div>
-  <h2 data-i18n="shopTitle">Descobre a loja</h2>
-  <p data-i18n="shopSubtitle">Produtos especiais, escolhidos com carinho na nossa região.</p>
- </div>
- <div class="shop-toolbar">
-  <div class="filters" id="filters"></div>
-  <input class="search" id="searchInput" type="search" placeholder="Pesquisar produtos..." data-i18n-placeholder="search">
- </div>
- <div class="product-grid" id="productGrid"></div>
+<div class="heading"><div class="eyebrow" data-t="collection">THE COLLECTION</div><h2 data-t="shopTitle">Crafted in Portugal</h2><p data-t="shopText">Discover pieces inspired by tradition, nature and the art of making.</p></div>
+<div class="filters" id="filters"></div>
+<div class="toolbar"><span id="productCount" class="muted"></span><input id="search" class="search" type="search" placeholder="Search the collection..." data-t-placeholder="search"></div>
+<div class="grid" id="products"></div>
 </section>
 
-<section class="section reviews-section" id="reviews">
- <div class="section-heading">
-  <div class="eyebrow" data-i18n="communityEyebrow">QUEM COMPRA, PARTILHA</div>
-  <h2 data-i18n="communityTitle">A nossa comunidade</h2>
-  <p data-i18n="communitySubtitle">As histórias e opiniões de quem escolhe a Serra & Raiz.</p>
- </div>
- <div class="review-grid">
-  <article class="review-card"><div class="stars">★★★★★</div><p data-i18n="review1">“Uma forma fantástica de descobrir produtos da nossa região. Adoro apoiar o comércio local!”</p><small>— Cliente da região</small></article>
-  <article class="review-card"><div class="stars">★★★★★</div><p data-i18n="review2">“Produtos especiais e uma experiência de compra simples e agradável.”</p><small>— Cliente satisfeito</small></article>
-  <article class="review-card"><div class="stars">★★★★★</div><p data-i18n="review3">“O verdadeiro sabor da nossa terra, entregue com carinho.”</p><small>— Amante de produtos locais</small></article>
- </div>
+<section class="section editorial" id="story">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Portuguese craftsmanship">
+<div>
+<div class="eyebrow" data-t="ourStory">OUR STORY</div>
+<h2 data-t="storyTitle">Made in Portugal. Made to be treasured.</h2>
+<p data-t="storyText">From the heart of Portugal, Serra & Raiz celebrates the beauty of local craftsmanship. We bring together distinctive objects, traditional materials and contemporary design.</p>
+<p data-t="storyText2">Inspired by Oliveira do Hospital and the Serra da Estrela, we connect Portuguese makers with people around the world who value authenticity.</p>
+<a href="#contact" class="btn" data-t="contactUs">GET IN TOUCH</a>
+</div>
 </section>
 
-<section class="section" id="story">
- <div class="story">
-  <div class="story-image"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85" alt="Natureza da Serra"></div>
-  <div class="story-copy">
-   <div class="eyebrow" data-i18n="storyEyebrow">A NOSSA ESSÊNCIA</div>
-   <h2 data-i18n="storyTitle">Da nossa terra para a tua casa.</h2>
-   <p data-i18n="storyText">A Serra & Raiz nasceu da vontade de aproximar pessoas e produtos. Inspirados por Oliveira do Hospital, pela Serra da Estrela e pelas tradições da nossa região, queremos tornar mais fácil descobrir e comprar o que de melhor aqui se faz.</p>
-   <p data-i18n="storyText2">Mais do que uma loja, queremos ser uma ponte entre produtores, pequenos negócios e pessoas que valorizam a autenticidade.</p>
-   <a href="#contact" class="btn" data-i18n="storyButton">Fala connosco</a>
-  </div>
- </div>
+<section class="section">
+<div class="heading"><div class="eyebrow" data-t="promise">THE SERRA & RAIZ PROMISE</div><h2 data-t="why">A little more meaning in every purchase.</h2></div>
+<div class="promise">
+<article><i class="fa-solid fa-leaf"></i><h3 data-t="p1">Thoughtfully selected</h3><p data-t="p1s">Distinctive products inspired by Portuguese heritage.</p></article>
+<article><i class="fa-solid fa-box-open"></i><h3 data-t="p2">Carefully packed</h3><p data-t="p2s">Packaging designed to protect your purchase on its journey.</p></article>
+<article><i class="fa-solid fa-earth-americas"></i><h3 data-t="p3">Made to travel</h3><p data-t="p3s">International delivery options for destinations around the world.</p></article>
+</div>
 </section>
 
 <section class="newsletter">
- <h2 data-i18n="newsTitle">Fica mais perto da nossa terra.</h2>
- <p data-i18n="newsText">Novidades, produtos especiais e histórias da região diretamente no teu email.</p>
- <form class="newsletter-form" onsubmit="subscribe(event)">
-  <input type="email" required placeholder="O teu email" data-i18n-placeholder="emailPlaceholder">
-  <button type="submit" data-i18n="subscribe">SUBSCREVER</button>
- </form>
+<h2 data-t="newsletterTitle">Stories and treasures from Portugal.</h2>
+<p data-t="newsletterText">Join our community and discover new collections.</p>
+<form onsubmit="newsletter(event)"><input type="email" required placeholder="Your email address"><button data-t="subscribe">SUBSCRIBE</button></form>
 </section>
 </main>
 
 <footer id="contact">
- <div class="footer-grid">
-  <div><div class="logo">Serra<span>&</span>Raiz</div><p data-i18n="footerText">A nossa região, os nossos produtos, entregues com carinho. Descobre o melhor de Oliveira do Hospital e da Serra da Estrela.</p><div class="socials"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="mailto:ola@serraeraiz.pt"><i class="fa-solid fa-envelope"></i></a></div></div>
-  <div><h4 data-i18n="footerExplore">EXPLORAR</h4><a href="#shop" data-i18n="navShop">Loja</a><a href="#story" data-i18n="navStory">A nossa história</a><a href="#reviews" data-i18n="navReviews">Comunidade</a></div>
-  <div><h4 data-i18n="footerHelp">AJUDA</h4><a href="mailto:ola@serraeraiz.pt" data-i18n="footerContact">Contactos</a><a href="#" onclick="showPolicy('delivery');return false" data-i18n="delivery">Entregas</a><a href="#" onclick="showPolicy('returns');return false" data-i18n="returns">Devoluções</a></div>
-  <div><h4 data-i18n="footerContactTitle">CONTACTO</h4><p>Oliveira do Hospital<br>Portugal · Serra da Estrela</p><a href="mailto:ola@serraeraiz.pt">ola@serraeraiz.pt</a><p data-i18n="footerHours">Atendimento por email</p></div>
- </div>
- <div class="footer-bottom"><span>© 2026 Serra & Raiz. <span data-i18n="rights">Todos os direitos reservados.</span></span><span>Made with <i class="fa-solid fa-heart" style="color:#c49b58"></i> in Portugal</span></div>
+<div class="footer-grid">
+<div><div class="brand">Serra<span>&</span>Raiz</div><p data-t="footerText">A Portuguese craft boutique inspired by our land and its makers.</p></div>
+<div><h4 data-t="exploreFooter">EXPLORE</h4><a href="#shop" data-t="shop">Collection</a><a href="#story" data-t="story">Our story</a></div>
+<div><h4 data-t="help">CUSTOMER CARE</h4><a href="mailto:hello@serraeraiz.com">Contact</a><a href="#shipping" onclick="policy('shipping')">Shipping</a><a href="#returns" onclick="policy('returns')">Returns</a></div>
+<div><h4>CONTACT</h4><p>Oliveira do Hospital<br>Portugal</p><a href="mailto:hello@serraeraiz.com">hello@serraeraiz.com</a></div>
+</div>
+<div class="bottom"><span>© 2026 Serra & Raiz. All rights reserved.</span><span>ROOTED IN PORTUGAL · SHARED WITH THE WORLD</span></div>
 </footer>
 
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
-<aside class="drawer" id="cartDrawer">
- <div class="drawer-head"><h2 data-i18n="basketTitle">O teu cesto</h2><button class="close" onclick="closeCart()">×</button></div>
- <div class="cart-items" id="cartItems"></div>
- <div class="cart-footer">
-  <div class="total-row"><span data-i18n="subtotal">Subtotal</span><span id="cartTotal">€0.00</span></div>
-  <p class="notice" data-i18n="shippingNotice">Os custos de entrega serão confirmados antes do pagamento.</p>
-  <button class="btn" onclick="openCheckout()" data-i18n="checkoutButton">Finalizar encomenda →</button>
- </div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head"><h2 data-t="basket">Your basket</h2><button class="close" onclick="closeCart()">×</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total">
+<div class="total-row"><span data-t="subtotal">Subtotal</span><span id="subtotal"></span></div>
+<p class="muted" data-t="shippingCalculated">Shipping is calculated according to your destination.</p><br>
+<button class="btn" onclick="openCheckout()" data-t="checkout">PROCEED TO CHECKOUT →</button>
+</div>
 </aside>
 
 <div class="modal" id="checkoutModal">
- <div class="modal-box">
-  <div class="modal-head"><h2 data-i18n="checkoutTitle">Finalizar encomenda</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div>
-  <form id="checkoutForm" onsubmit="submitCheckout(event)">
-   <div class="form-grid">
-    <div class="form-group"><label data-i18n="firstName">Nome</label><input name="name" required autocomplete="given-name"></div>
-    <div class="form-group"><label data-i18n="lastName">Apelido</label><input name="surname" required autocomplete="family-name"></div>
-   </div>
-   <div class="form-group"><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
-   <div class="form-group"><label data-i18n="phone">Telefone</label><input name="phone" type="tel" required autocomplete="tel"></div>
-   <div class="form-group"><label data-i18n="address">Morada de entrega</label><input name="address" required autocomplete="street-address"></div>
-   <div class="form-grid">
-    <div class="form-group"><label data-i18n="postal">Código postal</label><input name="postal" required autocomplete="postal-code"></div>
-    <div class="form-group"><label data-i18n="city">Localidade</label><input name="city" required autocomplete="address-level2"></div>
-   </div>
-   <div class="form-group"><label data-i18n="deliveryMethod">Método de entrega</label>
-    <select name="delivery" required><option value="local" data-i18n="localDelivery">Entrega local (a confirmar)</option><option value="shipping" data-i18n="nationalDelivery">Envio nacional (a confirmar)</option><option value="pickup" data-i18n="pickup">Levantamento combinado</option></select>
-   </div>
-   <div class="form-group"><label data-i18n="notes">Notas da encomenda (opcional)</label><textarea name="notes"></textarea></div>
-   <div class="checkout-summary"><div class="total-row"><span data-i18n="orderTotal">Total dos produtos</span><strong id="checkoutTotal">€0.00</strong></div><small data-i18n="shippingNotice">Os custos de entrega serão confirmados antes do pagamento.</small></div>
-   <p class="notice" data-i18n="stripeNotice">O pagamento seguro será processado através do Stripe. Os dados do cartão não são guardados nesta loja.</p>
-   <button class="btn" type="submit" style="width:100%" data-i18n="payButton">Continuar para pagamento seguro →</button>
-  </form>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2 data-t="checkoutTitle">International checkout</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div>
+<form id="checkoutForm" onsubmit="checkout(event)">
+<div class="two">
+<div class="field"><label data-t="firstName">First name</label><input name="name" required maxlength="70"></div>
+<div class="field"><label data-t="lastName">Last name</label><input name="surname" required maxlength="70"></div>
+</div>
+<div class="field"><label>Email</label><input type="email" name="email" required></div>
+<div class="field"><label data-t="phone">Phone</label><input type="tel" name="phone" required></div>
+<div class="field"><label data-t="country">Destination country</label><select name="country" id="country" required onchange="getShippingQuote()"></select></div>
+<div class="field"><label data-t="address">Street address</label><input name="address" required maxlength="150"></div>
+<div class="two">
+<div class="field"><label data-t="postal">Postal code</label><input name="postal" required maxlength="25"></div>
+<div class="field"><label data-t="city">City</label><input name="city" required maxlength="70"></div>
+</div>
+<div class="field"><label data-t="region">State / Region (optional)</label><input name="region" maxlength="70"></div>
+<div class="field"><label data-t="currency">Payment currency</label><select name="currency" id="checkoutCurrency" onchange="setCurrency(this.value);getShippingQuote()"><option value="eur">EUR €</option><option value="gbp">GBP £</option><option value="brl">BRL R$</option></select></div>
+<div class="shipping-box" id="shippingQuote"><span data-t="chooseCountry">Choose a destination to calculate shipping.</span></div>
+<div class="field"><label data-t="notes">Order notes (optional)</label><textarea name="notes" rows="2" maxlength="500"></textarea></div>
+<label style="display:flex;gap:9px;font-size:11px;line-height:1.6;margin:15px 0"><input type="checkbox" required style="width:auto"> <span data-t="terms">I agree to the store's terms and privacy policy.</span></label>
+<p class="muted" data-t="customs">International orders may be subject to customs duties, taxes and import restrictions charged by the destination country.</p>
+<br>
+<button class="btn" id="payButton" type="submit" data-t="pay">CONTINUE TO SECURE PAYMENT →</button>
+</form>
+</div>
 </div>
 
 <div class="modal" id="commentsModal">
- <div class="modal-box">
-  <div class="modal-head"><h2 id="commentsTitle">Comentários</h2><button class="close" onclick="closeModal('commentsModal')">×</button></div>
-  <div class="comment-list" id="commentList"></div>
-  <form onsubmit="addComment(event)">
-   <div class="form-group"><label data-i18n="yourName">O teu nome</label><input id="commentName" required maxlength="50"></div>
-   <div class="form-group"><label data-i18n="yourComment">O teu comentário</label><textarea id="commentText" required maxlength="500"></textarea></div>
-   <button class="btn" type="submit" data-i18n="sendComment">Publicar comentário</button>
-  </form>
-  <p class="notice" data-i18n="commentNotice">Os comentários ficam guardados neste navegador. Para uma loja real, liga-os a uma base de dados e moderação.</p>
- </div>
+<div class="modal-box">
+<div class="modal-head"><h2 id="commentTitle">Customer reviews</h2><button class="close" onclick="closeModal('commentsModal')">×</button></div>
+<div id="reviewList"></div>
+<form onsubmit="addReview(event)">
+<div class="field"><label data-t="yourName">Your name</label><input id="reviewName" required maxlength="60"></div>
+<div class="field"><label data-t="yourReview">Your review</label><textarea id="reviewText" required maxlength="500"></textarea></div>
+<button class="btn" data-t="sendReview">SUBMIT REVIEW</button>
+</form>
+<p class="muted" style="margin-top:12px" data-t="reviewNotice">Demo reviews are stored in this browser. Live customer reviews require a database and moderation.</p>
+</div>
 </div>
 
-<div class="modal" id="policyModal">
- <div class="modal-box"><div class="modal-head"><h2 id="policyTitle">Informação</h2><button class="close" onclick="closeModal('policyModal')">×</button></div><p id="policyText" style="line-height:1.8;color:#777;font-size:14px"></p></div>
-</div>
+<div class="modal" id="policyModal"><div class="modal-box"><div class="modal-head"><h2 id="policyHeading"></h2><button class="close" onclick="closeModal('policyModal')">×</button></div><p id="policyBody" style="font-size:13px;line-height:1.9;color:#777"></p></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const products=[
- {id:1,name:'Mel da Serra',en:'Mountain Honey',category:'food',price:8.50,description:'Mel natural de origem regional, cheio de sabor.',descEn:'Natural regional honey, full of flavour.',image:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=85',tag:'Local'},
- {id:2,name:'Queijo Artesanal',en:'Artisan Cheese',category:'food',price:12.90,description:'Um sabor tradicional inspirado na Serra.',descEn:'Traditional cheese inspired by the mountains.',image:'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=85',tag:'Popular'},
- {id:3,name:'Azeite da Região',en:'Regional Olive Oil',category:'food',price:11.50,description:'Azeite selecionado, com personalidade e aroma.',descEn:'Selected olive oil with character and aroma.',image:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=85',tag:'Local'},
- {id:4,name:'Cesto da Serra',en:'Mountain Gift Box',category:'gifts',price:29.90,description:'Uma seleção especial para oferecer ou partilhar.',descEn:'A special selection to gift or share.',image:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85',tag:'Gift'},
- {id:5,name:'Sabonete Natural',en:'Natural Soap',category:'wellness',price:6.90,description:'Cuidado artesanal com inspiração na natureza.',descEn:'Handcrafted care inspired by nature.',image:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=700&q=85',tag:'Natural'},
- {id:6,name:'Chá de Montanha',en:'Mountain Herbal Tea',category:'food',price:7.20,description:'Uma pausa tranquila com aromas naturais.',descEn:'A peaceful break with natural aromas.',image:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=85',tag:'Local'},
- {id:7,name:'Vela Aromática',en:'Scented Candle',category:'wellness',price:14.00,description:'Aconchego e inspiração para a tua casa.',descEn:'Warmth and inspiration for your home.',image:'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=85',tag:'Handmade'},
- {id:8,name:'Cabaz Regional',en:'Regional Hamper',category:'gifts',price:39.90,description:'O melhor da região reunido num só cabaz.',descEn:'The best of the region in one hamper.',image:'https://images.unsplash.com/photo-1604917877934-07d8d248d396?auto=format&fit=crop&w=700&q=85',tag:'Special'}
+const API='';
+const catalog=[
+{id:1,name:'Cork Everyday Bag',pt:'Mala de Cortiça',cat:'cork',price:38,weight:0.65,image:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=85',desc:'A lightweight accessory inspired by Portuguese cork.',ptdesc:'Um acessório leve inspirado na cortiça portuguesa.'},
+{id:2,name:'Handmade Ceramic Vase',pt:'Jarra de Cerâmica',cat:'ceramics',price:32,weight:1.1,image:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=85',desc:'A timeless decorative piece, handmade with character.',ptdesc:'Uma peça decorativa intemporal, feita à mão.'},
+{id:3,name:'Serra Wool Throw',pt:'Manta de Lã da Serra',cat:'textiles',price:75,weight:1.8,image:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85',desc:'A cosy textile inspired by mountain traditions.',ptdesc:'Um têxtil acolhedor inspirado nas tradições da serra.'},
+{id:4,name:'Portuguese Cork Wallet',pt:'Carteira de Cortiça',cat:'cork',price:24,weight:0.2,image:'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=85',desc:'A practical everyday accessory made from cork.',ptdesc:'Um acessório prático feito em cortiça.'},
+{id:5,name:'Artisan Ceramic Bowl',pt:'Taça Artesanal',cat:'ceramics',price:26,weight:0.8,image:'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=85',desc:'A beautiful handcrafted piece for your home.',ptdesc:'Uma peça artesanal para a tua casa.'},
+{id:6,name:'Portuguese Linen Cushion',pt:'Almofada de Linho',cat:'textiles',price:34,weight:0.55,image:'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=85',desc:'Natural textures and understated elegance.',ptdesc:'Texturas naturais e elegância discreta.'},
+{id:7,name:'Cork Gift Set',pt:'Conjunto de Cortiça',cat:'gifts',price:45,weight:0.75,image:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85',desc:'A thoughtful gift celebrating Portuguese design.',ptdesc:'Um presente especial que celebra o design português.'},
+{id:8,name:'Handcrafted Home Decor',pt:'Decoração Artesanal',cat:'gifts',price:42,weight:1.2,image:'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=800&q=85',desc:'Distinctive objects with a story to tell.',ptdesc:'Objetos especiais com uma história para contar.'}
 ];
 
-const translations={
- pt:{
- topbar:'✦ ENTREGA LOCAL NA REGIÃO · ENVIO PARA PORTUGAL ✦',navHome:'Início',navShop:'Loja',navStory:'A nossa história',navReviews:'Comunidade',navContact:'Contacto',
- heroEyebrow:'FEITO COM ALMA · INSPIRADO PELA SERRA',heroTitle:'O melhor da nossa terra, à tua porta.',heroText:'Descobre sabores autênticos, produtos locais e pequenos tesouros da região de Oliveira do Hospital e da Serra da Estrela.',heroButton:'Explorar a loja',
- feature1:'Raízes locais',feature1s:'Produtos da nossa região',feature2:'Entrega conveniente',feature2s:'Na região e além',feature3:'Escolhas com alma',feature3s:'Qualidade e autenticidade',
- shopEyebrow:'A NOSSA SELEÇÃO',shopTitle:'Descobre a loja',shopSubtitle:'Produtos especiais, escolhidos com carinho na nossa região.',search:'Pesquisar produtos...',
- communityEyebrow:'QUEM COMPRA, PARTILHA',communityTitle:'A nossa comunidade',communitySubtitle:'As histórias e opiniões de quem escolhe a Serra & Raiz.',
- review1:'“Uma forma fantástica de descobrir produtos da nossa região. Adoro apoiar o comércio local!”',review2:'“Produtos especiais e uma experiência de compra simples e agradável.”',review3:'“O verdadeiro sabor da nossa terra, entregue com carinho.”',
- storyEyebrow:'A NOSSA ESSÊNCIA',storyTitle:'Da nossa terra para a tua casa.',storyText:'A Serra & Raiz nasceu da vontade de aproximar pessoas e produtos. Inspirados por Oliveira do Hospital, pela Serra da Estrela e pelas tradições da nossa região, queremos tornar mais fácil descobrir e comprar o que de melhor aqui se faz.',storyText2:'Mais do que uma loja, queremos ser uma ponte entre produtores, pequenos negócios e pessoas que valorizam a autenticidade.',storyButton:'Fala connosco',
- newsTitle:'Fica mais perto da nossa terra.',newsText:'Novidades, produtos especiais e histórias da região diretamente no teu email.',emailPlaceholder:'O teu email',subscribe:'SUBSCREVER',
- footerText:'A nossa região, os nossos produtos, entregues com carinho. Descobre o melhor de Oliveira do Hospital e da Serra da Estrela.',footerExplore:'EXPLORAR',footerHelp:'AJUDA',footerContactTitle:'CONTACTO',footerContact:'Contactos',footerHours:'Atendimento por email',rights:'Todos os direitos reservados.',
- basketTitle:'O teu cesto',subtotal:'Subtotal',shippingNotice:'Os custos de entrega serão confirmados antes do pagamento.',checkoutButton:'Finalizar encomenda →',checkoutTitle:'Finalizar encomenda',firstName:'Nome',lastName:'Apelido',phone:'Telefone',address:'Morada de entrega',postal:'Código postal',city:'Localidade',deliveryMethod:'Método de entrega',localDelivery:'Entrega local (a confirmar)',nationalDelivery:'Envio nacional (a confirmar)',pickup:'Levantamento combinado',notes:'Notas da encomenda (opcional)',orderTotal:'Total dos produtos',stripeNotice:'O pagamento seguro será processado através do Stripe. Os dados do cartão não são guardados nesta loja.',payButton:'Continuar para pagamento seguro →',
- yourName:'O teu nome',yourComment:'O teu comentário',sendComment:'Publicar comentário',commentNotice:'Os comentários ficam guardados neste navegador. Para uma loja real, liga-os a uma base de dados e moderação.',delivery:'Entregas',returns:'Devoluções',
- added:'Produto adicionado ao cesto!',empty:'O teu cesto está vazio.',emptyShop:'Não foram encontrados produtos.',liked:'Adicionado aos favoritos',unliked:'Removido dos favoritos',commentEmpty:'Ainda não existem comentários. Sê o primeiro!',commentTitle:'Comentários',subscribeSuccess:'Obrigado! Funcionalidade de newsletter a ligar a um serviço de email.',checkoutEmpty:'O teu cesto está vazio.',checkoutError:'Não foi possível iniciar o pagamento. Tenta novamente.',policyDelivery:'As entregas locais e os envios nacionais são combinados de acordo com a morada, peso e disponibilidade. O valor final de entrega deve ser confirmado antes do pagamento.',policyReturns:'Define e publica uma política de devoluções e trocas adequada aos produtos vendidos, em conformidade com a legislação portuguesa e europeia. Contacta-nos para iniciar um pedido.'
- },
- en:{
- topbar:'✦ LOCAL DELIVERY IN OUR REGION · SHIPPING ACROSS PORTUGAL ✦',navHome:'Home',navShop:'Shop',navStory:'Our story',navReviews:'Community',navContact:'Contact',
- heroEyebrow:'MADE WITH SOUL · INSPIRED BY THE MOUNTAINS',heroTitle:'The best of our land, delivered to your door.',heroText:'Discover authentic flavours, local products and little treasures from Oliveira do Hospital and the Serra da Estrela region.',heroButton:'Explore the shop',
- feature1:'Local roots',feature1s:'Products from our region',feature2:'Convenient delivery',feature2s:'Locally and beyond',feature3:'Made with heart',feature3s:'Quality and authenticity',
- shopEyebrow:'OUR SELECTION',shopTitle:'Explore the shop',shopSubtitle:'Special products, carefully selected from our region.',search:'Search products...',
- communityEyebrow:'CUSTOMERS SHARE',communityTitle:'Our community',communitySubtitle:'Stories and opinions from people who choose Serra & Raiz.',
- review1:'“A wonderful way to discover products from our region. I love supporting local businesses!”',review2:'“Special products and a simple, enjoyable shopping experience.”',review3:'“The true taste of our land, delivered with care.”',
- storyEyebrow:'OUR ESSENCE',storyTitle:'From our land to your home.',storyText:'Serra & Raiz was born from a desire to bring people and products closer together. Inspired by Oliveira do Hospital, Serra da Estrela and our regional traditions, we want to make it easier to discover and buy the best our region has to offer.',storyText2:'More than a shop, we want to be a bridge between producers, small businesses and people who value authenticity.',storyButton:'Get in touch',
- newsTitle:'Stay close to our land.',newsText:'News, special products and stories from our region, straight to your inbox.',emailPlaceholder:'Your email',subscribe:'SUBSCRIBE',
- footerText:'Our region, our products, delivered with care. Discover the best of Oliveira do Hospital and Serra da Estrela.',footerExplore:'EXPLORE',footerHelp:'HELP',footerContactTitle:'CONTACT',footerContact:'Contact us',footerHours:'Email support',rights:'All rights reserved.',
- basketTitle:'Your basket',subtotal:'Subtotal',shippingNotice:'Delivery costs will be confirmed before payment.',checkoutButton:'Proceed to checkout →',checkoutTitle:'Checkout',firstName:'First name',lastName:'Last name',phone:'Phone',address:'Delivery address',postal:'Postal code',city:'Town / City',deliveryMethod:'Delivery method',localDelivery:'Local delivery (to be confirmed)',nationalDelivery:'National shipping (to be confirmed)',pickup:'Agreed collection',notes:'Order notes (optional)',orderTotal:'Product total',stripeNotice:'Secure payment is processed through Stripe. Card details are never stored by this shop.',payButton:'Continue to secure payment →',
- yourName:'Your name',yourComment:'Your comment',sendComment:'Post comment',commentNotice:'Comments are saved in this browser. For a live store, connect a database and moderation.',delivery:'Delivery',returns:'Returns',
- added:'Product added to basket!',empty:'Your basket is empty.',emptyShop:'No products found.',liked:'Added to favourites',unliked:'Removed from favourites',commentEmpty:'No comments yet. Be the first!',commentTitle:'Comments',subscribeSuccess:'Thank you! Connect this feature to an email service.',checkoutEmpty:'Your basket is empty.',checkoutError:'Could not start payment. Please try again.',policyDelivery:'Local deliveries and national shipping are arranged according to address, weight and availability. The final delivery cost must be confirmed before payment.',policyReturns:'Publish a returns and exchanges policy suitable for the products sold and compliant with Portuguese and EU law. Contact us to start a request.'
- }
+const words={
+pt:{
+announcement:'ENVIO INTERNACIONAL · ARTESANATO AUTÊNTICO PORTUGUÊS',home:'Início',shop:'Coleção',story:'A nossa história',contact:'Contacto',eyebrow:'RAÍZES EM PORTUGAL · LIGAÇÃO AO MUNDO',
+heroTitle:'Um pedaço de Portugal, onde quer que estejas.',heroText:'Descobre o artesanato português, objetos intemporais e criações inspiradas pela nossa terra.',explore:'DESCOBRIR A COLEÇÃO',
+feature1:'Feito com cuidado',feature1s:'Artesanato autêntico',feature2:'Entrega internacional',feature2s:'De Portugal até tua casa',feature3:'Presentes com significado',feature3s:'Objetos com história',
+collection:'A COLEÇÃO',shopTitle:'Criado em Portugal',shopText:'Peças inspiradas pela tradição, natureza e arte de criar.',search:'Pesquisar coleção...',ourStory:'A NOSSA HISTÓRIA',storyTitle:'Feito em Portugal. Feito para durar.',storyText:'No coração de Portugal, a Serra & Raiz celebra a beleza do artesanato local. Reunimos objetos distintos, materiais tradicionais e design contemporâneo.',storyText2:'Inspirados por Oliveira do Hospital e pela Serra da Estrela, aproximamos criadores portugueses de pessoas em todo o mundo que valorizam a autenticidade.',contactUs:'ENTRA EM CONTACTO',
+promise:'A PROMESSA SERRA & RAIZ',why:'Um pouco mais de significado em cada compra.',p1:'Escolhas cuidadas',p1s:'Produtos distintos inspirados na herança portuguesa.',p2:'Embalagem cuidada',p2s:'Preparada para proteger a tua compra durante a viagem.',p3:'Prontos para viajar',p3s:'Opções de envio internacional para destinos em todo o mundo.',
+newsletterTitle:'Histórias e tesouros de Portugal.',newsletterText:'Junta-te à nossa comunidade e descobre novas coleções.',subscribe:'SUBSCREVER',footerText:'Uma boutique de artesanato português inspirada pela nossa terra e pelos seus criadores.',exploreFooter:'EXPLORAR',help:'APOIO AO CLIENTE',
+basket:'O teu cesto',subtotal:'Subtotal',shippingCalculated:'Os portes são calculados de acordo com o destino.',checkout:'FINALIZAR ENCOMENDA →',checkoutTitle:'Checkout internacional',firstName:'Nome',lastName:'Apelido',phone:'Telefone',country:'País de destino',address:'Morada',postal:'Código postal',city:'Cidade',region:'Distrito / Região',currency:'Moeda de pagamento',chooseCountry:'Escolhe o destino para calcular os portes.',notes:'Notas da encomenda (opcional)',terms:'Aceito os termos da loja e a política de privacidade.',customs:'As encomendas internacionais podem estar sujeitas a taxas alfandegárias, impostos e restrições de importação do país de destino.',pay:'CONTINUAR PARA PAGAMENTO SEGURO →',yourName:'O teu nome',yourReview:'A tua avaliação',sendReview:'ENVIAR AVALIAÇÃO',reviewNotice:'As avaliações de demonstração ficam guardadas neste navegador. As avaliações reais precisam de base de dados e moderação.',
+empty:'O teu cesto está vazio.',added:'Produto adicionado!',emptyProducts:'Não existem produtos nesta categoria.',reviewEmpty:'Ainda não existem avaliações.',shipping:'Envios',returns:'Devoluções',shippingPolicy:'Os prazos e preços de envio dependem do país, peso e transportadora. Os custos são apresentados antes do pagamento.',returnsPolicy:'As devoluções devem seguir a legislação aplicável ao país de venda, incluindo os direitos de consumidores da União Europeia quando aplicáveis. Consulte a nossa política completa antes de comprar.',newsletterDone:'Obrigado pelo interesse!',currencyChanged:'Moeda atualizada.',shippingError:'Não foi possível calcular os portes. Contacta-nos.',checkoutError:'Não foi possível iniciar o pagamento.',loading:'A calcular portes...'
+},
+en:{
+announcement:'WORLDWIDE SHIPPING · AUTHENTIC PORTUGUESE CRAFT',home:'Home',shop:'Collection',story:'Our story',contact:'Contact',eyebrow:'ROOTED IN PORTUGAL · SHARED WITH THE WORLD',
+heroTitle:'A piece of Portugal, wherever you are.',heroText:'Discover Portuguese craftsmanship, timeless objects and beautiful creations inspired by our land.',explore:'DISCOVER THE COLLECTION',
+feature1:'Made with care',feature1s:'Authentic craftsmanship',feature2:'Worldwide delivery',feature2s:'From Portugal to your home',feature3:'Meaningful gifts',feature3s:'Objects with a story',
+collection:'THE COLLECTION',shopTitle:'Crafted in Portugal',shopText:'Discover pieces inspired by tradition, nature and the art of making.',search:'Search the collection...',ourStory:'OUR STORY',storyTitle:'Made in Portugal. Made to be treasured.',storyText:'From the heart of Portugal, Serra & Raiz celebrates the beauty of local craftsmanship. We bring together distinctive objects, traditional materials and contemporary design.',storyText2:'Inspired by Oliveira do Hospital and the Serra da Estrela, we connect Portuguese makers with people around the world who value authenticity.',contactUs:'GET IN TOUCH',
+promise:'THE SERRA & RAIZ PROMISE',why:'A little more meaning in every purchase.',p1:'Thoughtfully selected',p1s:'Distinctive products inspired by Portuguese heritage.',p2:'Carefully packed',p2s:'Packaging designed to protect your purchase on its journey.',p3:'Made to travel',p3s:'International delivery options for destinations around the world.',
+newsletterTitle:'Stories and treasures from Portugal.',newsletterText:'Join our community and discover new collections.',subscribe:'SUBSCRIBE',footerText:'A Portuguese craft boutique inspired by our land and its makers.',exploreFooter:'EXPLORE',help:'CUSTOMER CARE',
+basket:'Your basket',subtotal:'Subtotal',shippingCalculated:'Shipping is calculated according to your destination.',checkout:'PROCEED TO CHECKOUT →',checkoutTitle:'International checkout',firstName:'First name',lastName:'Last name',phone:'Phone',country:'Destination country',address:'Street address',postal:'Postal code',city:'City',region:'State / Region',currency:'Payment currency',chooseCountry:'Choose a destination to calculate shipping.',notes:'Order notes (optional)',terms:'I agree to the store terms and privacy policy.',customs:'International orders may be subject to customs duties, taxes and import restrictions charged by the destination country.',pay:'CONTINUE TO SECURE PAYMENT →',yourName:'Your name',yourReview:'Your review',sendReview:'SUBMIT REVIEW',reviewNotice:'Demo reviews are stored in this browser. Live reviews require a database and moderation.',
+empty:'Your basket is empty.',added:'Product added!',emptyProducts:'No products in this category.',reviewEmpty:'No reviews yet.',shipping:'Shipping',returns:'Returns',shippingPolicy:'Shipping prices and times depend on destination, weight and carrier. Costs are shown before payment.',returnsPolicy:'Returns must comply with the applicable consumer laws in the destination market. Please consult the full store policy before purchasing.',newsletterDone:'Thank you for your interest!',currencyChanged:'Currency updated.',shippingError:'Could not calculate shipping. Please contact us.',checkoutError:'Could not start payment.',loading:'Calculating shipping...'
+}
 };
 
-let language='pt';
+let lang='pt';
+let currency=localStorage.getItem('sr_currency')||'eur';
 let cart=JSON.parse(localStorage.getItem('sr_cart')||'[]');
-let favorites=JSON.parse(localStorage.getItem('sr_favorites')||'[]');
-let comments=JSON.parse(localStorage.getItem('sr_comments')||'{}');
-let activeCategory='all';
-let activeCommentProduct=null;
+let likes=JSON.parse(localStorage.getItem('sr_likes')||'[]');
+let reviews=JSON.parse(localStorage.getItem('sr_reviews')||'{}');
+let category='all',reviewProduct=null,quote=null,quoteTimer=null;
 
-function t(key){return translations[language][key]||key}
-function money(n){return new Intl.NumberFormat(language==='pt'?'pt-PT':'en-IE',{style:'currency',currency:'EUR'}).format(n)}
-function save(){localStorage.setItem('sr_cart',JSON.stringify(cart));localStorage.setItem('sr_favorites',JSON.stringify(favorites))}
-function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
-
-function toggleLanguage(){
- language=language==='pt'?'en':'pt';
- document.documentElement.lang=language;
- document.getElementById('langBtn').textContent=language==='pt'?'EN':'PT';
- document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t(key))el.textContent=t(key)});
- document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
- renderFilters();renderProducts();renderCart();
-}
-
-function renderFilters(){
- const cats=[
- ['all',language==='pt'?'Todos':'All'],
- ['food',language==='pt'?'Sabores':'Food'],
- ['gifts',language==='pt'?'Cabazes e presentes':'Gifts'],
- ['wellness',language==='pt'?'Bem-estar':'Wellness']
- ];
- document.getElementById('filters').innerHTML=cats.map(c=>`<button class="filter ${activeCategory===c[0]?'active':''}" onclick="setCategory('${c[0]}')">${c[1]}</button>`).join('');
-}
-function setCategory(cat){activeCategory=cat;renderFilters();renderProducts()}
-
+const countryNames={
+PT:'Portugal',GB:'United Kingdom',IE:'Ireland',FR:'France',DE:'Germany',ES:'Spain',IT:'Italy',NL:'Netherlands',BE:'Belgium',LU:'Luxembourg',CH:'Switzerland',AT:'Austria',DK:'Denmark',SE:'Sweden',NO:'Norway',FI:'Finland',PL:'Poland',CZ:'Czechia',GR:'Greece',RO:'Romania',BG:'Bulgaria',HR:'Croatia',SI:'Slovenia',SK:'Slovakia',HU:'Hungary',EE:'Estonia',LV:'Latvia',LT:'Lithuania',CY:'Cyprus',MT:'Malta',IS:'Iceland',US:'United States',CA:'Canada',BR:'Brazil',AU:'Australia',NZ:'New Zealand',JP:'Japan',SG:'Singapore',AE:'United Arab Emirates',ZA:'South Africa',MX:'Mexico'
+};
+const currencyInfo={eur:{symbol:'€',locale:'pt-PT'},gbp:{symbol:'£',locale:'en-GB'},brl:{symbol:'R$',locale:'pt-BR'}};
+function t(k){return words[lang][k]||k}
+function money(n){return new Intl.NumberFormat(currencyInfo[currency].locale,{style:'currency',currency:currency.toUpperCase()}).format(n)}
+function saveCart(){localStorage.setItem('sr_cart',JSON.stringify(cart))}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+function toggleLanguage(){lang=lang==='pt'?'en':'pt';document.documentElement.lang=lang;document.getElementById('languageBtn').textContent=lang==='pt'?'EN':'PT';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-t-placeholder]').forEach(e=>e.placeholder=t(e.dataset.tPlaceholder));renderFilters();renderProducts();renderCart();if(quote)showQuote()}
+function setCurrency(c){currency=c;localStorage.setItem('sr_currency',c);document.getElementById('currencyBtn').textContent=c.toUpperCase()+' '+currencyInfo[c].symbol;document.getElementById('checkoutCurrency').value=c;renderProducts();renderCart();if(document.getElementById('checkoutModal').classList.contains('show'))getShippingQuote()}
+function cycleCurrency(){setCurrency(({eur:'gbp',gbp:'brl',brl:'eur'})[currency]);toast(t('currencyChanged'))}
+function categories(){return [['all',lang==='pt'?'Todos':'All'],['cork',lang==='pt'?'Cortiça':'Cork'],['ceramics',lang==='pt'?'Cerâmica':'Ceramics'],['textiles',lang==='pt'?'Têxteis':'Textiles'],['gifts',lang==='pt'?'Presentes':'Gifts']]}
+function renderFilters(){document.getElementById('filters').innerHTML=categories().map(([id,name])=>`<button class="filter ${category===id?'active':''}" onclick="setCategory('${id}')">${name}</button>`).join('')}
+function setCategory(c){category=c;renderFilters();renderProducts()}
+function productName(p){return lang==='pt'?p.pt:p.name}
+function productDesc(p){return lang==='pt'?p.ptdesc:p.desc}
 function renderProducts(){
- const query=document.getElementById('searchInput').value.toLowerCase();
- const filtered=products.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&(`${p.name} ${p.en} ${p.description} ${p.descEn}`).toLowerCase().includes(query));
- document.getElementById('productGrid').innerHTML=filtered.length?filtered.map(p=>{
- const liked=favorites.includes(p.id);
- const count=(comments[p.id]||[]).length;
- return `<article class="product-card">
- <div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="tag">${p.tag}</span>
- <button class="heart ${liked?'liked':''}" onclick="toggleFavorite(${p.id})" aria-label="Favourite"><i class="fa-solid fa-heart"></i></button></div>
- <div class="product-info"><div class="product-category">${p.category}</div>
- <h3>${language==='pt'?p.name:p.en}</h3>
- <p class="product-description">${language==='pt'?p.description:p.descEn}</p>
- <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="addToCart(${p.id})" aria-label="Add to basket"><i class="fa-solid fa-plus"></i></button></div>
- <div class="product-social"><button class="social-action" onclick="toggleFavorite(${p.id})"><i class="fa-solid fa-heart"></i> ${liked?1:0}</button><button class="social-action" onclick="openComments(${p.id})"><i class="fa-regular fa-comment"></i> ${count} ${language==='pt'?'comentários':'comments'}</button></div>
- </div></article>`;
- }).join(''):`<p style="grid-column:1/-1;text-align:center;padding:40px;color:#777">${t('emptyShop')}</p>`;
+ const q=document.getElementById('search').value.toLowerCase();
+ const arr=catalog.filter(p=>(category==='all'||p.cat===category)&&(p.name+' '+p.pt+' '+p.desc+' '+p.ptdesc).toLowerCase().includes(q));
+ document.getElementById('productCount').textContent=arr.length+' '+(lang==='pt'?'produtos':'products');
+ document.getElementById('products').innerHTML=arr.length?arr.map(p=>`<article class="product">
+ <div class="product-image"><img loading="lazy" src="${p.image}" alt="${productName(p)}"><span class="product-tag">PORTUGAL</span><button class="favourite ${likes.includes(p.id)?'liked':''}" onclick="toggleLike(${p.id})"><i class="fa-solid fa-heart"></i></button></div>
+ <div class="product-info"><div class="category-label">${p.cat}</div><h3>${productName(p)}</h3><p class="product-description">${productDesc(p)}</p>
+ <div class="product-bottom"><span class="price" id="price-${p.id}">€${p.price.toFixed(2)}</span><button class="add" onclick="add(${p.id})"><i class="fa-solid fa-plus"></i></button></div>
+ <div class="product-meta"><button onclick="toggleLike(${p.id})"><i class="fa-solid fa-heart"></i> ${likes.includes(p.id)?1:0}</button><button onclick="openReviews(${p.id})"><i class="fa-regular fa-comment"></i> ${(reviews[p.id]||[]).length} ${lang==='pt'?'avaliações':'reviews'}</button></div></div></article>`).join(''):`<p style="grid-column:1/-1;text-align:center">${t('emptyProducts')}</p>`;
+ loadPrices();
 }
-document.getElementById('searchInput').addEventListener('input',renderProducts);
-
-function toggleFavorite(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- save();renderProducts();toast(t(favorites.includes(id)?'liked':'unliked'));
+async function loadPrices(){
+ try{
+ const r=await fetch(API+'/api/catalog?currency='+currency);if(!r.ok)return;
+ const data=await r.json();
+ data.products.forEach(p=>{const el=document.getElementById('price-'+p.id);if(el)el.textContent=money(p.amount/100)});
+ }catch(e){}
 }
-function addToCart(id){
- const found=cart.find(x=>x.id===id);
- if(found)found.qty++;else cart.push({id,qty:1});
- save();renderCart();toast(t('added'));
-}
-function changeQty(id,delta){
- const item=cart.find(x=>x.id===id);if(!item)return;
- item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- save();renderCart();
-}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart()}
-function cartTotal(){return cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price*item.qty,0)}
+document.getElementById('search').addEventListener('input',renderProducts);
+function toggleLike(id){likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];localStorage.setItem('sr_likes',JSON.stringify(likes));renderProducts()}
+function add(id){const x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({id,qty:1});saveCart();renderCart();toast(t('added'))}
+function changeQty(id,d){const x=cart.find(x=>x.id===id);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id);saveCart();renderCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
 function renderCart(){
  document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
- document.getElementById('cartTotal').textContent=money(cartTotal());
- document.getElementById('checkoutTotal').textContent=money(cartTotal());
- document.getElementById('cartItems').innerHTML=cart.length?cart.map(item=>{
- const p=products.find(x=>x.id===item.id);
- return `<div class="cart-item"><img src="${p.image}" alt=""><div><h4>${language==='pt'?p.name:p.en}</h4><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${item.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${p.id})" aria-label="Remove"><i class="fa-solid fa-trash"></i></button></div>`;
- }).join(''):`<div class="empty"><i class="fa-solid fa-basket-shopping"></i><p>${t('empty')}</p></div>`;
+ const total=cart.reduce((s,x)=>s+(catalog.find(p=>p.id===x.id)?.price||0)*x.qty,0);
+ document.getElementById('subtotal').textContent=money(total);
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>{const p=catalog.find(p=>p.id===x.id);return `<div class="cart-item"><img src="${p.image}"><div><h4>${productName(p)}</h4><small>${money(p.price)} EUR base</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button>${x.qty}<button onclick="changeQty(${x.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${x.id})"><i class="fa-solid fa-trash"></i></button></div>`}).join(''):`<div class="empty"><i class="fa-solid fa-basket-shopping"></i><p>${t('empty')}</p></div>`;
 }
-function openCart(){document.getElementById('overlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open')}
-function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open')}
+function openCart(){document.getElementById('overlay').classList.add('show');document.getElementById('drawer').classList.add('show')}
+function closeCart(){document.getElementById('overlay').classList.remove('show');document.getElementById('drawer').classList.remove('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
 function openCheckout(){
- if(!cart.length){toast(t('checkoutEmpty'));return}
- closeCart();document.getElementById('checkoutModal').classList.add('open');
- document.getElementById('checkoutTotal').textContent=money(cartTotal());
+ if(!cart.length)return toast(t('empty'));
+ closeCart();document.getElementById('checkoutModal').classList.add('show');
+ document.getElementById('checkoutCurrency').value=currency;
 }
-function closeModal(id){document.getElementById(id).classList.remove('open')}
-
-function openComments(id){
- activeCommentProduct=id;
- const p=products.find(x=>x.id===id);
- document.getElementById('commentsTitle').textContent=(language==='pt'?p.name:p.en)+' — '+t('commentTitle');
- renderComments();document.getElementById('commentsModal').classList.add('open');
+function populateCountries(){
+ const select=document.getElementById('country');
+ select.innerHTML='<option value="">'+(lang==='pt'?'Selecionar país':'Select country')+'</option>';
+ Object.entries(countryNames).sort((a,b)=>a[1].localeCompare(b[1])).forEach(([code,name])=>{const opt=document.createElement('option');opt.value=code;opt.textContent=lang==='pt'&&code==='GB'?'Reino Unido':name;select.appendChild(opt)});
 }
-function renderComments(){
- const list=comments[activeCommentProduct]||[];
- document.getElementById('commentList').innerHTML=list.length?list.map(c=>`<div class="comment"><strong>${escapeHTML(c.name)}</strong><p>${escapeHTML(c.text)}</p></div>`).join(''):`<p class="notice">${t('commentEmpty')}</p>`;
+function showQuote(){
+ if(!quote)return;
+ const label=lang==='pt'?'Envio estimado':'Estimated shipping';
+ document.getElementById('shippingQuote').innerHTML=`<strong>${label}: ${money(quote.shipping/100)}</strong><br>${lang==='pt'?'Prazo estimado':'Estimated delivery'}: ${quote.estimate}<br><small>${lang==='pt'?'Total estimado':'Estimated total'}: ${money(quote.total/100)}</small>`;
 }
-function addComment(e){
- e.preventDefault();
- const name=document.getElementById('commentName').value.trim();
- const textValue=document.getElementById('commentText').value.trim();
- if(!name||!textValue)return;
- comments[activeCommentProduct]=comments[activeCommentProduct]||[];
- comments[activeCommentProduct].push({name,text:textValue});
- localStorage.setItem('sr_comments',JSON.stringify(comments));
- document.getElementById('commentText').value='';
- renderComments();renderProducts();toast(language==='pt'?'Comentário publicado':'Comment posted');
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
-async function submitCheckout(e){
- e.preventDefault();
- if(!cart.length){toast(t('checkoutEmpty'));return}
- const form=new FormData(e.target);
- const customer=Object.fromEntries(form.entries());
- const payload={customer,items:cart.map(x=>({id:x.id,quantity:x.qty})),language};
- const button=e.target.querySelector('button[type="submit"]');
- button.disabled=true;button.textContent=language==='pt'?'A preparar pagamento...':'Preparing payment...';
+async function getShippingQuote(){
+ clearTimeout(quoteTimer);
+ quoteTimer=setTimeout(async()=>{
+ const country=document.getElementById('country').value;
+ if(!country||!cart.length){quote=null;document.getElementById('shippingQuote').textContent=t('chooseCountry');return}
+ document.getElementById('shippingQuote').textContent=t('loading');
  try{
-  const response=await fetch('/api/create-checkout-session',{
-   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
-  });
-  const data=await response.json();
-  if(!response.ok||!data.url)throw new Error(data.error||'Checkout unavailable');
-  window.location.href=data.url;
- }catch(error){
-  console.error(error);
-  toast(t('checkoutError'));
-  button.disabled=false;button.textContent=t('payButton');
- }
+ const r=await fetch(API+'/api/shipping-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({country,currency,items:cart.map(x=>({id:x.id,quantity:x.qty}))})});
+ const data=await r.json();if(!r.ok)throw new Error(data.error);
+ quote=data;showQuote();
+ }catch(e){quote=null;document.getElementById('shippingQuote').textContent=t('shippingError')}
+ },300);
 }
-
-function subscribe(e){e.preventDefault();toast(t('subscribeSuccess'));e.target.reset()}
-function showPolicy(type){
- document.getElementById('policyTitle').textContent=t(type);
- document.getElementById('policyText').textContent=t(type==='delivery'?'policyDelivery':'policyReturns');
- document.getElementById('policyModal').classList.add('open');
+async function checkout(e){
+ e.preventDefault();
+ if(!cart.length)return;
+ const btn=document.getElementById('payButton');btn.disabled=true;
+ const customer=Object.fromEntries(new FormData(e.target).entries());
+ try{
+ const r=await fetch(API+'/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer,currency,items:cart.map(x=>({id:x.id,quantity:x.qty})),language:lang})});
+ const data=await r.json();if(!r.ok||!data.url)throw new Error(data.error||'Checkout error');
+ window.location.href=data.url;
+ }catch(err){console.error(err);toast(t('checkoutError'));btn.disabled=false}
 }
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}});
-renderFilters();renderProducts();renderCart();
+function openReviews(id){reviewProduct=id;const p=catalog.find(x=>x.id===id);document.getElementById('commentTitle').textContent=productName(p);renderReviews();document.getElementById('commentsModal').classList.add('show')}
+function renderReviews(){const arr=reviews[reviewProduct]||[];document.getElementById('reviewList').innerHTML=arr.length?arr.map(x=>`<div class="review"><strong>${safe(x.name)}</strong><div style="color:#bd995f">★★★★★</div><p>${safe(x.text)}</p></div>`).join(''):`<p class="muted">${t('reviewEmpty')}</p>`}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addReview(e){e.preventDefault();reviews[reviewProduct]=reviews[reviewProduct]||[];reviews[reviewProduct].push({name:document.getElementById('reviewName').value,text:document.getElementById('reviewText').value});localStorage.setItem('sr_reviews',JSON.stringify(reviews));document.getElementById('reviewText').value='';renderReviews();renderProducts()}
+function newsletter(e){e.preventDefault();toast(t('newsletterDone'));e.target.reset()}
+function policy(type){event.preventDefault();document.getElementById('policyHeading').textContent=t(type);document.getElementById('policyBody').textContent=t(type==='shipping'?'shippingPolicy':'returnsPolicy');document.getElementById('policyModal').classList.add('show')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();document.querySelectorAll('.modal').forEach(x=>x.classList.remove('show'))}});
+populateCountries();renderFilters();renderProducts();renderCart();setCurrency(currency);
+const params=new URLSearchParams(location.search);
+if(params.get('payment')==='success'){cart=[];saveCart();renderCart();toast(lang==='pt'?'Pagamento concluído. Obrigado!':'Payment completed. Thank you!');history.replaceState({},'',location.pathname)}
+if(params.get('payment')==='cancelled'){toast(lang==='pt'?'Pagamento cancelado.':'Payment cancelled.');history.replaceState({},'',location.pathname)}
 </script>
 </body>
 </html>
